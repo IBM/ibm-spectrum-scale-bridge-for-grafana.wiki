@@ -11,7 +11,8 @@ To set up SSL communication between the bridge and the Grafana complete the foll
 2. Generate a certificate.
 
 ```shell
-# openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/bridge_ssl/certs/privkey.pem -out /etc/bridge_ssl/certs/cert.pem
+# openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+  -keyout /etc/bridge_ssl/certs/privkey.pem -out /etc/bridge_ssl/certs/cert.pem
 ```
 
 Openssl will then ask you a series of questions. You can enter whatever values are applicable, or leave most fields blank. The one field you must fill in is the ‘Common Name’: enter the hostname which will be used to access the bridge (where the Grafana server running).
