@@ -1,4 +1,4 @@
-IBM Spectrum Scale bridge for Grafana has a number of configuration options that you can specify in the `config.ini` configuration file or apply as command line arguments at the bridge start. The options values passed through on the command line have always the higher ranking as the values stored in the config.ini.
+IBM Spectrum Scale bridge for Grafana has a number of configuration options that you can specify in the `config.ini` configuration file or apply as command line arguments at the bridge start. The options values passed as parameters on CLI through the grafana bridge start **have always the higher ranking** as the values stored in the config.ini.
 
 **Example**
 
