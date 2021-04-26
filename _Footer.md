@@ -1,1 +1,1 @@
-test footer
+Visit the [IBM Spectrum Scale Knowledge Center](https://www.ibm.com/docs/en/spectrum-scale/5.1.1) for getting more info about the latest product updates
