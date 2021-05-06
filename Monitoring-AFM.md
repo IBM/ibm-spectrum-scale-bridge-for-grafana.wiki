@@ -18,6 +18,8 @@ Path                       Delegations  Clients
 /gpfs/myAFMfs1/myAFMfset2  NONE         *
 
 ````
+and NFS performance sensors enabled For more info please...
+On a cache cluster side you should have cache filesets created
 TBD
 ````
 [root@cache-21 ~]# mmafmctl myCacheAFMfs getstate
