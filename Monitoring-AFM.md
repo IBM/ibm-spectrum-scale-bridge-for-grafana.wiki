@@ -7,7 +7,8 @@ AFM constantly maintains an active relationship between the cache and the home. 
 AFM uses an NFSv3 or NSD (GPFS multi-cluster) protocol for the communication between the home and cache sites. A home export path is either an NFSv3 exported path or a multi-cluster or remote file system, which is mounted at the IBM Spectrum Scale cache cluster. This path is used by an AFM or AFM-DR fileset as a target path for data synchronization between sites. For AFM RO-mode filesets, the target path at the home NFS server can be exported as 'Read-Only' or 'Read/Write'. However, for AFM LU/SW/IW and AFM-DR mode filesets, the target NFS export path must be 'Read/Write'.
 
 Please follow the [AFM configuration instructions](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=afm-creating-relationship-by-using-nfs-protocol) for setting up a home and a cache cluster. 
-As a result of the setup activities you should have nfs exports configured and enabled on a home cluster:
+
+As a result of the setup activities you should have the **nfs exports** configured on a **home cluster**
 ````
 [root@home-11 ~]# mmnfs export list
 
@@ -18,7 +19,8 @@ Path                       Delegations  Clients
 /gpfs/myAFMfs1/myAFMfset2  NONE         *
 
 ````
-and NFS performance sensors enabled For more info please...
+Also make sure the **NFS performance sensors** are enabled. For more info please read [Activate NFS performance monitoring sensors](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=gui-activate-nfs-performance-monitoring-sensors) article in the IBM Spectrum Scale Knowledge Center.
+
 On a cache cluster side you should have cache filesets created
 TBD
 ````
@@ -36,7 +38,6 @@ myCacheAFMfset_independent1 nfs://home-15/gpfs/myAFMfs1/myAFMfset1 Active       
 ````
 
 
-Enabling AFM sensors
-https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=performance-monitoring-using-mmperfmon
+[Enabling AFM sensors](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=performance-monitoring-using-mmperfmon)
 
 [Deep Dive into Spectrum Scale AFM](https://www.ibm.com/support/pages/sites/default/files/inline-files/AFMDeepDive.pdf)
