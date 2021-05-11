@@ -9,8 +9,8 @@ AFM uses an NFSv3 or NSD (GPFS multi-cluster) protocol for the communication bet
 Please follow the [AFM configuration instructions](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=afm-creating-relationship-by-using-nfs-protocol) for setting up a home and a cache cluster. 
 
 As a result of the setup activities you should have the **nfs exports** configured on a **home cluster**
-````
-[root@home-11 ~]# mmnfs export list
+```
+[root@scale-11 ~]# mmnfs export list
 
 Path                       Delegations  Clients
 -------------------------  -----------  -------
@@ -18,27 +18,31 @@ Path                       Delegations  Clients
 /gpfs/myAFMfs1/myAFMfset1  NONE         *
 /gpfs/myAFMfs1/myAFMfset2  NONE         *
 
-````
+```
 Also make sure the **NFS performance sensors** are enabled. For more info please read the [Activate NFS performance monitoring sensors](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=gui-activate-nfs-performance-monitoring-sensors) article in the IBM Spectrum Scale Knowledge Center.
 
-On a cache cluster side you should have cache filesets created
-TBD
-````
-[root@cache-21 ~]# mmafmctl myCacheAFMfs getstate
+On a cache cluster side you should have AFM filesets with a NFS Server export path(afmTarget) specified, and a primary Gateway node assigned
+```
+[root@scale-21 ~]# mmafmctl myCacheAFMfs getstate
 Fileset Name    Fileset Target                                Cache State          Gateway Node    Queue Length   Queue numExec
 ------------    --------------                                -------------        ------------    ------------   -------------
-myCacheAFMfset_independent2 nfs://home-15/gpfs/myAFMfs1/myAFMfset1 Dirty          cache-21        16759          1805838
-myCacheAFMfset_readOnly nfs://home-14/gpfs/myAFMfs/myAFMfset Active               cache-21        0              910783
-myCacheAFMfset_writer nfs://home-13/gpfs/myAFMfs1/myAFMfset2 Dirty                cache-21        87560          6443545
+myCacheAFMfset_independent2 nfs://scale-15/gpfs/myAFMfs1/myAFMfset1 Active         scale-21        2              43615084
+myCacheAFMfset_readOnly nfs://scale-14/gpfs/myAFMfs/myAFMfset Dirty                scale-21        2              33961826
+myCacheAFMfset_writer nfs://scale-13/gpfs/myAFMfs1/myAFMfset2 Active               scale-21        0              91699762
 
-[root@cache-21 ~]# mmafmctl myCacheAFMfs1 getstate
+[root@scale-21 ~]# mmafmctl myCacheAFMfs1 getstate
 Fileset Name    Fileset Target                                Cache State          Gateway Node    Queue Length   Queue numExec
 ------------    --------------                                -------------        ------------    ------------   -------------
-myCacheAFMfset_independent1 nfs://home-15/gpfs/myAFMfs1/myAFMfset1 Active         cache-25        0              372297
-````
+myCacheAFMfset_independent1 nfs://scale-15/gpfs/myAFMfs1/myAFMfset1 Dirty          scale-25        10787          2749147
+```
+Finally, follow the [Enabling AFM sensors](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=performance-monitoring-using-mmperfmon) instructions to configure the AFM performance data collection on a cache cluster.
 
+Setup the [IBM Spectrum Scale bridge for Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/docs/CLASSIC_SETUP.md) on a home and a cache cluster. Having the bridge installed on both clusters can be useful for getting overall picture about the NFS Throughput/IO Rate on a home cluster side and the AFM data transfers on a cache cluster side at the same time.
+Import the "AFM Overview" dashbord. It will give you a good start in the AFM traffic observation.
+[[/images/AFM/AFM_oveview.PNG]]
+To check NFS throughput/ IO Rate expand the HOME CLUSTER section
+[[/images/AFM/AFM_home.PNG]]
+To check the total number of bytes written to the remote system as a result of cache updates, the number of messages that are currently enqueued or used memory in bytes by the messages enqueued expand the CACHE CLUSTER section
+[[/images/AFM/AFM_cache.PNG]]
 
-[Enabling AFM sensors](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=performance-monitoring-using-mmperfmon)
-
-[[/images/AFM_oveview.PNG]]
 [Deep Dive into Spectrum Scale AFM](https://www.ibm.com/support/pages/sites/default/files/inline-files/AFMDeepDive.pdf)
