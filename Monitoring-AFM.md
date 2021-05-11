@@ -40,4 +40,5 @@ myCacheAFMfset_independent1 nfs://home-15/gpfs/myAFMfs1/myAFMfset1 Active       
 
 [Enabling AFM sensors](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=performance-monitoring-using-mmperfmon)
 
+[[/images/AFM_oveview.PNG]]
 [Deep Dive into Spectrum Scale AFM](https://www.ibm.com/support/pages/sites/default/files/inline-files/AFMDeepDive.pdf)
