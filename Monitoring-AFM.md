@@ -19,7 +19,7 @@ Path                       Delegations  Clients
 /gpfs/myAFMfs1/myAFMfset2  NONE         *
 
 ````
-Also make sure the **NFS performance sensors** are enabled. For more info please read [Activate NFS performance monitoring sensors](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=gui-activate-nfs-performance-monitoring-sensors) article in the IBM Spectrum Scale Knowledge Center.
+Also make sure the **NFS performance sensors** are enabled. For more info please read the [Activate NFS performance monitoring sensors](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=gui-activate-nfs-performance-monitoring-sensors) article in the IBM Spectrum Scale Knowledge Center.
 
 On a cache cluster side you should have cache filesets created
 TBD
