@@ -48,5 +48,5 @@ To check the total number of bytes written to the remote system as a result of c
 For more detailed reports please try out the [AFM FS view](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/examples/Example_Dashboards_bundle/AFM/AFM%20FS%20view-1620737087258.json) and [AFM FSET view](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/examples/Example_Dashboards_bundle/AFM/AFM%20FSET%20view-1620737156393.json) dashboards.
 
 Helpful links:
-[Active File Management (AFM) features](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=management-active-file-afm-features)
-[Deep Dive into Spectrum Scale AFM](https://www.ibm.com/support/pages/sites/default/files/inline-files/AFMDeepDive.pdf)
+- [Active File Management (AFM) features](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=management-active-file-afm-features)
+- [Deep Dive into Spectrum Scale AFM](https://www.ibm.com/support/pages/sites/default/files/inline-files/AFMDeepDive.pdf)
