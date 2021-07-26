@@ -19,7 +19,7 @@ API key file _perfmon.keys successfully uploaded to CCR
 }
 ```
 
-3. Provide the API key data to your installed IBM Spectrum Scale Performance Monitoring Bridge. You have two options for doing this:
+3. Provide the API key data to your installed IBM Spectrum Scale Performance Monitoring Bridge. You have three options for doing this:
    -  Store the API key name and value in the config.ini file and restart the grafana bridge.
 
       ```
@@ -40,8 +40,28 @@ API key file _perfmon.keys successfully uploaded to CCR
       ```
       Read more about the configurable bridge settings on the [WiKi](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Configurable-bridge-settings).
 
+   -  alternatively you can store a string of 32 hexadecimal digits in a file and specify the file location as the REST HTTPS API key value.
 
-   -  Pass the API key name and value as input parameters(--apiKeyName, --apiKeyValue) at the grafana-bridge start. If you skip passing the --apiKeyName parameter, the API key name will be automatically set to 'scale_grafana'. To see the full list of supported parameters run 'python3 zimonGrafanaIntf.py --help'.
+
+      ```
+      #################################### GPFS Server ##############################
+      [server]
+      # The ip address to bind to, empty will bind to all interfaces
+      server = localhost
+
+      # The https port to use
+      serverPort = 9980
+
+      # The name of REST HTTPS API key name
+      apiKeyName = scale_grafana
+
+      # The REST HTTPS API key value
+      apiKeyValue = /etc/bridge_ssl/apikey_scale-21
+
+      ```
+
+
+   -  Pass the API key name and value as the input parameters(--apiKeyName, --apiKeyValue) at the grafana-bridge start. If you skip passing the --apiKeyName parameter, the API key name will be automatically set to 'scale_grafana'. To see the full list of supported parameters run 'python3 zimonGrafanaIntf.py --help'.
 
       ```shell
       # python3 zimonGrafanaIntf.py --apiKeyValue ad270b0a-840b-494f-8513-110b6b28b479
@@ -53,7 +73,7 @@ API key file _perfmon.keys successfully uploaded to CCR
       2021-04-09 08:30 - INFO     - server started
       ```
 
-      **_**Note:**_** You can suppress displaying the API value on CLI by invoking '--apiKeyValue' without value. In this case, the command line interface will prompt you to enter the 'password'.
+      **_**Note:**_** You can suppress displaying of the API value on the command line by invoking the '--apiKeyValue' argument without any value. In this case, the command line interface will prompt you to enter the 'password'.
 
       ```shell
       # python3 zimonGrafanaIntf.py --apiKeyValue
