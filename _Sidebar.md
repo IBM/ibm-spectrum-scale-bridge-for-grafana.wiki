@@ -1,4 +1,5 @@
 # User Guide
+### [SUPPORT_MATRIX](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/docs/SUPPORT_MATRIX.md)
 ### Installation
 
 ### Configuration
