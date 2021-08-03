@@ -4,7 +4,7 @@ You still need to deploy a Grafana instance and add the IBM Spectrum Scale perfo
 To solve this problem, you can use the [RedHat community-powered Grafana operator](https://operatorhub.io/operator/grafana-operator) provided by Openshift OperatorHub. The work to be done can be broken down into the following steps:
 
 * [Installing Grafana Operator from OperatorHub](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Installing--RedHat-community-powered-Grafana-operator-from-OperatorHub)
-* Creating Grafana instance
+* [Creating Grafana instance](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Creating-Grafana-instance-from-Custom-Resource-managed-by-the-RedHat-community-powered-Grafana-operator)
 * Creating Grafana Data Source  
 
 The deployment scripts are stored in the sub-folder [example_deployment_scripts](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/tree/master/example_deployment_scripts) and could be invoked by performing the steps above directly.
