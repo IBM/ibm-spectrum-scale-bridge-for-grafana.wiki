@@ -1,3 +1,11 @@
+Check the Grafana operator available to the OpenShift cluster from the OperatorHub:
+```
+# oc get packagemanifests -n openshift-marketplace |grep grafana
+grafana-operator                                     Community Operators   34d
+
+```
+
+Create the OperatorGroup and Subscription object in the namespace you are going to deploy a Grafana instance for CNSA:
 ```
 # oc new-project grafana-for-cnsa
 
@@ -5,6 +13,7 @@
 # oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/example_deployment_scripts/grafana_deployment/grafana-operator-subscription.yaml
 
 ```
+Check the Grafana operator have been added to the Operator Subscriptions:
 ```
 # oc get subs -n grafana-for-cnsa
 NAME                            PACKAGE            SOURCE                CHANNEL
