@@ -7,5 +7,5 @@ To solve this problem, you can use the [RedHat community-powered Grafana operato
 * Creating Grafana instance
 * Creating Grafana Data Source  
 
-In the subfolder 
+The deployment scripts are stored in the sub-folder [example_deployment_scripts](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/tree/master/example_deployment_scripts) and could be invoked by performing the steps above directly.
 
