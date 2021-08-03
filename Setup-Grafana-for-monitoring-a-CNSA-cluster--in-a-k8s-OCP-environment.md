@@ -3,7 +3,7 @@ Starting with CNSA 5.1.1.2 the IBM Spectrum Scale performance monitoring bridge 
 You still need to deploy a Grafana instance and add the IBM Spectrum Scale performance monitoring bridge for Grafana to the Grafana Datasource manually.
 To solve this problem, you can use the [RedHat community-powered Grafana operator](https://operatorhub.io/operator/grafana-operator) provided by Openshift OperatorHub. The work to be done can be broken down into the following steps:
 
-* Installing Grafana Operator from OperatorHub
+* [Installing Grafana Operator from OperatorHub](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Installing--RedHat-community-powered-Grafana-operator-from-OperatorHub)
 * Creating Grafana instance
 * Creating Grafana Data Source  
 
