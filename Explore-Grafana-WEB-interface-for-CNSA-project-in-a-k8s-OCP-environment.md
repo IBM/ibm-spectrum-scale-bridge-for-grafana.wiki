@@ -3,6 +3,12 @@
 NAME            HOST/PORT                                                PATH   SERVICES          PORT   TERMINATION   WILDCARD
 grafana-route   grafana-route-grafana-for-cnsa.apps.hw.cp.fyre.ibm.com          grafana-service   3000   edge          None
 ```
+In a browser put the 'Requested Host' URL to open a Grafana user interface. Click on ‘Sign In’ from the bottom left menu of Grafana, and log in using the default username and password configured earlier(root/secret). 
+
+![](/images/Openshift/grafana_ui_login_view.png)
+
+Click on Configuration > Data Sources in the side menu and you’ll be taken to the data sources page where you can review and test grafana-bridge datasource settings.
+
 ```
 # BRIDGEPOD=`oc get po -n ibm-spectrum-scale |grep grafana-bridge -m 1| awk '{print $1;}'`
 # echo $BRIDGEPOD
