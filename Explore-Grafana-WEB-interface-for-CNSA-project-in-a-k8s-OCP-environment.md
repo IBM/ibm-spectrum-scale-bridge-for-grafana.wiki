@@ -24,3 +24,9 @@ ibm-spectrum-scale-grafana-bridge-f6c96cf76-qfsc2
 # oc exec $BRIDGEPOD -c grafanabridge -n ibm-spectrum-scale -- cat /etc/bridge_ssl/certs/tls.crt
 # oc exec $BRIDGEPOD -c grafanabridge -n ibm-spectrum-scale -- cat /etc/bridge_ssl/certs/tls.key
 ```
+
+In the grafana-bridge datasource settings make sure the OpenTSDB version 2.3 is selected. Finally click on 'Save & Test' button.
+
+[[/images/Openshift/grafana_ui_datasource_editor.png]]
+
+Now you can import some predefined Grafana dashboards or create your own.
