@@ -5,7 +5,7 @@ To solve this problem, you can use the [RedHat community-powered Grafana operato
 
 * [Installing Grafana Operator from OperatorHub](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Installing--RedHat-community-powered-Grafana-operator-from-OperatorHub)
 * [Creating Grafana instance](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Creating-Grafana-instance-from-Custom-Resource-managed-by-the-RedHat-community-powered-Grafana-operator)
-* Creating Grafana Data Source  
+* [Creating Grafana Data Source](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Creating-Grafana-Datasorce-instance-from-Custom-Resource-managed-by-the-RedHat-community-powered-Grafana-operator)  
 
 The deployment scripts are stored in the sub-folder [example_deployment_scripts](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/tree/master/example_deployment_scripts) and could be invoked by performing the steps above directly.
 
