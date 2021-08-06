@@ -5,7 +5,7 @@ grafana-operator                                     Community Operators   34d
 
 ```
 
-Create the OperatorGroup and Subscription object in the namespace you are going to deploy a Grafana instance for CNSA:
+Create the OperatorGroup and the Subscription object in the namespace you are going to deploy a Grafana instance for a CNSA cluster:
 ```
 # oc new-project grafana-for-cnsa
 
