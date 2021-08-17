@@ -40,7 +40,7 @@ cp grafana_bridge/source/gpfsConfig
 3. Create the bridge container image
 
 ```shell
-# cd grafana_bridge/source
+# cd grafana_bridge
 
 # podman build -t bridge_image:latest .
 ```
