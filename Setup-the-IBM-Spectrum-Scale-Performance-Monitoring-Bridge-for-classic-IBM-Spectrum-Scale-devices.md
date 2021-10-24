@@ -19,3 +19,4 @@ If the bridge did establish the connection to the specified pmcollector and the 
 ```shell
 # systemctl status pmcollector
 ```
+[[/images/AvailableDashboards.PNG]]
