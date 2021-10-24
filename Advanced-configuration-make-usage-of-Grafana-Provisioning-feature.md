@@ -77,4 +77,5 @@ sudo systemctl enable grafana-server
 ```
 sudo systemctl status grafana-server
 ```
+[[/images/AvailableDashboards.PNG]]
 
