@@ -14,6 +14,10 @@ provisioning/
 For more info about Grafana provisioning feature please check the [Provision dashboards and data sources tutorial](https://grafana.com/tutorials/provision-dashboards-and-data-sources/)
 
 # Grafana Provisioning example
+```
+install grafana-8.2.1-1.x86_64.rpm
+wget https://dl.grafana.com/oss/release/grafana-8.2.1-1.x86_64.rpm
+```
 
 ## Import the whole "Example Dashbords bundle" collection via Grafana provisioning feature
 It’s possible to manage data sources in Grafana by adding one or more YAML config files in the provisioning/datasources directory.
