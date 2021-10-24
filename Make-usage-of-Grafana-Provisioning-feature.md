@@ -45,7 +45,7 @@ It’s possible to manage the connection configuration for multiple IBM Spectrum
 
 You might also be interested in reusing the dashboards from the "Example Dashboards bundle" collection. In this case follow reading [Provision the "Example Dashboards bundle" collection with folders structure to Grafana]
 
-## Provision the "Example Dashboards bundle" collection with folders structure to Grafana
+### Provision the "Example Dashboards bundle" collection with folders structure to Grafana
 1. Copy the ***Example_Dashboards_bundle*** directory to your Grafana instance host:
 
    ```
@@ -71,11 +71,27 @@ You might also be interested in reusing the dashboards from the "Example Dashboa
 Start the server with systemd
 ```
 systemctl daemon-reload
-sudo systemctl start grafana-server
-sudo systemctl enable grafana-server
+systemctl start grafana-server
+systemctl enable grafana-server
 ```
+
+Verify that Grafana server has started properly
 ```
-sudo systemctl status grafana-server
+systemctl status grafana-server
+
+● grafana-server.service - Grafana instance
+   Loaded: loaded (/usr/lib/systemd/system/grafana-server.service; disabled; vendor preset: disabled)
+   Active: active (running) since Thu 2021-10-21 22:33:37 CEST; 2 days ago
+     Docs: http://docs.grafana.org
+ Main PID: 27888 (grafana-server)
+   CGroup: /system.slice/grafana-server.service
+           └─27888 /usr/sbin/grafana-server --config=/etc/grafana/grafana.ini --pidfile=/var/run/grafana/grafana-server.pid --packaging=rpm cfg:default.paths.logs=/var/log/grafana cfg:default.paths.data=/var/lib/..
 ```
+You should see the **Available Dashboards** view as soon as you are logged in to the Grafana web interface.
+
 [[/images/AvailableDashboards.PNG]]
+
+In the sidebar, hover the cursor over the Configuration (gear) icon and click Data Sources. The provisioned data source configuration for your IBM Spectrum Scale clusters should appear in the list of data sources.
+
+[[/images/ProvisionDatasource.PNG]]
 
