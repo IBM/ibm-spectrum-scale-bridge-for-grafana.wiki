@@ -11,14 +11,16 @@ provisioning/
   notifiers/
     <yaml files>
 ```
-For more info about Grafana provisioning feature please check the [Provision dashboards and data sources tutorial](https://grafana.com/tutorials/provision-dashboards-and-data-sources/)
+For more info about Grafana provisioning feature please check the [Provision dashboards and data sources tutorial](https://grafana.com/tutorials/provision-dashboards-and-data-sources/).
+
 
 # Grafana Provisioning example
 ```
 install grafana-8.2.1-1.x86_64.rpm
 wget https://dl.grafana.com/oss/release/grafana-8.2.1-1.x86_64.rpm
 ```
-It’s possible to manage the connection configuration for multiple IBM Spectrum Scale clusters (data sources) in Grafana by adding a YAML config file in the provisioning/datasources directory. Follow reading [Provision an IBM Spectrum Scaledata source]()
+It’s possible to manage the connection configuration for multiple IBM Spectrum Scale clusters (data sources) in Grafana by adding a YAML config file in the provisioning/datasources directory. Follow reading [Provision an IBM Spectrum Scaledata source](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Make-usage-of-Grafana-Provisioning-feature#provision-an-ibm-spectrum-scale-data-source).
+
 
 ### Provision an IBM Spectrum Scale data source
 
@@ -43,7 +45,8 @@ It’s possible to manage the connection configuration for multiple IBM Spectrum
    ```
 
 
-You might also be interested in reusing the dashboards from the "Example Dashboards bundle" collection. In this case follow reading [Provision the "Example Dashboards bundle" collection with folders structure to Grafana]
+You might also be interested in reusing the dashboards from the "Example Dashboards bundle" collection. In this case follow reading [Provision the "Example Dashboards bundle" collection with folders structure to Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Make-usage-of-Grafana-Provisioning-feature#provision-the-example-dashboards-bundle-collection-with-folders-structure-to-grafana).
+
 
 ### Provision the "Example Dashboards bundle" collection with folders structure to Grafana
 1. Copy the ***Example_Dashboards_bundle*** directory to your Grafana instance host:
