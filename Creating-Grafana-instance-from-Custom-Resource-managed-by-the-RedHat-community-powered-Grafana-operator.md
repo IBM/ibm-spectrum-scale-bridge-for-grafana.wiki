@@ -3,7 +3,7 @@ Make sure you have installed the RedHat community powered Grafana operator in yo
 Create the **"grafana-for-cnsa"** instance from the Custom Resource type [Grafana](https://github.com/grafana-operator/grafana-operator#grafana) available by the RedHat community powered Grafana operator supported Custom Resources:
 
 ```
-# oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/example_deployment_scripts/grafana_deployment/grafana-instance-for-cnsa.yaml
+# oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/examples/openshift_deployment_scripts/grafana_deployment/grafana-instance-for-cnsa.yaml
 
 ```
 
