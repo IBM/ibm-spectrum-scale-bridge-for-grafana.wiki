@@ -7,7 +7,7 @@ To solve this problem, you can use the [RedHat community-powered Grafana operato
 * [Creating Grafana instance](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Creating-Grafana-instance-from-Custom-Resource-managed-by-the-RedHat-community-powered-Grafana-operator)
 * [Creating Grafana Data Source](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Creating-Grafana-Datasorce-instance-from-Custom-Resource-managed-by-the-RedHat-community-powered-Grafana-operator)  
 
-All deployment scripts are stored in the sub-folder [example_deployment_scripts](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/tree/master/example_deployment_scripts), and could be invoked directly during performing the steps above.
+All deployment scripts are stored in the sub-folder [examples/openshift_deployment_scripts](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/tree/master/examples/openshift_deployment_scripts), and could be invoked directly during performing the steps above.
 
 You might be interested in reading the following articles:
 * [Explore Grafana WEB interface for a CNSA project in a k8s OCP environment](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Explore-Grafana-WEB-interface-for-CNSA-project-in-a-k8s-OCP-environment)
