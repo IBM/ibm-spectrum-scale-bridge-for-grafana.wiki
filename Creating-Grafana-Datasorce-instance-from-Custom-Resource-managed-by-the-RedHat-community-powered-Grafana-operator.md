@@ -5,7 +5,7 @@ The grafana-serviceaccount serviceAccount, created during Grafana instance deplo
 ```
 Create the bridge-grafanadatasource GrafanaDataSource from the yaml file:
 ```
-# oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/example_deployment_scripts/grafana_datasource_deployment/grafana-bridge-datasource.yaml
+# oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/examples/openshift_deployment_scripts/grafana_datasource_deployment/grafana-bridge-datasource.yaml
 ```
 Verify the bridge-grafanadatasource instance from the type GrafanaDatasource has been deployed:
 ```
