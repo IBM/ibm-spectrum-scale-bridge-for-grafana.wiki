@@ -8,3 +8,7 @@ To import simple dashboard from the [example dashboards](https://github.com/IBM/
 oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/examples/openshift_deployment_scripts/provision_dashboard/cnsa-cluster-simple-dashboard.yaml -n grafana-for-cnsa
 
 ```
+In the Grafana web interface sidebar, hover the cursor over Dashboards (squares) icon, and then click Manage. The dashboard appears in a Services folder.
+The dashboard appears in the **examples** folder.
+
+[[/images/Openshift/grafana_manage_dashboards.PNG]]
