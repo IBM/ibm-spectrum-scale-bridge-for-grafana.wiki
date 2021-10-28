@@ -29,4 +29,4 @@ In the OpenTSDB settings make sure the version "2.3" is selected. Finally click 
 
 [[/images/Openshift/grafana_ui_datasource_editor.png]]
 
-Now you can import some predefined Grafana dashboards or create your own.
+Now you can [import](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Provision-a-simple-example-dashboard-to-your-Grafana-instance-monitoring-a-CNSA-cluster-and-running-in-a-k8s-OCP-environment) some predefined Grafana dashboards or create your own.
