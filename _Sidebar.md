@@ -24,6 +24,8 @@
 ### Troubleshooting
 ### Use cases
 * [Monitoring AFM](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-AFM)
+### Designing dashboards
+* [Transform graph to table](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Table-panel-visualization)
 
 # Developer Guide
 * [Run tests](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Test-IBM-Spectrum-Scale-bridge-for-Grafana)
