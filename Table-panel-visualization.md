@@ -3,3 +3,7 @@ The table panel visualization is very flexible, supporting multiple modes for ti
 Table visualization
 
 [[/images/designing_dashboards/transform_to_table_start.png]]
+
+[[/images/designing_dashboards/transform_to_table.png]]
+
+[[/images/designing_dashboards/transform_to_table1.png]]
