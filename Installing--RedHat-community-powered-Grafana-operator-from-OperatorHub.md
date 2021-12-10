@@ -17,7 +17,7 @@ Check the Grafana operator have been added to the Operator Subscriptions:
 ```
 # oc get subs -n grafana-for-cnsa
 NAME                            PACKAGE            SOURCE                CHANNEL
-grafana-operator-subscription   grafana-operator   community-operators   alpha
+grafana-operator-subscription   grafana-operator   community-operators   v4
 ```
 Alternatively you can [install the Grafana operator using the OpenShift Container Platform web console](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Deploying-Grafana-Operator-from-OperatorHub-using-the-OpenShift-web-console).
 
