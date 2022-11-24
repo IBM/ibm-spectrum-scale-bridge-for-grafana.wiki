@@ -1,5 +1,5 @@
 ```
-# oc get route -n grafana-for-cnsa
+oc get route -n $NAMESPACE
 NAME            HOST/PORT                                                PATH   SERVICES          PORT   TERMINATION   WILDCARD
 grafana-route   grafana-route-grafana-for-cnsa.apps.hw.cp.fyre.ibm.com          grafana-service   3000   edge          None
 ```
@@ -17,12 +17,17 @@ Click on Configuration > Data Sources in the side menu and you’ll be taken to 
 [[/images/Openshift/grafana_ui_datasource_tls_settings_edit.png]]
 
 ```
-# BRIDGEPOD=`oc get po -n ibm-spectrum-scale |grep grafana-bridge -m 1| awk '{print $1;}'`
-# echo $BRIDGEPOD
+BRIDGEPOD=`oc get po -n ibm-spectrum-scale |grep grafana-bridge -m 1| awk '{print $1;}'`
+```
+```
+echo $BRIDGEPOD
 ibm-spectrum-scale-grafana-bridge-f6c96cf76-qfsc2
-
-# oc exec $BRIDGEPOD -c grafanabridge -n ibm-spectrum-scale -- cat /etc/bridge_ssl/certs/tls.crt
-# oc exec $BRIDGEPOD -c grafanabridge -n ibm-spectrum-scale -- cat /etc/bridge_ssl/certs/tls.key
+```
+```
+oc exec $BRIDGEPOD -c grafanabridge -n ibm-spectrum-scale -- cat /etc/bridge_ssl/certs/tls.crt`
+```
+```
+oc exec $BRIDGEPOD -c grafanabridge -n ibm-spectrum-scale -- cat /etc/bridge_ssl/certs/tls.key
 ```
 
 In the OpenTSDB settings make sure the version "2.3" is selected. Finally click on 'Save & Test' button.
