@@ -24,7 +24,7 @@ echo $BRIDGEPOD
 ibm-spectrum-scale-grafana-bridge-f6c96cf76-qfsc2
 ```
 ```
-oc exec $BRIDGEPOD -c grafanabridge -n ibm-spectrum-scale -- cat /etc/bridge_ssl/certs/tls.crt`
+oc exec $BRIDGEPOD -c grafanabridge -n ibm-spectrum-scale -- cat /etc/bridge_ssl/certs/tls.crt
 ```
 ```
 oc exec $BRIDGEPOD -c grafanabridge -n ibm-spectrum-scale -- cat /etc/bridge_ssl/certs/tls.key
