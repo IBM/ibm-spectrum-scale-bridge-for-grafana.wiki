@@ -2,16 +2,16 @@
 
 1. Verify grafana-bridge process is running
 
-Command
-```console
-ps -ef |grep Grafana
-```
-Example output
-```console
-[root@scale-11 ~]# ps -ef |grep Grafana
-root      391458       1  0 10:35 ?        00:03:51 python3 zimonGrafanaIntf.py -c 10
-root      626718  626648  0 18:28 pts/0    00:00:00 grep --color=auto Grafana
-```
+	Command:
+	```console
+	ps -ef |grep Grafana
+	```
+	Example output:
+	```console
+	[root@scale-11 ~]# ps -ef |grep Grafana
+	root      391458       1  0 10:35 ?        00:03:51 python3 zimonGrafanaIntf.py -c 10
+	root      626718  626648  0 18:28 pts/0    00:00:00 grep --color=auto Grafana
+	```
 
 2. Get scale_grafana apikey value
 ```console
