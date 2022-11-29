@@ -1,6 +1,7 @@
 ## Grafana bridge running in a classic scale environment:
 
 1. Verify grafana-bridge process is running
+
 	Command:
 	```console
 	ps -ef |grep Grafana
@@ -13,6 +14,7 @@
 	```
 
 2. Get scale_grafana apikey value
+
 	Command:
 	```console
 	KEYVALUE=$(mmperfmon config show --apikey scale_grafana |jq '.key')
@@ -25,6 +27,7 @@
 	```
 
 3. Send metadata update request to a grafana-bridge process via REST API
+
 	Command:
 	```console
 	curl http://localhost:4242/api/update -u scale_grafana:$KEYVALUE
@@ -39,6 +42,7 @@
 ## Grafana bridge running in a CNSA cluster:
 
 1. Get grafanaBridge pod names
+
 	Command:
 	```console
 	oc get po -o wide -n ibm-spectrum-scale |grep grafana
@@ -51,6 +55,7 @@
 	```
 
 2. Send metadata update request to a grafana-bridge process in each pod via REST API
+
 	Command:
 	```console
 	curl https://localhost:8443/api/update -u scale_grafana:`cat /etc/perfmon-api-keys/scale_grafana` -k
