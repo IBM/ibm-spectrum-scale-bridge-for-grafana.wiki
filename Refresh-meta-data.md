@@ -1,6 +1,12 @@
 ### Grafana bridge running in a classic scale environment:
 
 1. Verify grafana-bridge process is running
+
+Command
+```console
+ps -ef |grep Grafana
+```
+Example output
 ```console
 [root@scale-11 ~]# ps -ef |grep Grafana
 root      391458       1  0 10:35 ?        00:03:51 python3 zimonGrafanaIntf.py -c 10
@@ -15,7 +21,7 @@ root      626718  626648  0 18:28 pts/0    00:00:00 grep --color=auto Grafana
 ```
 
 3. Send metadata update request to a grafana-bridge process via REST API
-```
+```console
 [root@scale-11 ~]# curl http://localhost:4242/api/update -u scale_grafana:$KEYVALUE
 {"msg": "Successfully retrieved MetaData"}
 ```
