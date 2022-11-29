@@ -1,4 +1,4 @@
-### Grafana bridge running in a classic scale environment:
+## Grafana bridge running in a classic scale environment:
 
 1. Verify grafana-bridge process is running
 	Command:
@@ -36,7 +36,7 @@
 	```
 
 
-### Grafana bridge running in a CNSA cluster:
+## Grafana bridge running in a CNSA cluster:
 
 1. Get grafanaBridge pod names
 	Command:
