@@ -39,6 +39,76 @@
 	```
 
 
+## Grafana bridge running in a container:
+
+1. Get grafana bridge container ID
+
+	Command:
+	```console
+	podman ps
+	```
+	Example output:
+	```console
+	[root@RHEL86 ~]# podman ps
+	CONTAINER ID  IMAGE                                    COMMAND               CREATED        STATUS            PORTS                   NAMES
+	665d502b8fa1  localhost/podman-pause:4.0.2-1648830555                        5 days ago  Up 5 days ago  0.0.0.0:4242->4242/tcp 	0c5476d22f6a-infra
+	7604c56bc35f  localhost/scale_bridge:test_7.0.8_dev    sh -c python3 zim...  5 days ago  Up 5 days ago  0.0.0.0:4242->4242/tcp  	bridge-	test-708
+	```
+	
+2. Verify the container is in a running state
+	
+	Command:
+	```console
+	podman logs <CONTAINER-ID>
+	```
+	Example output:
+	```console
+	[root@RHEL86 ~]# podman logs 7604c56bc35f
+	2022-11-25 10:37 - INFO     -  *** IBM Spectrum Scale bridge for Grafana - Version: 7.0.8-dev ***
+	2022-11-25 10:37 - INFO     - Successfully retrieved MetaData
+	2022-11-25 10:37 - INFO     - Received sensors:CPU, DiskFree, GPFSFilesystem, GPFSFilesystemAPI, GPFSNSDDisk, GPFSNSDFS, GPFSNSDPool, GPFSNode, 	GPFSNodeAPI, GPFSRPCS, GPFSVFSX, GPFSWaiters, Load, Memory, Netstat, Network, TopProc, CTDBDBStats, CTDBStats, SMBGlobalStats, SMBStats, 	GPFSDiskCap, GPFSFileset, GPFSInodeCap, GPFSPool, GPFSPoolCap
+	2022-11-25 10:37 - INFO     - Initial cherryPy server engine start have been invoked. Python version: 3.6.8 (default, Oct 20 2022, 09:31:56)
+	[GCC 8.5.0 20210514 (Red Hat 8.5.0-15)], cherryPy version: 18.6.1.
+	2022-11-25 10:37 - INFO     - server started
+	```
+3. Run bash inside the grafana bridge containers
+
+	Command:
+	```console
+	podman exec -it  <CONTAINER-ID> bash
+	```
+	Example output:
+	```console
+	[root@RHEL86 ~]# podman exec -it 7604c56bc35f bash
+	[root@test_bridge_708 bridge]#
+	```
+
+4. Get scale_grafana apikey value
+
+	Command:
+	```console
+	echo $APIKEYVALUE
+	```
+	Example output:
+	```console
+	[root@test_bridge_708 bridge]# echo $APIKEYVALUE
+	3e651f67-cd9c-443e-9ce1-84621763e557
+	```
+5. Send metadata update request to a grafana-bridge process via REST API
+
+	Command:
+	```console
+	curl http://localhost:4242/api/update -u scale_grafana:$APIKEYVALUE -k
+	```
+	Example output:
+	```console
+	[root@test_bridge_708 bridge]# curl http://localhost:4242/api/update -u scale_grafana:$APIKEYVALUE -k
+	{"msg": "Successfully retrieved MetaData"}
+	[root@test_bridge_708 bridge]# exit
+	```
+
+
+
 ## Grafana bridge running in a CNSA cluster:
 
 1. Get grafanaBridge pod names
