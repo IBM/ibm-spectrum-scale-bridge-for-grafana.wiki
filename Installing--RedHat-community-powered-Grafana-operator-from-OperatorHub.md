@@ -1,33 +1,52 @@
-Check the Grafana operator available on the OpenShift cluster:
-```
-oc get packagemanifests -n openshift-marketplace |grep grafana
-grafana-operator                                     Community Operators   34d
-```
+If you are running a Kubernetes cluster without OpenShift platform, please continue with the following instructions
+
+ * [Deploying Grafana Operator from OperatorHub on k8s cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Deploying-Grafana-Operator-from-OperatorHub-on-k8s-cluster)
+
+1. Check the Grafana operator available on the OpenShift cluster
+
+	Command:
+	```console
+	oc get packagemanifests -n openshift-marketplace |grep grafana
+	```
+	Example output:
+	```console
+	[root@api.helene.cp.fyre.ibm.com ~]# oc get packagemanifests -n openshift-marketplace |grep grafana
+	grafana-operator                                     Community Operators   34d
+	```
+	
   **NOTE**: if the grafana-operator resource is not listed, follow this troubleshooting guide to find the possible issue.
 
-Create the OperatorGroup and the Subscription object in the namespace you are going to deploy a Grafana instance for a CNSA cluster:
-```
-NAMESPACE=grafana-for-cnsa
-```
-```
-echo $NAMESPACE
-```
-```
-oc new-project $NAMESPACE
-```
-```
-oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/examples/openshift_deployment_scripts/grafana_deployment/operator-group.yaml --namespace=$NAMESPACE
-```
-```
-oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/examples/openshift_deployment_scripts/grafana_deployment/grafana-operator-subscription.yaml --namespace=$NAMESPACE
-```
+2. Create the OperatorGroup and the Subscription object in the namespace you are going to deploy a Grafana instance for a CNSA cluster
 
-Check the Grafana operator have been added to the Operator Subscriptions:
-```
-oc get subs -n $NAMESPACE
-NAME                            PACKAGE            SOURCE                CHANNEL
-grafana-operator-subscription   grafana-operator   community-operators   v4
-```
+	Commands:
+	```console
+	NAMESPACE=grafana-for-cnsa
+	```
+	```console
+	echo $NAMESPACE
+	```
+	```console
+	oc new-project $NAMESPACE
+	```
+	```console
+	oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/examples/openshift_deployment_scripts/grafana_deployment/operator-group.yaml --namespace=$NAMESPACE
+	```
+	```console
+	oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/examples/openshift_deployment_scripts/grafana_deployment/grafana-operator-subscription.yaml --namespace=$NAMESPACE
+	```
+
+3. Check the Grafana operator have been added to the Operator Subscriptions
+
+	Command:
+	```console
+	oc get subs -n $NAMESPACE
+	```
+	Example output:
+	```console
+	[root@api.helene.cp.fyre.ibm.com ~]# oc get subs -n $NAMESPACE
+	NAME                            PACKAGE            SOURCE                CHANNEL
+	grafana-operator-subscription   grafana-operator   community-operators   v4
+	```
 
 Alternatively you can [install the Grafana operator using the OpenShift Container Platform web console](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Deploying-Grafana-Operator-from-OperatorHub-using-the-OpenShift-web-console).
 

@@ -1,6 +1,6 @@
 1. create a new project, for example: my-grafana
 
-```
+```console
 [root@mycluster-inf ~]# oc new-project my-grafana
 Now using project "my-grafana" on server "https://api.mycluster.os.fyre.ibm.com:6443".
 
@@ -30,7 +30,7 @@ Within some time, the Grafana operator will be made available in the my-grafana 
 
 You can also verify the grafana operator successfully installed in the 'my-grafana' namespace using command line
 
-```
+```console
 [root@mycluster-inf ~]# oc get po -n my-grafana
 NAME                                READY   STATUS    RESTARTS   AGE
 grafana-operator-857c86c65d-62t7m   1/1     Running   0          78s
@@ -40,7 +40,7 @@ grafana-operator-857c86c65d-62t7m   1/1     Running   0          78s
 
 4. Change to the directory example_deployment_scripts/grafana_deployment/ and apply the grafana-instance-for-cnss.yaml file
 
-```
+```console
 [root@mycluster-inf ~]# cd /opt/example_deployment_scripts/grafana_deployment
 
 [root@mycluster-inf grafana_deployment]# oc create -f grafana-instance-for-cnss.yaml
