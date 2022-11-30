@@ -25,6 +25,7 @@
 * [Refresh Spectrum Scale cluster configuration used by bridge](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Refresh-the-IBM-Spectrum-Scale-meta-data-used-by-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-Grafana)
 
 ### Troubleshooting
+* [Missing Grafana-Operator on an OpenShift cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Missing-Grafana-Operator-on-OpenShift-cluster)
 
 ### Use cases
 * [Monitoring AFM](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-AFM)

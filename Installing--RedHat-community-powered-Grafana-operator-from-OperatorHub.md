@@ -12,7 +12,7 @@ If you are running a Kubernetes cluster without OpenShift platform, please conti
 	grafana-operator                                     Community Operators   34d
 	```
 	
-	**Note**: if the grafana-operator resource is not listed, follow this troubleshooting guide to find the possible issue.
+	**Note**: if the grafana-operator resource is not listed, follow [this troubleshooting guide](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Missing-Grafana-Operator-on-OpenShift-cluster) to find the possible issue.
 
 2. Create the OperatorGroup and the Subscription object in the namespace you are going to deploy a Grafana instance for a CNSA cluster
 
