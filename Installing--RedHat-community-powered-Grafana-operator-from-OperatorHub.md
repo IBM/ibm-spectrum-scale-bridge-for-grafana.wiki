@@ -1,7 +1,7 @@
 If you are running a Kubernetes cluster without OpenShift platform, please continue with the [Deploying Grafana Operator from OperatorHub on k8s cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Deploying-Grafana-Operator-from-OperatorHub-on-k8s-cluster) instructions
 
 1. Check the Grafana operator available on the OpenShift cluster
-
+	
 	Command:
 	```console
 	oc get packagemanifests -n openshift-marketplace |grep grafana
@@ -11,7 +11,8 @@ If you are running a Kubernetes cluster without OpenShift platform, please conti
 	[root@api.helene.cp.fyre.ibm.com ~]# oc get packagemanifests -n openshift-marketplace |grep grafana
 	grafana-operator                                     Community Operators   34d
 	```
-	**NOTE**: if the grafana-operator resource is not listed, follow this troubleshooting guide to find the possible issue.
+	
+	**Note**: if the grafana-operator resource is not listed, follow this troubleshooting guide to find the possible issue.
 
 2. Create the OperatorGroup and the Subscription object in the namespace you are going to deploy a Grafana instance for a CNSA cluster
 

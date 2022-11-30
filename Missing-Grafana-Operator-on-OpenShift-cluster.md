@@ -25,6 +25,7 @@
 	[root@helper ~]#
 	```
 	Make note of the namespace name where the Community Operators are deployed (default namespace: "openshift-marketplace")
+
 	**Note:** If you don't see OLM resources on your cluster, please check RedHat OpenShift documentation about installing cluster operators.
 	
 2. List resources of the namespace where the Community Operators are deployed
