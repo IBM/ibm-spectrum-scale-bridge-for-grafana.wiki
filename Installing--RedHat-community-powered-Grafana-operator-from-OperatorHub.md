@@ -1,6 +1,6 @@
 If you are running a Kubernetes cluster without OpenShift platform, please continue with the following instructions
-
-	* [Deploying Grafana Operator from OperatorHub on k8s cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Deploying-Grafana-Operator-from-OperatorHub-on-k8s-cluster)
+  * [Deploying Grafana Operator from OperatorHub on k8s cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Deploying-Grafana-Operator-from-OperatorHub-on-k8s-cluster)
+  
 
 1. Check the Grafana operator available on the OpenShift cluster
 
