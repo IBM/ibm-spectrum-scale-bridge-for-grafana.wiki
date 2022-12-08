@@ -26,10 +26,8 @@ _" I don't see any **gpfs_fs_inode_used** metric values for the filesystem **loc
 	Example output:
 	```console
 	[root@scale-11 ~]# mmperfmon config show
-	
 	  ...
 	sensors = {
-
 		...
 
 	{
@@ -38,12 +36,10 @@ _" I don't see any **gpfs_fs_inode_used** metric values for the filesystem **loc
         restrict = "@CLUSTER_PERF_SENSOR"
 	},
 		...
-
 	}
 
 	```
-	
-For more info please check the [mmperfmon command reference](https://www.ibm.com/docs/en/spectrum-scale/5.1.5?topic=reference-mmperfmon-command)
+	For more info please check the [mmperfmon command reference](https://www.ibm.com/docs/en/spectrum-scale/5.1.5?topic=reference-mmperfmon-command)
 
 4. You can check if the metric returns any values without invoking the IBM Spectrum Scale bridge for Grafana, for example by using [mmperfmon query](https://www.ibm.com/docs/en/spectrum-scale/5.1.5?topic=reference-mmperfmon-command) command.
 
@@ -59,6 +55,6 @@ For more info please check the [mmperfmon command reference](https://www.ibm.com
   	1 2022-12-07-01:00:00               null               null
   	2 2022-12-08-01:00:00               4077               null
 	```	
-From the output data above, it appears that the Performance monitoring tool(zimon) itself does not return any **gpfs_fs_inode_used** values for the localFS filesystem. Since the GPFSInodeCap sensor measures the values every 86400 seconds(1x24h), it could happen that the values for the freshly created file systems only appear after the next measure timepoint.
+	From the output data above, it appears that the Performance monitoring tool(zimon) itself does not return any **gpfs_fs_inode_used** values for the localFS filesystem. Since the GPFSInodeCap sensor measures the values every 86400 seconds(1x24h), it could happen that the values for the freshly created file systems only appear after the next measure timepoint.
 
 5. If the problem persists after 24 hours, contact IBM Spectrum Scale Support for further problem investigation.
