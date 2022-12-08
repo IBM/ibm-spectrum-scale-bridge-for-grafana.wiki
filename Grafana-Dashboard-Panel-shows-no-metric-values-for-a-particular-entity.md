@@ -2,8 +2,7 @@
  
 _" I don't see any **gpfs_fs_inode_used** metric values for the filesystem **localFS** "_
 
-
-	[[/images/Troubleshooting/Missing_metric_values.png]]
+[[/images/Troubleshooting/Missing_metric_values.png]]
 
 
 

@@ -25,6 +25,7 @@
 * [Refresh Spectrum Scale cluster configuration used by bridge](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Refresh-the-IBM-Spectrum-Scale-meta-data-used-by-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-Grafana)
 
 ### Troubleshooting
+* [Grafana Dashboard Panel shows no metric values for a particular entity](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-Dashboard-Panel-shows-no-metric-values-for-a-particular-entity)
 * [Missing Grafana-Operator on an OpenShift cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Missing-Grafana-Operator-on-OpenShift-cluster)
 
 ### Use cases
