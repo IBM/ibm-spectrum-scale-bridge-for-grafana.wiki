@@ -14,7 +14,7 @@ On the collector node the [CherryPy](https://cherrypy.org/) Python package needs
 
 Download the [latest version](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/releases) in your favourite directory on the collector node. 
 
-Alternatively you can clone the source code including not published changes (not recommended for productive environments):
+Alternatively you can clone the source code including not published changes (This is not recommended way for environments in Production):
 
 ```shell
 # git clone https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana.git
