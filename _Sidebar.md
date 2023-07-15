@@ -27,6 +27,7 @@
 ### Troubleshooting
 * [Grafana Dashboard Panel shows no metric values for a particular entity](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-Dashboard-Panel-shows-no-metric-values-for-a-particular-entity)
 * [Missing Grafana-Operator on an OpenShift cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Missing-Grafana-Operator-on-OpenShift-cluster)
+* [Missing CherryPy packages](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-CherryPy)
 
 ### Use cases
 * [Monitoring AFM](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-AFM)

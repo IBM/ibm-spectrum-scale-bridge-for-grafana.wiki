@@ -6,7 +6,7 @@ The bridge works in permanent communication with the pmcollector. Therefore it i
 
 In a multi-collector environment, there is no need to run the bridge on each pmcollector node separately, provided that they are configured in federated mode. Federation basically allows collectors to connect and collaborate with their peer collectors. If the peers have been specified, any query for measurement data must be directed to any of the collectors listed in the peer definition. The chosen collector will collect and assemble a response based on all relevant data from all collectors. For more information, please read [Performance Monitoring tool overview](https://www.ibm.com/docs/en/storage-scale/5.1.8?topic=monitoring-using-performance-tool).
 
-On the collector node [CherryPy](https://cherrypy.org/) Python package needs to be installed. For getting CherryPy packages on your machine follow [this]() instructions.
+On the collector node the [CherryPy](https://cherrypy.org/) Python package needs to be installed. For getting CherryPy packages on your machine follow [this](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-CherryPy) instructions.
 
 
 
