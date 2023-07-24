@@ -37,3 +37,4 @@
 
 # Developer Guide
 * [Run tests](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Test-IBM-Spectrum-Scale-bridge-for-Grafana)
+* [Recompile requirements.txt file](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Recompile-requirements-file-used-by-Python-in-a-container-environment)
