@@ -29,14 +29,13 @@ Comment in the following rows
 COPY ./requirements/requirements_ubi9.txt  /root/requirements_ubi9.txt
 # COPY ./requirements/requirements_ubi.in  /root/requirements_ubi.in
 
-RUN yum install -y python39 python3-pip && \
-    /usr/bin/python3 -m pip install --user --upgrade pip 
+RUN yum install -y python39 python3-pip
 
-# RUN /usr/bin/python3 -m pip install --user pip-tools && \
+# RUN /usr/bin/python3 -m pip install pip-tools && \
 #     /usr/bin/python3 -m piptools compile /root/requirements_ubi.in  --output-file /root/requirements_ubi9.txt && \
 #     echo "Compiled python packages: $(cat /root/requirements_ubi9.txt)"
 
-RUN /usr/bin/python3 -m pip install --user -r /root/requirements_ubi9.txt && \
+RUN /usr/bin/python3 -m pip install -r /root/requirements_ubi9.txt && \
     echo "Installed python version: $(/usr/bin/python3 -V)" && \
     echo "Installed python packages: $(/usr/bin/python3 -m pip list)"
 ```
