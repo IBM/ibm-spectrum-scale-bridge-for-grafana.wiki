@@ -27,10 +27,10 @@ If you are running a Kubernetes cluster without OpenShift platform, please conti
 	oc new-project $NAMESPACE
 	```
 	```console
-	oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/examples/openshift_deployment_scripts/grafana_deployment/operator-group.yaml --namespace=$NAMESPACE
+	oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/examples/openshift_deployment_scripts/examples_for_grafana-operator_v5/grafana_deployment/operator-group-v5.yaml --namespace=$NAMESPACE
 	```
 	```console
-	oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/examples/openshift_deployment_scripts/grafana_deployment/grafana-operator-subscription.yaml --namespace=$NAMESPACE
+	oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/examples/openshift_deployment_scripts/examples_for_grafana-operator_v5/grafana_deployment/subscription-grafana-operator-v5.yaml --namespace=$NAMESPACE
 	```
 
 3. Check the Grafana operator have been added to the Operator Subscriptions
@@ -43,9 +43,9 @@ If you are running a Kubernetes cluster without OpenShift platform, please conti
 	```console
 	[root@api.helene.cp.fyre.ibm.com ~]# oc get subs -n $NAMESPACE
 	NAME                            PACKAGE            SOURCE                CHANNEL
-	grafana-operator-subscription   grafana-operator   community-operators   v4
+	grafana-operator-subscription   grafana-operator   community-operators   v5
 	```
 
 Alternatively you can [install the Grafana operator using the OpenShift Container Platform web console](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Deploying-Grafana-Operator-from-OperatorHub-using-the-OpenShift-web-console).
 
-For more information check the OpenShift documentation about [Adding Operators to a cluster](https://docs.openshift.com/container-platform/4.7/operators/admin/olm-adding-operators-to-cluster.html)
+For more information check the OpenShift documentation about [Adding Operators to a cluster](https://docs.openshift.com/container-platform/4.13/operators/admin/olm-adding-operators-to-cluster.html)
