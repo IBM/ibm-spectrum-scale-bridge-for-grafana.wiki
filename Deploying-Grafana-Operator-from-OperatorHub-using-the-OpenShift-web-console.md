@@ -8,11 +8,11 @@ Now using project "my-grafana" on server "https://api.mycluster.os.fyre.ibm.com:
 
 2. Navigate to OperatorHub and select the community-powered Grafana Operator. Press Continue to accept the disclaimer, press Install, and press Subscribe to accept the default configuration values and deploy to the my-grafana namespace.
 
-![](/images/operator_hub.png)
+[[/images/operator_hub.png]]
 
 Within some time, the Grafana operator will be made available in the my-grafana namespace.
 
-![](/images/grafana-operator-installed.png)
+[[/images/grafana-operator-installed.png]]
 
 You can also verify the grafana operator successfully installed in the 'my-grafana' namespace using command line
 
