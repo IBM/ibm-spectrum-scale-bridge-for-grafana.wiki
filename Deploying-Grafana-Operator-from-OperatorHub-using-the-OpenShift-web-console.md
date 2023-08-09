@@ -10,11 +10,8 @@ Now using project "my-grafana" on server "https://api.mycluster.os.fyre.ibm.com:
 
 ![](/docs/operator_hub.png)
 
-
 Within some time, the Grafana operator will be made available in the my-grafana namespace.
-
 ![](/docs/grafana-operator-installed.png)
-
 
 You can also verify the grafana operator successfully installed in the 'my-grafana' namespace using command line
 
