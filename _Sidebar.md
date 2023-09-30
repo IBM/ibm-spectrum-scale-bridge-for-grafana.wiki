@@ -12,8 +12,8 @@
     * [Installing RedHat community-powered Grafana operator from OperatorHub](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Installing--RedHat-community-powered-Grafana-operator-from-OperatorHub)
     * [Creating Grafana instance using the RedHat community-powered Grafana-operator](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Creating-Grafana-instance-from-Custom-Resource-managed-by-the-RedHat-community-powered-Grafana-operator)
     * [Creating Grafana Datasorce instance from Custom Resource managed by the RedHat community powered Grafana operator](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Creating-Grafana-Datasorce-instance-from-Custom-Resource-managed-by-the-RedHat-community-powered-Grafana-operator)
-    * [Explore Grafana WEB interface for CNSA project in a k8s OCP environment](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Explore-Grafana-WEB-interface-for-CNSA-project-in-a-k8s-OCP-environment)
-    * [Import the predefined simple dashboard from the example dashboards collection](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Provision-a-simple-example-dashboard-to-your-Grafana-instance-monitoring-a-CNSA-cluster-and-running-in-a-k8s-OCP-environment)
+    * [Importing the predefined dashboard from the example dashboards collection](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Provisioning-a-simple-example-dashboard-to-your-Grafana-instance-monitoring-a-CNSA-cluster-and-running-in-a-k8s-OCP-environment)
+    * [Exploring Grafana WEB interface for CNSA project in a k8s OCP environment](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Exploring-Grafana-WEB-interface-for-CNSA-project-in-a-k8s-OCP-environment)
 
 ### Configuration
 * [API key authentication](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Configuring-a-performance-monitoring-API-key-for-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge)
