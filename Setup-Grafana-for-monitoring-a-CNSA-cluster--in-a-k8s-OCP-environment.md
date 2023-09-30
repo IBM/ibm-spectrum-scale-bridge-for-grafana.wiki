@@ -8,8 +8,10 @@ To solve this problem, you can use the [RedHat community-powered Grafana operato
 * [Creating Grafana Data Source](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Creating-Grafana-Datasorce-instance-from-Custom-Resource-managed-by-the-RedHat-community-powered-Grafana-operator)
 * [Provisioning simple Grafana Dashboard](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Provisioning-a-simple-example-dashboard-to-your-Grafana-instance-monitoring-a-CNSA-cluster-and-running-in-a-k8s-OCP-environment)  
 
-	**NOTE:** All deployment scripts are stored in the sub-folder [examples/openshift_deployment_scripts](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/tree/master/examples/openshift_deployment_scripts), and could be invoked directly during performing the steps above. 
-	**_All examples used here are based on Grafana-Operator version 5 requirements._**. For version 4 please use the scripts from [examples/openshift_deployment_scripts/examples_for_grafana-operator_v4](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/tree/master/examples/openshift_deployment_scripts/examples_for_grafana-operator_v4).
+
+**NOTE:** All deployment scripts are stored in the sub-folder [examples/openshift_deployment_scripts](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/tree/master/examples/openshift_deployment_scripts), and could be invoked directly during performing the steps above. 
+	
+**_All examples used here are based on Grafana-Operator version 5 requirements._**. For version 4 please use the scripts from [examples/openshift_deployment_scripts/examples_for_grafana-operator_v4](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/tree/master/examples/openshift_deployment_scripts/examples_for_grafana-operator_v4).
 
 You might be interested in reading the following articles:
 * [Exploring Grafana WEB interface for a CNSA project in a k8s OCP environment](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Exploring-Grafana-WEB-interface-for-CNSA-project-in-a-k8s-OCP-environment)
