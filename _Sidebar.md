@@ -1,8 +1,8 @@
 # User Guide
 ### [SUPPORT_MATRIX](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/docs/SUPPORT_MATRIX.md)
 ### Installation
-* #### Setup the IBM Spectrum Scale Performance Monitoring Bridge for Grafana (grafana bridge)
-  * [Setup the grafana bridge on a classic IBM Spectrum Scale cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-classic-IBM-Spectrum-Scale-devices)
+* #### Setup the IBM Storage Scale Performance Monitoring Bridge for Grafana (grafana bridge)
+  * [Setup the grafana bridge on a classic IBM Storage Scale cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-classic-IBM-Spectrum-Scale-devices)
   * [Running the grafana bridge in a docker container](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Running-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-in-a-docker-container)
   * [Enabling and using the grafana bridge for performance monitoring of a CNSA cluster in a k8s OCP environment](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Grafana-for-monitoring-a-CNSA-cluster--in-a-k8s-OCP-environment)
 * #### Setup Grafana
@@ -22,7 +22,7 @@
 * [How to setup HTTPS(SSL) connection](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-setup-HTTPS%28SSL%29-connection-for-the-IBM-Spectrum-Scale-bridge-for-Grafana#generate-ssl-certificates)
 
 ### Maintenance
-* [Refresh Spectrum Scale cluster configuration used by bridge](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Refresh-the-IBM-Spectrum-Scale-meta-data-used-by-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-Grafana)
+* [Refresh IBM Storage Scale cluster configuration data cached by grafana bridge](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Refresh-the-IBM-Spectrum-Scale-meta-data-used-by-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-Grafana)
 
 ### Troubleshooting
 * [Grafana Dashboard Panel shows no metric values for a particular entity](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-Dashboard-Panel-shows-no-metric-values-for-a-particular-entity)
