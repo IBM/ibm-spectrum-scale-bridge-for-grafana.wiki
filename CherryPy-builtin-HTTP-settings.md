@@ -1,4 +1,4 @@
-IBM Spectrum Scale bridge for Grafana  is using a CherryPy Server internally for the data exchange over HTTP/HTTPS. The [mycherrypy.conf](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/source/mycherrypy.conf) file is used to set the global attributes on the engine, server, request, response, and log objects.
+IBM Storage Scale bridge for Grafana  is using a CherryPy Server internally for the data exchange over HTTP/HTTPS. The [mycherrypy.conf](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/source/mycherrypy.conf) file is used to set the global attributes on the engine, server, request, response, and log objects.
 
 ```
 [global]

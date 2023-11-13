@@ -8,7 +8,7 @@ _" I don't see any **gpfs_fs_inode_used** metric values for the filesystem **loc
 
 #### Directions for the possible problem investigations
 
-1. Verify the connection between your Grafana Server and the IBM Spectrum Scale bridge for Grafana  data source is established successfully.
+1. Verify the connection between your Grafana Server and the IBM Storage Scale bridge for Grafana  data source is established successfully.
 	
 	[[/images/Troubleshooting/Data_source_connection_check.png]]
 
@@ -41,7 +41,7 @@ _" I don't see any **gpfs_fs_inode_used** metric values for the filesystem **loc
 	```
 	For more info please check the [mmperfmon command reference](https://www.ibm.com/docs/en/spectrum-scale/5.1.5?topic=reference-mmperfmon-command)
 
-4. You can check if the metric returns any values without invoking the IBM Spectrum Scale bridge for Grafana, for example by using [mmperfmon query](https://www.ibm.com/docs/en/spectrum-scale/5.1.5?topic=reference-mmperfmon-command) command.
+4. You can check if the metric returns any values without invoking the IBM Storage Scale bridge for Grafana, for example by using [mmperfmon query](https://www.ibm.com/docs/en/spectrum-scale/5.1.5?topic=reference-mmperfmon-command) command.
 
 	Example output:
 	```console

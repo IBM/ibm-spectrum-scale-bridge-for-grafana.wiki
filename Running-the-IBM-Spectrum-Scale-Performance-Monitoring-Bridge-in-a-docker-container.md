@@ -65,7 +65,7 @@ Now you can add the host running the bridge container to the Grafana monitoring 
 
 
 
-### Using HTTPS(SSL) connection for the IBM Spectrum Scale Performance Monitoring Bridge running in a container
+### Using HTTPS(SSL) connection for the IBM Storage Scale Performance Monitoring Bridge running in a container
 
 
 1. Follow the instructions [Generate SSL certificates](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-setup-HTTPS%28SSL%29-connection-for-the-IBM-Spectrum-Scale-bridge-for-Grafana#generate-ssl-certificates) to generate a private ssl key and a ssl certificate

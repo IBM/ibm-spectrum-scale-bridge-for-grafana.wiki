@@ -37,7 +37,7 @@ myCacheAFMfset_independent1 nfs://scale-15/gpfs/myAFMfs1/myAFMfset1 Dirty       
 ```
 Finally, follow the [Enabling AFM sensors](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=performance-monitoring-using-mmperfmon) instructions to configure the AFM performance data collection on a cache cluster.
 
-Setup the [IBM Spectrum Scale bridge for Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/docs/CLASSIC_SETUP.md) on a home and a cache cluster. Having the bridge installed on both clusters can be useful for getting overall picture about the NFS Throughput/IO Rate on a home cluster side and the AFM data transfers on a cache cluster side at the same time.
+Setup the [IBM Storage Scale bridge for Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/docs/CLASSIC_SETUP.md) on a home and a cache cluster. Having the bridge installed on both clusters can be useful for getting overall picture about the NFS Throughput/IO Rate on a home cluster side and the AFM data transfers on a cache cluster side at the same time.
 Import the [AFM over NFS](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/examples/Example_Dashboards_bundle/AFM/AFM%20over%20NFS%20(home_cache%20cluster%20view)-1620736986309.json) dashbord. It will give you a good start in the AFM traffic observation.
 [[/images/AFM/AFM_oveview.PNG]]
 To check NFS throughput/ IO Rate expand the HOME CLUSTER section

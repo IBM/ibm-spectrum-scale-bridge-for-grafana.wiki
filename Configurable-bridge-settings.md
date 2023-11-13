@@ -1,4 +1,4 @@
-IBM Spectrum Scale bridge for Grafana has a number of configuration options that you can specify in the `config.ini` configuration file or apply as command line arguments at the bridge start. The options values passed as parameters on CLI through the grafana bridge start **have always the higher ranking** as the values stored in the config.ini.
+IBM Storage Scale bridge for Grafana has a number of configuration options that you can specify in the `config.ini` configuration file or apply as command line arguments at the bridge start. The options values passed as parameters on CLI through the grafana bridge start **have always the higher ranking** as the values stored in the config.ini.
 
 **Example**
 
@@ -13,7 +13,7 @@ Log level argument passed through at the bridge start:
 ```
 In this case the bridge will be running in the DEBUG mode
 
-> **Note:** If you prefer editing config.ini file rather than specifying arguments on the command line, you must restart the IBM Spectrum Scale bridge for Grafana for any configuration changes to take effect.
+> **Note:** If you prefer editing config.ini file rather than specifying arguments on the command line, you must restart the IBM Storage Scale bridge for Grafana for any configuration changes to take effect.
 
 ### Comments in a config.ini file
 

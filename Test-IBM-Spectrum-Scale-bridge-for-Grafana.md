@@ -1,4 +1,4 @@
-# Test IBM Spectrum Scale bridge for Grafana
+# Test IBM Storage Scale bridge for Grafana
 
 The test suite includes unittests which you can easily run using nose on your local machine
 

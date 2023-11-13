@@ -19,7 +19,7 @@ API key file _perfmon.keys successfully uploaded to CCR
 }
 ```
 
-3. Provide the API key data to your installed IBM Spectrum Scale Performance Monitoring Bridge. You have three options for doing this:
+3. Provide the API key data to your installed IBM Storage Scale Performance Monitoring Bridge. You have three options for doing this:
    -  Store the API key name and value in the config.ini file and restart the grafana bridge.
 
       ```
