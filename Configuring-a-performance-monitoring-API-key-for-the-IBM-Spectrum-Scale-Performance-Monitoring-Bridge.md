@@ -1,7 +1,7 @@
-Starting with IBM Spectrum Scale version 5.1.1 any client querying the performance data from the IBM Spectrum Scale cluster needs the API key authentication. To create API key for the grafana-bridge application complete the following steps:
+Starting with IBM Storage Scale version 5.1.1 any client querying the performance data from the IBM Storage Scale cluster needs the API key authentication. To create API key for the grafana-bridge application complete the following steps:
 
 
-1. Add the 'scale_grafana' API key to your IBM Spectrum Scale performance monitoring configuration using 'mmperfmon config' command:
+1. Add the 'scale_grafana' API key to your IBM Storage Scale performance monitoring configuration using 'mmperfmon config' command:
 
 ```shell
 # mmperfmon config add --apiKey scale_grafana

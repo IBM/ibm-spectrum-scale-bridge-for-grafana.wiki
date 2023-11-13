@@ -14,7 +14,7 @@ _" I don't see any **gpfs_fs_inode_used** metric values for the filesystem **loc
 
 
 
-2. Verify that the metric name is listed under the IBM Spectrum Scale Performance Monitoring tool [supported metrics](https://www.ibm.com/docs/en/spectrum-scale/5.1.5?topic=tool-list-performance-metrics). Notice the sensor name that provides the metric data.
+2. Verify that the metric name is listed under the IBM Storage Scale Performance Monitoring tool [supported metrics](https://www.ibm.com/docs/en/spectrum-scale/5.1.5?topic=tool-list-performance-metrics). Notice the sensor name that provides the metric data.
 
 	[[/images/Troubleshooting/GPFSInodeCap_sensor_documentation.png]]
 
@@ -57,4 +57,4 @@ _" I don't see any **gpfs_fs_inode_used** metric values for the filesystem **loc
 	```	
 	From the output data above, it appears that the Performance monitoring tool(zimon) itself does not return any **gpfs_fs_inode_used** values for the localFS filesystem. Since the GPFSInodeCap sensor measures the values every 86400 seconds(1x24h), it could happen that the values for the freshly created file systems only appear after the next measure timepoint.
 
-5. If the problem persists after 24 hours, contact IBM Spectrum Scale Support for further problem investigation.
+5. If the problem persists after 24 hours, contact IBM Storage Scale Support for further problem investigation.

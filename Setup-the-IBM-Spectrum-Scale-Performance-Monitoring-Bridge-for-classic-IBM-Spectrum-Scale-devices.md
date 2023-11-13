@@ -1,6 +1,6 @@
-#### Step 1. Ensure that IBM Spectrum Scale meets prerequisite conditions
+#### Step 1. Ensure that IBM Storage Scale meets prerequisite conditions
 
-The IBM Spectrum Scale system must run 5.1.5.1 or above. For older releases please check the SUPPORT_ MATRIX containing an overview about all grafana-bridge versions and related backend code levels.
+The IBM Storage Scale system must run 5.1.5.1 or above. For older releases please check the SUPPORT_ MATRIX containing an overview about all grafana-bridge versions and related backend code levels.
 
 The bridge works in permanent communication with the pmcollector. Therefore it is recommended to install and run this tool directly on a pmcollector node.
 

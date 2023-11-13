@@ -1,10 +1,10 @@
 Active File Management (AFM) enables sharing of data across clusters, even if the networks are unreliable or have high latency.
 
-An AFM fileset can be enabled on a GPFS-independent fileset. Each fileset has a distinct set of AFM attributes. IBM Spectrum Scale cluster that contains AFM filesets is called a cache cluster. A cache cluster has a relationship with another remote site called the home, where either the cache or the home can be the data source or destination.
+An AFM fileset can be enabled on a GPFS-independent fileset. Each fileset has a distinct set of AFM attributes. IBM Storage Scale cluster that contains AFM filesets is called a cache cluster. A cache cluster has a relationship with another remote site called the home, where either the cache or the home can be the data source or destination.
 
 AFM constantly maintains an active relationship between the cache and the home. Changes are managed per fileset results in modular, scalable architecture capable of supporting billions of files and peta bytes of data. Each AFM-enabled fileset is associated with a single home path.
 
-AFM uses an NFSv3 or NSD (GPFS multi-cluster) protocol for the communication between the home and cache sites. A home export path is either an NFSv3 exported path or a multi-cluster or remote file system, which is mounted at the IBM Spectrum Scale cache cluster. This path is used by an AFM or AFM-DR fileset as a target path for data synchronization between sites. For AFM RO-mode filesets, the target path at the home NFS server can be exported as 'Read-Only' or 'Read/Write'. However, for AFM LU/SW/IW and AFM-DR mode filesets, the target NFS export path must be 'Read/Write'.
+AFM uses an NFSv3 or NSD (GPFS multi-cluster) protocol for the communication between the home and cache sites. A home export path is either an NFSv3 exported path or a multi-cluster or remote file system, which is mounted at the IBM Storage Scale cache cluster. This path is used by an AFM or AFM-DR fileset as a target path for data synchronization between sites. For AFM RO-mode filesets, the target path at the home NFS server can be exported as 'Read-Only' or 'Read/Write'. However, for AFM LU/SW/IW and AFM-DR mode filesets, the target NFS export path must be 'Read/Write'.
 
 Please follow the [AFM configuration instructions](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=afm-creating-relationship-by-using-nfs-protocol) for setting up a home and a cache cluster. 
 
@@ -19,7 +19,7 @@ Path                       Delegations  Clients
 /gpfs/myAFMfs1/myAFMfset2  NONE         *
 
 ```
-Also make sure the **NFS performance sensors** are enabled. For more info please read the [Activate NFS performance monitoring sensors](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=gui-activate-nfs-performance-monitoring-sensors) article in the IBM Spectrum Scale Knowledge Center.
+Also make sure the **NFS performance sensors** are enabled. For more info please read the [Activate NFS performance monitoring sensors](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=gui-activate-nfs-performance-monitoring-sensors) article in the IBM Storage Scale Knowledge Center.
 
 On a cache cluster side you should have AFM filesets with a NFS Server export path(afmTarget) specified, and a primary Gateway node assigned
 ```

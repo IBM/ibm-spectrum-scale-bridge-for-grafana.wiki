@@ -19,10 +19,10 @@ For more info about Grafana provisioning feature please check the [Provision das
 install grafana-8.2.1-1.x86_64.rpm
 wget https://dl.grafana.com/oss/release/grafana-8.2.1-1.x86_64.rpm
 ```
-It’s possible to manage the connection configuration for multiple IBM Spectrum Scale clusters (data sources) in Grafana by adding a YAML config file in the provisioning/datasources directory. Follow reading [Provision an IBM Spectrum Scaledata source](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Make-usage-of-Grafana-Provisioning-feature#provision-an-ibm-spectrum-scale-data-source).
+It’s possible to manage the connection configuration for multiple IBM Storage Scale clusters (data sources) in Grafana by adding a YAML config file in the provisioning/datasources directory. Follow reading [Provision an IBM Storage Scale data source](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Make-usage-of-Grafana-Provisioning-feature#provision-an-ibm-spectrum-scale-data-source).
 
 
-### Provision an IBM Spectrum Scale data source
+### Provision an IBM Storage Scale data source
 
 1. Copy the datasource.yaml file in the ***provisioning/datasources/*** directory of your Grafana instance:
 
@@ -30,7 +30,7 @@ It’s possible to manage the connection configuration for multiple IBM Spectrum
     cd /etc/grafana/provisioning/datasources/
     svn export https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/trunk/examples/grafana_provisioning/datasource.yaml
    ```
-2. Update the datasource.yaml file for the IBM Spectrum Scale clusters you want to monitor with this Grafana instance.
+2. Update the datasource.yaml file for the IBM Storage Scale clusters you want to monitor with this Grafana instance.
     Note: *\<host-ip\>* is the ip of the host running the grafana-bridge.
    ```
     - name: my_scale_cluster1
@@ -94,7 +94,7 @@ You should see the **Available Dashboards** view as soon as you are logged in to
 
 [[/images/AvailableDashboards.PNG]]
 
-In the sidebar, hover the cursor over the Configuration (gear) icon and click Data Sources. The provisioned data source configuration for your IBM Spectrum Scale clusters should appear in the list of data sources.
+In the sidebar, hover the cursor over the Configuration (gear) icon and click Data Sources. The provisioned data source configuration for your IBM Storage Scale clusters should appear in the list of data sources.
 
 [[/images/ProvisionDatasource.PNG]]
 

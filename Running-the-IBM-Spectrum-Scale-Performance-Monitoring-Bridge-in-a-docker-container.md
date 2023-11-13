@@ -1,8 +1,8 @@
-IMPORTANT The IBM Spectrum Scale system must run 5.0.5.2 or above.
+IMPORTANT The IBM Storage Scale system must run 5.0.5.2 or above.
 
 
 
-### On the IBM Spectrum Scale cluster node running pmcollector, enable query remote connection:
+### On the IBM Storage Scale cluster node running pmcollector, enable query remote connection:
 
 
 ```shell
@@ -28,7 +28,7 @@ IMPORTANT The IBM Spectrum Scale system must run 5.0.5.2 or above.
 ```
 
 
-2. Copy the 'mmsdrfs' file from your IBM Spectrum Scale cluster to the 'grafana_bridge/source/gpfsConfig' directory
+2. Copy the 'mmsdrfs' file from your IBM Storage Scale cluster to the 'grafana_bridge/source/gpfsConfig' directory
 cp grafana_bridge/source/gpfsConfig
 
 ```shell
