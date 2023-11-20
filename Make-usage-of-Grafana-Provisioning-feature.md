@@ -1,100 +1,120 @@
-Grafana supports configuration as code through provisioning. Configuration as code is the practice of storing the configuration of your system as a set of configuration files, which can be reused across environments.
 
-At startup, Grafana loads the configuration files from the provisioning directory and provisions the resources listed in the manifests.
-The provisioning directory assumes the following structure:
+It’s possible to manage the connection configuration for multiple IBM Storage Scale clusters (data sources) in Grafana by adding a YAML config file in the provisioning/datasources directory. Follow reading [Provision an IBM Storage Scale data source](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Make-usage-of-Grafana-Provisioning-feature#provision-an-ibm-spectrum-scale-data-source) to manage the connection configuration of multiple IBM Storage Scale clusters running on bare metal in Grafana.
+
+In a cloud environment, data source provisioning can be performed by deploying DataSource CR maintained by RedHat Grafana-Operator.
+Starting with version 5, Redhat Grafana Operator supports [the management of cross-namespace data sources instances]
+(https://grafana-operator.github.io/grafana-operator/docs/examples/crossnamespace/readme/).
+This new feature provides the ability to monitor with a single Grafana instance multiple systems running in a cloud environment. An example of usage such such feature might be the CNSA AFM regional DR setup.
+
+[[/images/Openshift/multiple_ocps_management.png]]
+
+
+The same configuration opportunities can be used for a MIXED environment.
+
+[[/images/Openshift/mixed_environment_management.png]]
+
+
+The placement and number of managed Grafana instances in each particular environment depends on the business strategy
+     1. Centralized or distributed monitoring
+     2. Grafana instance running in a container environment or running externally
+
+
+
+The following example shows how to connect a grafana-bridge running in remote Openshift cluster to a Grafana instance:
+
+A route to the grafana-bridge service path must be deployed to enable external access to grafana-bridge.
+
 ```
-provisioning/
-  datasources/
-    <yaml files>
-  dashboards/
-    <yaml files>
-  notifiers/
-    <yaml files>
-```
-For more info about Grafana provisioning feature please check the [Provision dashboards and data sources tutorial](https://grafana.com/tutorials/provision-dashboards-and-data-sources/).
-
-
-# Grafana Provisioning example
-```
-install grafana-8.2.1-1.x86_64.rpm
-wget https://dl.grafana.com/oss/release/grafana-8.2.1-1.x86_64.rpm
-```
-It’s possible to manage the connection configuration for multiple IBM Storage Scale clusters (data sources) in Grafana by adding a YAML config file in the provisioning/datasources directory. Follow reading [Provision an IBM Storage Scale data source](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Make-usage-of-Grafana-Provisioning-feature#provision-an-ibm-spectrum-scale-data-source).
-
-
-### Provision an IBM Storage Scale data source
-
-1. Copy the datasource.yaml file in the ***provisioning/datasources/*** directory of your Grafana instance:
-
-   ```
-    cd /etc/grafana/provisioning/datasources/
-    svn export https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/trunk/examples/grafana_provisioning/datasource.yaml
-   ```
-2. Update the datasource.yaml file for the IBM Storage Scale clusters you want to monitor with this Grafana instance.
-    Note: *\<host-ip\>* is the ip of the host running the grafana-bridge.
-   ```
-    - name: my_scale_cluster1
-      type: opentsdb
-      access: proxy
-      url: http://<host-ip>:4242
-      isDefault: true
-      jsonData:
-        tsdbResolution: 1
-        tsdbVersion: 2.3
-      editable: true
-   ```
-
-
-You might also be interested in reusing the dashboards from the "Example Dashboards bundle" collection. In this case follow reading [Provision the "Example Dashboards bundle" collection with folders structure to Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Make-usage-of-Grafana-Provisioning-feature#provision-the-example-dashboards-bundle-collection-with-folders-structure-to-grafana).
-
-
-### Provision the "Example Dashboards bundle" collection with folders structure to Grafana
-1. Copy the ***Example_Dashboards_bundle*** directory to your Grafana instance host:
-
-   ```
-    mkdir -p /etc/dashboards
-    cd /etc/dashboards
-    svn export https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/trunk/examples/grafana_dashboards/Example_Dashboards_bundle
-   ```
-2. Copy the dashboards.yaml file in the ***provisioning/dashboards/*** directory of your Grafana instance:
-
-   ```
-    cd /etc/grafana/provisioning/dashboards/
-    svn export https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/trunk/examples/grafana_provisioning/dashboards.yaml
-   ```
-3. Update the grafana server config file to set the ***home dashboard path*** to the Available_Dashboards.json file
-
-   ```
-    cat /etc/grafana/grafana.ini
-    
-    [dashboards]
-    # Path to the default home dashboard. If this value is empty, then Grafana uses StaticRootPath + "dashboards/home.json"
-    default_home_dashboard_path = /etc/dashboards/Example_Dashboards_bundle/home/Available_Dashboards.json
-   ```
-Start the server with systemd
-```
-systemctl daemon-reload
-systemctl start grafana-server
-systemctl enable grafana-server
+﻿kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: grafanabridge
+  namespace: ibm-spectrum-scale
+  labels:
+    app.kubernetes.io/instance: ibm-spectrum-scale
+    app.kubernetes.io/name: grafanabridge
+  annotations:
+    openshift.io/balance: source
+spec:
+  to:
+    kind: Service
+    name: ibm-spectrum-scale-grafana-bridge
+    weight: 100
+  port:
+    targetPort: https
+  tls:
+    termination: passthrough
 ```
 
-Verify that Grafana server has started properly
+In a different OpenShift cluster [deploy a Grafana kind resource](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/tree/master/examples/openshift_deployment_scripts/examples_for_grafana-operator_v5/grafana_deployment).
+
+Grafana instance requires ssl connection data to communicate with a grafana-bridge. With Grafana Operator V.5 it is possible to apply ssl/tls connection data during datasource connection dynamically from a tls secret.
+
+Create a kind secret for storing the ssl cerificate and key from grafana-bridge running in remote OpenShift cluster.
+
 ```
-systemctl status grafana-server
-
-● grafana-server.service - Grafana instance
-   Loaded: loaded (/usr/lib/systemd/system/grafana-server.service; disabled; vendor preset: disabled)
-   Active: active (running) since Thu 2021-10-21 22:33:37 CEST; 2 days ago
-     Docs: http://docs.grafana.org
- Main PID: 27888 (grafana-server)
-   CGroup: /system.slice/grafana-server.service
-           └─27888 /usr/sbin/grafana-server --config=/etc/grafana/grafana.ini --pidfile=/var/run/grafana/grafana-server.pid --packaging=rpm cfg:default.paths.logs=/var/log/grafana cfg:default.paths.data=/var/lib/..
+apiVersion: v1
+data:
+  tls.crt: ''
+  tls.key: ''
+kind: Secret
+metadata:
+  name: grafana-bridge-tls-cert-remote
+type: kubernetes.io/tls
 ```
-You should see the **Available Dashboards** view as soon as you are logged in to the Grafana web interface.
 
-[[/images/AvailableDashboards.PNG]]
+From OpenShift cluster where grafana-bridge is running, copy and temporarily save the grafana-bridge SSL connection data stored in the ibm-spectrum-scale-grafana-bridge-service-cert secret.
 
-In the sidebar, hover the cursor over the Configuration (gear) icon and click Data Sources. The provisioned data source configuration for your IBM Storage Scale clusters should appear in the list of data sources.
+```
+TLS_CERT=`oc get secret ibm-spectrum-scale-grafana-bridge-service-cert -n ibm-spectrum-scale -o json |jq '.data["tls.crt"]' | tr -d \"`
 
-[[/images/ProvisionDatasource.PNG]]
+TLS_KEY=`oc get secret ibm-spectrum-scale-grafana-bridge-service-cert -n ibm-spectrum-scale -o json |jq '.data["tls.key"]' | tr -d \"`
+```
+
+Update the grafana-bridge-tls-cert-remote secret with TLS_CERT and TLS_KEY variables content.
+
+```
+oc get secrets grafana-bridge-tls-cert-remote -n $NAMESPACE -o json  | jq ".data[\"tls.key\"] |= \"$TLS_KEY\"" | jq ".data[\"tls.crt\"] |= \"$TLS_CERT\""| oc apply -f -
+```
+
+Create a GrafanaDatasource kind object with a reference to the grafana-bridge-tls-cert-remote secret and the grafana-bridge route url.
+
+```
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  name: bridge-grafanadatasource-remote
+spec:
+  valuesFrom:
+  - targetPath: "secureJsonData.tlsClientCert"
+    valueFrom:
+      secretKeyRef:
+        key: "tls.crt"
+        name: "grafana-bridge-tls-cert-remote"
+  - targetPath: "secureJsonData.tlsClientKey"
+    valueFrom:
+      secretKeyRef:
+        key: "tls.key"
+        name: "grafana-bridge-tls-cert-remote"
+  datasource:
+    access: proxy
+    editable: true
+    isDefault: true
+    jsonData:
+      httpHeaderName1: Authorization
+      timeInterval: 5s
+      tlsAuth: true
+      tlsSkipVerify: true
+      tsdbVersion: '2.3'
+    name: grafana-bridge-remote
+    secureJsonData:
+      tlsClientCert: ${tls.crt}
+      tlsClientKey: ${tls.key}
+    type: opentsdb
+    url: < grafana-bridge service route url >
+  instanceSelector:
+    matchLabels:
+      dashboards: my-dashboards
+
+```
 
