@@ -19,7 +19,7 @@ The placement and number of managed Grafana instances in each particular environ
 
 
 
-## How to connect a grafana-bridge running in a remote Openshift cluster to a Grafana instance running outside this cluster
+## Connecting a grafana-bridge running in a remote Openshift cluster to a Grafana instance running outside this cluster
 
 Let's make out that the Openshift cluster where the Grafana instance will be deployed and running is called "local-ocp". Another Openshift cluster where the remote gafana-bridge instance already deployed and running is called “remote-ocp”.
 
