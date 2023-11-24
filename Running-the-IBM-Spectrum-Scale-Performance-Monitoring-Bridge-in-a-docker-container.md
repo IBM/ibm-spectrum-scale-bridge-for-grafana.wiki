@@ -6,7 +6,7 @@ IMPORTANT The IBM Storage Scale system must run 5.0.5.2 or above.
 
 
 ```shell
-# vi /opt/IBM/zimon/ZIMonSensors.cfg
+# vi /opt/IBM/zimon/ZIMonCollector.cfg
 
   # Interface over which incoming queries are accepted (default: 127.0.0.1 to
   # prevent queries from remote machines).
