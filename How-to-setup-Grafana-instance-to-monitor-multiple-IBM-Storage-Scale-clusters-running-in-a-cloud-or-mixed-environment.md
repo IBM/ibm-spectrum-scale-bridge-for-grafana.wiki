@@ -153,5 +153,39 @@ Now, you should be able to see both data sources in Grafana web explorer.
 As next you can [provision a Dashboard kind instance](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/tree/master/examples/openshift_deployment_scripts/examples_for_grafana-operator_v5/provision_dashboard) from example dashobards or create your own. 
 
 
+## Performance Monitoring of an AFM RegionalDR setup configured over 2 CNSA clusters (primary and secondary side)
+
+RegionalDR provides asynchronous replication of PVs between two CNSA clusters
+- A primary (cashe) cluster that hosts the application
+- A secondary (home) cluster that is a passive standby for the application
+
+Data is transferred between primary and secondary via NFSv4.1 protocol. The secondary site runs one or more NFS servers that export the independent filesets representing the replication targets. The gateway nodes on the primary site mount those exports and write the data to them.
+
+The End-to-End AFM RegionalDR Performance Monitoring requires metrics observation on both sides: primary and secondary.
+The health of AFM filesets is mapped to the AyncReplication CR Healthy Condition on the primary side. The health of the NFS servers is mapped to the RegionalDR CR Healthy Condition on the secondary side.
 
 
+Provision the "cnsa-afm-over-nfs-dashboard" GrafanaDashboard:
+
+```
+# oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/examples/openshift_deployment_scripts/examples_for_grafana-operator_v5/provision_dashboard/cnsa-afm-over-nfs-dashboard-v5.yml -n grafana-for-cnsa
+grafanadashboard.grafana.integreatly.org/cnsa-afm-nfs-dashboard created
+
+# oc get GrafanaDashboard -n grafana-for-cnsa
+NAME                                   NO MATCHING INSTANCES   LAST RESYNC   AGE
+cnsa-afm-nfs-dashboard                                         23s           23s
+```
+
+Open the "cnsa-afm-over-nfs-dashboard" from dashboards view in Grafana web explorer.
+
+[[/images/Openshift/afm_in_dashboards_view.png]]
+
+You should be able to select your primary side CNSA as _cacheCluster_ source, and secondary side CNSA as _homeCluster_ source.
+
+[[/images/Openshift/cnsa_afm_over_nfs_collapsed.png]]
+
+In the CACHE CLUSTER section you can check the total number of bytes written to the remote system as a result of cache updates, the number of messages that are currently enqueued or used memory in bytes by the messages enqueued.
+ 
+In parallel, you can check NFS throughput/IO Rate in the HOME CLUSTER section. 
+
+[[/images/Openshift/cnsa_afm_over_nfs.png]]
