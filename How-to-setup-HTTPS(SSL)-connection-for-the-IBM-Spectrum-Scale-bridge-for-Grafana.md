@@ -14,7 +14,7 @@ To set up SSL communication between the bridge and the Grafana complete the foll
 
 ```shell
 # openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-  -keyout /etc/bridge_cert/certs/privkey.pem -out /etc/bridge_cert/certs/cert.pem
+  -keyout /etc/bridge_ssl/certs/privkey.pem -out /etc/bridge_ssl/certs/cert.pem
 ```
 
 > Openssl will then ask you a series of questions. You can enter whatever values are applicable, or leave most fields blank. The one field you must  fill in is the ‘Common Name’: enter the hostname which will be used to access the bridge (where the Grafana server running). \
@@ -26,7 +26,7 @@ To set up SSL communication between the bridge and the Grafana complete the foll
 Don't forget to provide the location and the file name of the tls private key and the tls certificate:
 
 ```shell
-# python3 zimonGrafanaIntf.py -p 8443 -t /etc/bridge_cert/certs -k privkey.pem -m cert.pem
+# python3 zimonGrafanaIntf.py -p 8443 -t /etc/bridge_ssl/certs -k privkey.pem -m cert.pem
 ```
 
 

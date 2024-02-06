@@ -24,5 +24,5 @@ Hash sign (the `#` char) is used to comment out lines in a `config.ini` file. If
 ```
 [tls]
 # Directory path of tls key and cert file location
-#tlsKeyPath = /etc/bridge_cert/
+# tlsKeyPath = /etc/bridge_ssl/certs
 ```
