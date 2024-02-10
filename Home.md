@@ -7,5 +7,5 @@ Grafana-bridge is a stand alone Python application that uses a CherryPy server t
 
 [[/images/grafana-bridge-internal-view.png]]
 
-\*  - The communication port must be specified (commented in) in the config.ini file for each plug-in to be activated.
+\*  - The communication port must be specified (commented in) in the config.ini file for each plug-in to be activated.  
 \*\* - The Prometheus endpoints are managed via a JSON file and dynamically registered at startup if the Prometheus API plug-in is enabled.
