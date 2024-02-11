@@ -10,21 +10,36 @@ On the collector node the [CherryPy](https://cherrypy.org/) Python package needs
 
 
 
-#### Step 2. Set up IBM Storage Scale Performance Monitoring Bridge
+#### Step 2. Set up the IBM Storage Scale Performance Monitoring Bridge
 
 Download the [latest version](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/releases) in your favourite directory on the collector node. 
 
 Alternatively you can clone the source code including not published changes (This is not recommended way for environments in Production):
 
 ```shell
-# git clone https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana.git
+# git clone https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana.git grafana-bridge
 
 ```
+
+Depending on whether you want to display the IBM Storage Scale metrics directly in the Grafana dashboard or export them to the Prometheus database, you must enable the corresponding communication port in the config.ini file. You can also monitor the performance data simultaneously with Grafana and write it to the Prometheus database.
+
+Open the config.ini in write mode
+
+```shell
+# vi ./grafana-bridge/source/config.ini
+
+```
+Uncomment the port in the "OpenTSDB API Connection Defaults" section if you want to analyse the metrics with Grafana. To activate the Prometheus Exporter, change the settings in the "Prometheus Exporter API Connection Defaults" section.
+**Please note** that the Prometheus communication connection only works over HTTPS with SSL. You will need to generate an SSL key and certificate and specify their location in the "API SSL OAuth" section.
+
+
+
+#### Step 3. Start the IBM Storage Scale Performance Monitoring Bridge
 
 Start the bridge application by issuing:
 
 ```shell
-# cd source/
+# cd ./grafana-bridge/source/
 
 # python3 zimonGrafanaIntf.py --apiKeyValue
 ```
