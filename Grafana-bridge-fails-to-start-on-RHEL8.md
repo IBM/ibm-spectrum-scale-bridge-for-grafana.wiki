@@ -6,7 +6,7 @@
 2024-03-01 00:00 - MainThread           - ERROR    - Failed to initialize connection to pmcollector: name 'requests' is not defined, quitting
 
 ```
-This issue has been experienced on a RHEL8 system while running the Grafana bridge with Python 3.8. See #187 for more details.
+This issue has been experienced on a RHEL8 system while running the Grafana bridge with Python 3.8. See [#187](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/issues/187) for more details.
 
 
 
