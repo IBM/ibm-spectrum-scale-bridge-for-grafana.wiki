@@ -29,8 +29,55 @@ Open the config.ini in write mode
 # vi ./grafana-bridge/source/config.ini
 
 ```
-Uncomment the port in the "OpenTSDB API Connection Defaults" section if you want to analyse the metrics with Grafana. To activate the Prometheus Exporter, change the settings in the "Prometheus Exporter API Connection Defaults" section.
-**Please note** that the Prometheus communication connection only works over HTTPS with SSL. You will need to generate an SSL key and certificate and specify their location in the "API SSL OAuth" section.
+Uncomment the port in the "OpenTSDB API Connection Defaults" section if you want to analyse the metrics with Grafana. 
+
+```
+##################### OpenTSDB API Connection Defaults ########################
+[opentsdb_plugin]
+# Port number the bridge listening on for Grafana data requests over
+# OpentTSDB plugin
+# 
+# 4242 - for HTTP connections 
+# 8443 - for HTTPS connections 
+# (Default: 4242)
+# port = 4242
+```
+
+To activate the Prometheus Exporter, change the settings in the "Prometheus Exporter API Connection Defaults" section.
+
+```
+##################### Prometheus Exporter API Connection Defaults #############
+[prometheues_exporter_plugin]
+# Port number the bridge listening on for Prometheus server requests;
+# prometheus = 9250
+```
+The IBM Storage Scale Performance Monitoring bridge for Grafana provides several configuration options for secure HTTP/S communication. The default protocol is set to HTTP with Basic Authentication. You will need to generate Base64 encoded password string and store it in the config.ini before starting the bridge.
+
+```
+##################### API Basic Authentication ################################
+[basic_auth]
+# Basic authentication is enabled by default.
+# It is recommended to leave Basic Authentication enabled, especially when 
+# connecting via HTTP. The bridge will validate the username and password 
+# from `Authorization` header of every incoming http request.
+enabled = True
+
+# user name used for bridge api http/s basic authentication
+username = scale_admin
+
+# Base64 encoded password string used for bridge api http/s basic authentication
+# Example string encoding via cli:
+#   $ echo "MyVeryStrongPassw0rd!" |base64
+#   TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
+#
+# password = TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
+#
+# alternatively you can store a Base64 encoded string in a file
+# and specify the file location as the basic authentication password, f.e:
+#   password = /etc/bridge_auth/basic_scale-21
+```
+
+**Note** You can increase the security of API communication by switching to the HTTPS protocol. In this case you will need to generate an SSL key and certificate and specify their location in the API SSL OAuth section.
 
 
 
