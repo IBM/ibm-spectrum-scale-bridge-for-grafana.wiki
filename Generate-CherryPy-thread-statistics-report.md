@@ -22,7 +22,7 @@ To generate the HTML report, enter the fully qualified address of the endpoint /
 
 Example report output:
 
-```{r, echo=FALSE}
-htmltools::includeHTML("./file/internal_report.html")
-```
+
+[[/file/internal_report.html]]
+
 
