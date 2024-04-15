@@ -20,6 +20,6 @@ To generate the HTML report, enter the fully qualified address of the endpoint /
 100 16188  100 16188    0     0  3161k      0 --:--:-- --:--:-- --:--:-- 3952k
 ```
 
-[Example report output](./file/internal_report.html)
+[Example report output](https://htmlpreview.github.io/?url=https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/file/internal_report.html)
 
 
