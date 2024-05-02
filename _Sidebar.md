@@ -23,6 +23,7 @@
 * [Configurable bridge settings](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Configurable-bridge-settings)
 * [CherryPy builtin HTTP server settings](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/CherryPy-builtin-HTTP-settings)
 * [How to setup HTTPS(SSL) connection](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-setup-HTTPS%28SSL%29-connection-for-the-IBM-Spectrum-Scale-bridge-for-Grafana#generate-ssl-certificates)
+* [Start and stop grafana-bridge with systemd](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Start-stop-and-restart-the-IBM-Storage-Scale-Bridge-for-Grafana-using-systemd)
 
 ### Maintenance
 * [Refresh IBM Storage Scale cluster configuration data cached by grafana bridge](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Refresh-the-IBM-Spectrum-Scale-meta-data-used-by-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-Grafana)
