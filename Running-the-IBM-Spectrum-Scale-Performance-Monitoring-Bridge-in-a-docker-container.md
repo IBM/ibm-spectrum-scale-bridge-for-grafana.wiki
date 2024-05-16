@@ -1,23 +1,6 @@
 IMPORTANT The IBM Storage Scale system must run 5.1.1 or above.
 
 
-
-### On the IBM Storage Scale cluster node running pmcollector, enable query remote connection:
-
-
-```shell
-# vi /opt/IBM/zimon/ZIMonCollector.cfg
-
-  # Interface over which incoming queries are accepted (default: 127.0.0.1 to
-  # prevent queries from remote machines).
-  queryinterface = "0.0.0.0"
-
-# systemctl restart pmcollector
-
-```
-
-
-
 ### On a host running docker/podman perform the following steps:
 
 
