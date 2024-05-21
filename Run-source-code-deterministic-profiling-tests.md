@@ -8,7 +8,7 @@ assert resp is not None
 assert os.path.exists(os.path.join(profiler.path, "profiling_format_response.prof"))
 ```
 
-It is also possible to create a runtime statistics dump in the production environment during operation. This can be achieved by setting the **runtime_profiling** variable to True in [analytics.py](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/source/analytics.py) during the startup of the grafana-bridge. For all methods that have been decorated with the get_runtime_statistics function, the Python deterministic profiling set will be called. 
+It is also possible to create a runtime statistics dump in the production environment during operation. This can be achieved by setting the **runtime_profiling** variable to True in the [analytics.py](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/source/analytics.py) file during the startup of the grafana-bridge application. For all methods that have been decorated with the get_runtime_statistics function, the Python deterministic profiling set will be called. 
 
 ```
 @get_runtime_statistics(enabled=analytics.runtime_profiling)
@@ -17,9 +17,9 @@ def __parseHeader(self):
     return HeaderData(**item)
 ```
 
-A profile dump for each method will be written to a file with the signature profiling_<method>.prof. Each method execution results in the overwriting of the file with a new dump.
+A profile dump for each method will be written to a file with the signature 'profiling_<method>.prof'. Each method execution results in the overwriting of the file with a new dump.
 
-The statistics report over all captured dumps can be generated and accessed via the /profiling endpoint.
+The statistics report over all captured dumps can be generated and accessed via the __/profiling__ endpoint.
 
 [[/images/profiling_report.png]]
 
