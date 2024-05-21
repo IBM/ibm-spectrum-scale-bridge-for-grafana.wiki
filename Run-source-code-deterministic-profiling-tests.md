@@ -1,5 +1,3 @@
-# Run source code deterministic profiling tests
-
 The Profiler plugin can be used whenever you make changes to grafana-bridge to get a quick sanity check on the overall performance of the source code. It can help you answer questions such as how many times a particular function was called, or how much total time was spent within that function. The simplest way to create a profile runtime statistics dump of a particular function is to call the Profiler.run() method in the corresponding function unit test.
 
 ```
@@ -10,7 +8,7 @@ assert resp is not None
 assert os.path.exists(os.path.join(profiler.path, "profiling_format_response.prof"))
 ```
 
-It is also possible to create a runtime statistics dump in the production environment during operation. This can be achieved by setting the runtime_profiling variable to True in analytics.py during the startup of the grafana-bridge. For all methods that have been decorated with the get_runtime_statistics function, the Python deterministic profiling set will be called. 
+It is also possible to create a runtime statistics dump in the production environment during operation. This can be achieved by setting the **runtime_profiling** variable to True in [analytics.py](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/source/analytics.py) during the startup of the grafana-bridge. For all methods that have been decorated with the get_runtime_statistics function, the Python deterministic profiling set will be called. 
 
 ```
 @get_runtime_statistics(enabled=analytics.runtime_profiling)
@@ -22,6 +20,8 @@ def __parseHeader(self):
 A profile dump for each method will be written to a file with the signature profiling_<method>.prof. Each method execution results in the overwriting of the file with a new dump.
 
 The statistics report over all captured dumps can be generated and accessed via the /profiling endpoint.
+
+[[/images/profiling_report.png]]
 
 
 However, this should only be done under supervision and for a short period of time.
