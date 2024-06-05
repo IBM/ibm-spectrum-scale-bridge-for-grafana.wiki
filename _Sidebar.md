@@ -34,7 +34,7 @@
 * [Missing Grafana-Operator on an OpenShift cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Missing-Grafana-Operator-on-OpenShift-cluster)
 * [Missing CherryPy packages](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-CherryPy)
 * [What to do if your system is on Python < 3.8](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/What-to-do-if-your-system-is-on-a-Python-version-lower-than-3.8)
-* [Grafana-bridge fails to start on RHEL8](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-bridge-fails-to-start-on-RHEL8)
+* [Grafana-bridge fails to start with Python3.8](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-bridge-fails-to-start-with-Python3.8)
 
 ### Use cases
 * [Monitoring AFM](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-AFM)
