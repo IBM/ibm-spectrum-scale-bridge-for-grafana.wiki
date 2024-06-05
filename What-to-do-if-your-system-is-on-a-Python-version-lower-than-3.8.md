@@ -72,7 +72,7 @@ Should the system be at a lower Python version, it is necessary to install the r
 	If you use the grafana-bridge.service file to start and stop the IBM Storage Scale Bridge for Grafana, you need to update the Python path in the ExecStart command and restart the service.
 
 	```
-	ExecStart=/usr/bin/python3 -u source/zimonGrafanaIntf.py
+	ExecStart=/usr/bin/python3.8 -u source/zimonGrafanaIntf.py
 	
 	```
  
