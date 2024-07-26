@@ -38,6 +38,7 @@
 
 ### Use cases
 * [Monitoring AFM](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-AFM)
+* [Monitoring physica disk latency](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-physical-disks-write-latency)
 
 ### Designing dashboards
 * [Transform graph to table](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Table-panel-visualization)
