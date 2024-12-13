@@ -35,7 +35,7 @@
 * [Missing CherryPy packages](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-CherryPy)
 * [What to do if your system is on Python < 3.8](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/What-to-do-if-your-system-is-on-a-Python-version-lower-than-3.8)
 * [Grafana-bridge fails to start with Python3.8](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-bridge-fails-to-start-with-Python3.8)
-* [Verify that the grafana-bridge returns data as expected](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Verify-that-the-grafana-bridge-returns-the-data-response-as-expected)
+* [Verify that the grafana-bridge returns data as expected](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Verify-that-the-grafana-bridge-returns-data-as-expected)
 
 ### Use cases
 * [Monitoring AFM](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-AFM)
