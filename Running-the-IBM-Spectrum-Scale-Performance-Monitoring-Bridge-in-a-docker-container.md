@@ -16,8 +16,9 @@ IMPORTANT The IBM Storage Scale system must run 5.1.1 or above.
 ```shell
 # cd grafana_bridge
 
-# podman build -t bridge_image:latest .
+# podman build --format=docker -t bridge_image:latest .
 ```
+**Note:** If you are using docker instead of podman to build images, you can skip the --format=docker parameter.
 
 
 3. Create a share of the ZIMonSensors.cfg file from the pmcollector node
