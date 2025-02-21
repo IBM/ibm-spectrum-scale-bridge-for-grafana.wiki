@@ -37,6 +37,12 @@
 * [Grafana-bridge fails to start with Python3.8](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-bridge-fails-to-start-with-Python3.8)
 * [Grafana-bridge container time is different from a host time](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-bridge-container-time-different-from-host-time)
 * [Verify that the grafana-bridge returns data as expected](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Verify-that-the-grafana-bridge-returns-data-as-expected)
+* #### Helpful HTTP REST Api endpoints:
+  * [/metadata/sensorsconfig]()
+  * [/metadata/time]()
+  * [/metadata/update]()
+  * [/api/search/lookup?m=<metric name>]()
+  * [/prometheus.yml]()
 
 ### Use cases
 * [Monitoring AFM](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-AFM)
