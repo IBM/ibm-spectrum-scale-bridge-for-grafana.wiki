@@ -40,7 +40,7 @@
 * #### Helpful HTTP REST Api endpoints:
   * [/metadata/sensorsconfig](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-Sensorsconfig)
   * [/metadata/time](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-metadata-last-update-time)
-  * [/metadata/update]()
+  * [/metadata/update](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-initiate-metadata-update)
   * [/api/search/lookup?m=<metric name>]()
   * [/prometheus.yml]()
 
