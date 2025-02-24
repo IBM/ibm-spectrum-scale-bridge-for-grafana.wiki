@@ -41,7 +41,8 @@
   * [/metadata/sensorsconfig](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-Sensorsconfig)
   * [/metadata/time](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-metadata-last-update-time)
   * [/metadata/update](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-initiate-metadata-update)
-  * [/api/search/lookup?m=<metric name>]()
+  * [/api/search/lookup](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-search-lookup)
+  * [/api/query/last](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-query-last)
   * [/prometheus.yml]()
 
 ### Use cases

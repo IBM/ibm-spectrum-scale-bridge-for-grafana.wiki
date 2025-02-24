@@ -1,5 +1,5 @@
 
-/metadata/sensorsconfig
+* /metadata/sensorsconfig
 
 	- Supported for both: OpenTSDB API and Prometheus API
 	- Provides details about the performance monitoring sensors configured on the GPFS cluster.

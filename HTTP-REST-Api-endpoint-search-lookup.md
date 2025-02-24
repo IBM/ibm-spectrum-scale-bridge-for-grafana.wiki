@@ -1,5 +1,5 @@
 
-/api/search/lookup
+* /api/search/lookup
 
 	- Supported for OpenTSDB API
 	- This endpoint provides a basic means of searching for metadata

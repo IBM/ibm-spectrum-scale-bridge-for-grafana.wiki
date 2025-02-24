@@ -1,5 +1,5 @@
 
-/api/query/last
+* /api/query/last
 
 	- Supported for OpenTSDB API
 	- This endpoint provides support for accessing the latest value of individual time series. It provides an optimization over a regular query when only the last data point is required 
