@@ -22,7 +22,9 @@ Build the image for the desired version of the UBI base image by setting the --b
 Dependencies in Python packages will be recompiled, built and tested during the image build.
 
 ```shell
-# podman build --format=docker --build-arg=BASE=registry.access.redhat.com/ubi9/ubi:9.5-1741850090 --build-arg=BUILD_ENV=test -t bridge_compile:test .
+# podman build --format=docker \
+--build-arg=BASE=registry.access.redhat.com/ubi9/ubi:9.5-1741850090 \
+--build-arg=BUILD_ENV=test -t bridge_compile:test .
 ```
 
 Verify the build process finished successfully. 
@@ -31,7 +33,10 @@ Make sure the python packages install step in the Dockefile points to the new re
 
 Build image with new ubi requirements file
 
-```
-# podman build --format=docker --build-arg=BASE=registry.access.redhat.com/ubi9/ubi:9.5-1741850090 -t bridge_from_ubi:8.0.4_dev .
+```shell
+# podman build --format=docker \
+--build-arg=BASE=registry.access.redhat.com/ubi9/ubi:9.5-1741850090 \
+-t bridge_from_ubi:8.0.4_dev .
+
 ```
  
