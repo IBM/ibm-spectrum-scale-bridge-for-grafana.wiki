@@ -14,45 +14,24 @@ If the conflicts in the requirements file could not be resolved automatically, o
 Clone repository to your favourite directory on your test system.
 
 ```shell
-# git clone https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana.git bridge_7.0.9-dev
+# git clone https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana.git bridge_8.0.4-dev
 ```
 
-Modify the base image version in the Dockerfile if required.
 
-```
-ARG BASE=registry.access.redhat.com/ubi9/ubi:9.2
-```
-
-Comment in the following rows 
-
-```
-COPY ./requirements/requirements_ubi9.txt  /root/requirements_ubi9.txt
-# COPY ./requirements/requirements_ubi.in  /root/requirements_ubi.in
-
-RUN yum install -y python39 python3-pip
-
-# RUN /usr/bin/python3 -m pip install pip-tools && \
-#     /usr/bin/python3 -m piptools compile /root/requirements_ubi.in  --output-file /root/requirements_ubi9.txt && \
-#     echo "Compiled python packages: $(cat /root/requirements_ubi9.txt)"
-
-RUN /usr/bin/python3 -m pip install -r /root/requirements_ubi9.txt && \
-    echo "Installed python version: $(/usr/bin/python3 -V)" && \
-    echo "Installed python packages: $(/usr/bin/python3 -m pip list)"
-```
-
-The dependencies in python packages will be recompiled, printed out and tested during the image build execution
+Build the image for the desired version of the UBI base image by setting the --build-arg=BASE parameter. In addition, set the build argument BUILD_ENV to "test" to run pip-compile from requirements_ubi.in file.
+Dependencies in Python packages will be recompiled, built and tested during the image build.
 
 ```shell
-# podman build  -t scale_bridge:test_7.0.9_dev .
+# podman build --format=docker --build-arg=BASE=registry.access.redhat.com/ubi9/ubi:9.5-1741850090 --build-arg=BUILD_ENV=test -t bridge_compile:test .
 ```
 
 Verify the build process finished successfully. 
 Copy "Compiled python packages:" section from the CLI output to a new requirements_ubiXXX.txt file. Store the file under <repository directory>/requirements.
-Comment out the previously embedded lines in the Dockerfile. 
 Make sure the python packages install step in the Dockefile points to the new requirements file.
 
-```
-RUN /usr/bin/python3 -m pip install --user -r /root/requirements_ubiXXX.txt 
-```
+Build image with new ubi requirements file
 
-Test image build again. 
+```
+# podman build --format=docker --build-arg=BASE=registry.access.redhat.com/ubi9/ubi:9.5-1741850090 -t bridge_from_ubi:8.0.4_dev .
+```
+ 
