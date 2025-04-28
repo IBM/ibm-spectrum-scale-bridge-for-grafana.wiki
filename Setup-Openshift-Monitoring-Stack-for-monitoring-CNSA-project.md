@@ -26,6 +26,8 @@ oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-
 oc label namespace openshift-user-workload-monitoring scale.spectrum.ibm.com/networkpolicy=allow
 ```
 
-You can use the OpenShift Container Platform metrics query browser to run Prometheus Query Language (PromQL) queries to examine exposed GPFS metrics visualised on a graph.
+After creating the service monitor, to verify that the GPFS metric endpoints have been successfully detected, navigate to the Observe tab in the OpenShift console. From the Targets menu, filter the targets by user. You should see several endpoints from the "prometheus-grafanabridge-monitor" ServiceMonitor.
+
+Now, you can use the OpenShift Container Platform metrics query browser to run Prometheus Query Language (PromQL) queries to examine exposed GPFS metrics visualised on a graph.
 
 [[/gifs/ocp_dashboard_gpfs_fs_bytes_written.gif]]
