@@ -19,3 +19,13 @@ To deploy a ServiceMonitor instance in the ibm-spectrum-scale namespace run the 
 oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/refs/heads/master/examples/openshift_deployment_scripts/cnsa_workload_monitoring/grafana_bridge_service_monitor.yaml
 
 ```
+
+**NOTE:** You probably need to label the openshift-user-workload-monitoring namespace with scale.spectrum.ibm.com/networkpolicy=allow to allow ingress and egress communication from this namespace to the ibm-spectrum-scale namespace within your Red Hat OpenShift cluster.
+
+```
+oc label namespace openshift-user-workload-monitoring scale.spectrum.ibm.com/networkpolicy=allow
+```
+
+You can use the OpenShift Container Platform metrics query browser to run Prometheus Query Language (PromQL) queries to examine exposed GPFS metrics visualised on a graph.
+
+[[/gifs/ocp_dashboard_gpfs_fs_bytes_written.gif]]
