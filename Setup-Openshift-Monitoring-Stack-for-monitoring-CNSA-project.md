@@ -31,3 +31,5 @@ After creating the service monitor, to verify that the GPFS metric endpoints hav
 Now, you can use the OpenShift Container Platform metrics query browser to run Prometheus Query Language (PromQL) queries to examine exposed GPFS metrics visualised on a graph.
 
 [[/gifs/ocp_dashboard_gpfs_fs_bytes_written.gif]]
+
+Alternatively, you can visualize and monitor the exposed CNSA performance metrics along with Openshift metrics in a Grafana dashboard. Grafana can be set up inside or outside of the Openshift cluster.
