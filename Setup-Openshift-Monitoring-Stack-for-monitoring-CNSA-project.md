@@ -9,7 +9,7 @@ oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-
 
 As of CNSA 5.2.3, the IBM Storage Scale performance monitoring bridge for Grafana can be configured to run as a Prometheus exporter. This option allows the performance metrics collected within the IBM Storage Scale Container Native Storage Access (CNSA) clusters to be exposed to the [Openshift Monitoring Stack](https://docs.redhat.com/en/documentation/openshift_container_platform/4.18/html/monitoring/about-openshift-container-platform-monitoring).
 
-In addition to configuring the Grafan bridge resource as a Prometheus exporter in the CNSA cluster, an Openshift ServiceMonitor resource must be created in the ibm-spectrum-scale project. This service will establish communication between the Prometheus instance  and the Grafana Bridge service. It also describes how the data should be scraped.
+In addition to configuring the Grafana bridge resource as a Prometheus exporter in the CNSA cluster, an Openshift ServiceMonitor resource must be created in the ibm-spectrum-scale project. This service will establish communication between the Prometheus instance  and the Grafana Bridge service. It also describes how the data should be scraped.
 
 [[/gifs/openshift_expose_gpfs_metrics.gif]]
 
