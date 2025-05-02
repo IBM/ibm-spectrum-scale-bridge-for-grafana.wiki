@@ -40,8 +40,8 @@ oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-
 
 Navigate to the Grafana web interface by retrieving the route with 'oc get routes -n grafana-for-cnsa' and log in.  In the sidebar of the Grafana dashboard, move the cursor over the Dashboards icon (squares) and click on Manage. The deployed dashboards should be listed as members of the **my-folder** folder.
 
-[[/images/Openshift/openshift_and_cnsa_dashboards_list.png]]
+[[/images/Openshift/openshift_and_cnasa_dashboards_list.png]]
 
 Click on the "Openshift cluster and IBM Storage Scale cloud native project overview" dashboard name to start cluster monitoring with a high-level health view.
 
-[[/images/Openshift/openshift_and_cnsa_overview_dashboard.png]]
+[[/images/Openshift/openshift_and_cnasa_overview_dashboard.png]]
