@@ -1,4 +1,4 @@
-You can query Prometheus metrics with from outside the cluster when monitoring your own services, for example CNSA internal performance metrics, with user-defined projects. Read how to [Setup Openshift Monitoring stack for monitoring CNSA project](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Openshift-Monitoring-Stack-for-monitoring-CNSA-project) to get more info.
+You can query Prometheus metrics with from outside the cluster when monitoring your own services, for example the IBM Storage Scale container native internal performance metrics, with user-defined projects. Read how to [Setup Openshift Monitoring stack for monitoring IBM Storage Scale container native project](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Openshift-Monitoring-Stack-for-monitoring-IBM-Storage-Scale-container-native-project) to get more info.
 
 To access this data from outside the cluster, create the thanos-querier route.
 
