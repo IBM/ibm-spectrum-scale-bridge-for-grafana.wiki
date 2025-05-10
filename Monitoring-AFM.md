@@ -38,15 +38,15 @@ myCacheAFMfset_independent1 nfs://scale-15/gpfs/myAFMfs1/myAFMfset1 Dirty       
 Finally, follow the [Enabling AFM sensors](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=performance-monitoring-using-mmperfmon) instructions to configure the AFM performance data collection on a cache cluster.
 
 Setup the [IBM Storage Scale bridge for Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/docs/CLASSIC_SETUP.md) on a home and a cache cluster. Having the bridge installed on both clusters can be useful for getting overall picture about the NFS Throughput/IO Rate on a home cluster side and the AFM data transfers on a cache cluster side at the same time.
-Import the [AFM over NFS](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/examples/Example_Dashboards_bundle/AFM/AFM%20over%20NFS%20(home_cache%20cluster%20view)-1620736986309.json) dashbord. It will give you a good start in the AFM traffic observation.
+Import the [AFM over NFS](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/examples/grafana_dashboards/AFM/AFM%20over%20NFS%20(home_cache%20cluster%20view)-1692394640580.json) dashbord. It will give you a good start in the AFM traffic observation.
 [[/images/AFM/AFM_oveview.PNG]]
 To check NFS throughput/ IO Rate expand the HOME CLUSTER section
 [[/images/AFM/AFM_home.PNG]]
 To check the total number of bytes written to the remote system as a result of cache updates, the number of messages that are currently enqueued or used memory in bytes by the messages enqueued expand the CACHE CLUSTER section
 [[/images/AFM/AFM_cache.PNG]]
 
-For more detailed reports please try out the [AFM FS view](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/examples/Example_Dashboards_bundle/AFM/AFM%20FS%20view-1620737087258.json) and [AFM FSET view](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/examples/Example_Dashboards_bundle/AFM/AFM%20FSET%20view-1620737156393.json) dashboards.
+For more detailed reports please try out the [AFM FS view](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/examples/grafana_dashboards/AFM/AFM%20FS%20view-1692365889446.json) and [AFM FSET view](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/examples/grafana_dashboards/AFM/AFM%20FSET%20view-1692389961004.json) dashboards.
 
 Helpful links:
-- [Active File Management (AFM) features](https://www.ibm.com/docs/en/spectrum-scale/5.1.1?topic=management-active-file-afm-features)
+- [Active File Management (AFM) features](https://www.ibm.com/docs/en/storage-scale/5.2.3?topic=management-active-file-afm-features)
 - [Deep Dive into Spectrum Scale AFM](https://www.ibm.com/support/pages/sites/default/files/inline-files/AFMDeepDive.pdf)
