@@ -1,11 +1,39 @@
 You can use the [grafana-bridge.service](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/grafana-bridge.service) file to give systemd control over starting and stopping the IBM Storage Scale Bridge for Grafana.
 
-**Note:** You may need to edit this file and update the WorkingDirectory path with the path where the IBM Storage Scale bridge source code is located on your machine.
 
-Follow these steps to enable and start the grafana-bridge systemd service: 
+Copy grafana-bridge.service file to `/etc/systemd/system/`: 
 
 ```shell
-# cp <my-grafana-bridge-source-location>/grafana-bridge.service /etc/systemd/system/
+# cp <my-grafana-bridge-source-location>/grafana-bridge.service /etc/systemd/system/grafana-bridge.service
+
+```
+
+Open copied file in the edit mode and check that the WorkingDirectory path points to the grafana-bridge main folder location. 
+
+```shell
+# vi /etc/systemd/system/grafana-bridge.service
+[Unit]
+Description=IBM Storage Scale bridge for Grafana
+After=multi-user.target
+
+[Service]
+Type=simple
+Restart=on-failure
+WorkingDirectory=/opt/IBM/bridge
+ExecStart=/usr/bin/python3 -u source/zimonGrafanaIntf.py
+
+StandardOutput=journal+console
+StandardError=journal+console
+SyslogIdentifier=grafana-bridge
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Enable and start the grafana-bridge systemd service: 
+
+```shell
+
 # sudo systemctl daemon-reload
 # sudo systemctl enable grafana-bridge.service
 # sudo systemctl start grafana-bridge.service
