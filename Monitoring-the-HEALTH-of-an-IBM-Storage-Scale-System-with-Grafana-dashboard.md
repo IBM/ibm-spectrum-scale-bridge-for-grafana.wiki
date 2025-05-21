@@ -8,5 +8,3 @@ Example dashboards in the [gpfs cluster health overview](https://github.com/IBM/
 
 The 'gpfs cluster health overview'  example dashboards are available for both, the for the OpenTSDB and the Prometheus Datasource types. 
 Drilldown does happen via hyperlinks between the individual dashboards: “GPFS Cluster overview”, “Component health view by node selection” and “Component entities health details”, which are based on metadata selection. For this reason, you must import all three dashboards: from the Datasource type with which the Grafana Bridge is registered with Grafana.
-
-
