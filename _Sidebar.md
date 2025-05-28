@@ -32,6 +32,7 @@
 
 ### Maintenance
 * [Refresh IBM Storage Scale cluster configuration data cached by grafana bridge](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Refresh-the-IBM-Spectrum-Scale-meta-data-used-by-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-Grafana)
+* [Accelerate the PrometheusExporter data retrieval time](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Accelerate-the-PrometheusExporter-data-retrieval-time)
 
 ### Troubleshooting
 * [Grafana Dashboard Panel shows no metric values for a particular entity](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-Dashboard-Panel-shows-no-metric-values-for-a-particular-entity)
