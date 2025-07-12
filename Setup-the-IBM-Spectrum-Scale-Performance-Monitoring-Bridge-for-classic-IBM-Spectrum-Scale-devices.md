@@ -110,8 +110,6 @@ tlsKeyFile = privkey.pem
 tlsCertFile = cert.pem
 ```
 
-Additional helpful videos:
-[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg)](https://www.youtube.com/watch?v=a2uICbUhOkI)
 
 
 
@@ -168,3 +166,7 @@ Otherwise check the zserver.log stored in the zimonGrafanaIntf  directory.  Addi
 ```shell
 # systemctl status pmcollector
 ```
+
+
+Additional helpful videos:
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/a2uICbUhOkI/0.jpg)](https://www.youtube.com/watch?v=a2uICbUhOkI)
