@@ -168,5 +168,6 @@ Otherwise check the zserver.log stored in the zimonGrafanaIntf  directory.  Addi
 ```
 
 
-Additional helpful videos:
+#### Related helpful media content
+
 [![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/a2uICbUhOkI/0.jpg)](https://www.youtube.com/watch?v=a2uICbUhOkI)
