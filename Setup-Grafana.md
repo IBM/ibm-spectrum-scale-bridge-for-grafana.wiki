@@ -10,7 +10,8 @@ Define a new data source (Data Sources -> Add new data source)
 
 Select the data source type (OpenTSDB or Prometheus) according to your IBM Storage Scale bridge for Grafana (grafana-bridge) configuration and usage.
 
-Example OpenTSDB Datasource settings
+
+**Example of OpenTSDB Datasource settings**
 
 [[/images/add_opentsdb_datasource.png]]
 
@@ -20,11 +21,12 @@ Example OpenTSDB Datasource settings
 
 
 
-Example Prometheus Datasource settings
+**Example of Prometheus Datasource settings**
 
 [[/images/add_prometheus_datasource.png]]
 
-**NOTE**: You can secure communication between Grafana and the Prometheus server by configuring basic authentication or HTTPS/TLS. For more information, please refer to [Prometheus server configuration documentation](https://prometheus.io/docs/prometheus/latest/configuration/https/) 
+
+**NOTE**: You can secure communication between Grafana and the Prometheus server by configuring basic authentication or HTTPS/TLS. For more information, please refer to [Prometheus server configuration](https://prometheus.io/docs/prometheus/latest/configuration/https/) and Grafana [Prometheus Datasource](https://grafana.com/docs/grafana/latest/datasources/prometheus/) documentation.
 
 
 
