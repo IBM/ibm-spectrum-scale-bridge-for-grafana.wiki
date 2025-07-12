@@ -1,3 +1,10 @@
+
+#### Related helpful media content
+
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/a2uICbUhOkI/0.jpg)](https://www.youtube.com/watch?v=a2uICbUhOkI)
+
+
+
 #### Step 1. Ensure that IBM Storage Scale meets prerequisite conditions
 
 The IBM Storage Scale system must run 5.1.9.4 or above. For older releases please check the [SUPPORT_ MATRIX](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/docs/SUPPORT_MATRIX.md) containing an overview about all grafana-bridge versions and related backend code levels.
@@ -168,6 +175,3 @@ Otherwise check the zserver.log stored in the zimonGrafanaIntf  directory.  Addi
 ```
 
 
-#### Related helpful media content
-
-[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/a2uICbUhOkI/0.jpg)](https://www.youtube.com/watch?v=a2uICbUhOkI)
