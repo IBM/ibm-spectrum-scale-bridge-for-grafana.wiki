@@ -33,6 +33,8 @@ TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
 
 You can increase the security of communication between Grafana and Grafana Bridge by switching to the HTTPS protocol. In this case, you will need to generate an SSL key and certificate. For more details, please read [How to setup HTTPS(SSL) connection for the IBM  Storage Scale bridge for Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-setup-HTTPS%28SSL%29-connection-for-the-IBM-Spectrum-Scale-bridge-for-Grafana#generate-ssl-certificates).
 
+[[/images/grafana_bridge_access_control.png]]
+
 
 
 #### Step 3. Set up the IBM Storage Scale Performance Monitoring Bridge
