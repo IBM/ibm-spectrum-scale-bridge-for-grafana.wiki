@@ -4,7 +4,7 @@
 	- Supported for Prometheus API
 	- This endpoint generates the content of the Prometheus configuration file in YAML format. This includes scrape job definitions for supported [IBM Storage Scale PrometheusExporter endpoints](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/source/prometheus_endpoints.json), based on available cluster configuration data.
 	- **NOTE:** You must have installed the PyYAML Python packages on the host running the IBM Storage Scale bridge for Grafana before starting it.
-	- Further information can be found in the article [Generate Prometheus config.yml flile content using grafana bridge](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Generate-Prometheus-config.yml-flile-content-using-grafana-bridge).
+	- Further information can be found in the article [Generate Prometheus config flile content using grafana bridge](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Generate-Prometheus-config.yml-flile-content-using-grafana-bridge).
 
 
 
