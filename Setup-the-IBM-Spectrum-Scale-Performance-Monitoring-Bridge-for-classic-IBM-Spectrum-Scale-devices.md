@@ -50,6 +50,19 @@ Alternatively you can clone the source code including not published changes (Thi
 
 Depending on whether you want to display the IBM Storage Scale metrics directly in the Grafana dashboard or export them to the Prometheus database, you must enable the corresponding communication port in the config.ini file. You can also monitor the performance data simultaneously with Grafana and write it to the Prometheus database.
 
+IBM Storage Scale Performance Monitoring bridge for Grafana could be configured via command-line flags or a configuration file (config.ini).
+To view all available command-line flags, run 
+
+```shell
+# cd ./grafana-bridge/source/
+
+# python3 zimonGrafanaIntf.py -h
+
+```
+
+If the expected mandatory parameters are not passed through command-line flags, grafana-bridge tries to parse them from the config.ini file.
+This file is located in the _./grafana-bridge/source_ directory by default. You can use the _--configFile_ flag to specify a different configuration file. Read [Configurable bridge settings](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Configurable-bridge-settings) for more information.
+
 Open the config.ini in the write mode
 
 ```shell
