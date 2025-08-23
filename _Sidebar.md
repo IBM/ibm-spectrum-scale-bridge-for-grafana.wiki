@@ -58,6 +58,7 @@
 ### Use cases
 * [Monitoring AFM](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-AFM)
 * [Monitoring physical disk latency](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-physical-disks-write-latency)
+* [Monitoring ESS Hardware metrics](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-ESS-Hardware-metrics)
 * [Monitoring HEALTH of a cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-the-HEALTH-of-an-IBM-Storage-Scale-System-with-Grafana-dashboard)
 * [High level HEALTH view of all managed gpfs devices](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Observe-high-level-health-status-of-all-your-gpfs-devices)
 
