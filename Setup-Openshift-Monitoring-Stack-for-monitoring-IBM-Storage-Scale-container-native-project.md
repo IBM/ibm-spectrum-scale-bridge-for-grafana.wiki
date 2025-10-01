@@ -3,7 +3,7 @@ The OpenShift Container Platform provides the option to enable monitoring for us
 Run the following command to enable monitoring for user defined projects in an Openshift cluster:
 
 ```
-oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/refs/heads/master/examples/openshift_deployment_scripts/cnsa_workload_monitoring/cluster_monitoring_config.yml
+oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/refs/heads/master/examples/openshift_deployment_scripts/cnsa_workload_monitoring/cluster-monitoring-config.yml
 
 ```
 
@@ -16,8 +16,7 @@ In addition to configuring the Grafana bridge resource as a Prometheus exporter 
 To deploy a ServiceMonitor instance in the ibm-spectrum-scale namespace run the following command:
 
 ```
-oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/refs/heads/master/examples/openshift_deployment_scripts/cnsa_workload_monitoring/grafana_bridge_service_monitor.yaml
-
+oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/refs/heads/master/examples/openshift_deployment_scripts/cnsa_workload_monitoring/grafana-bridge-service-monitor.yaml
 ```
 
 **NOTE:** You probably need to label the openshift-user-workload-monitoring namespace with scale.spectrum.ibm.com/networkpolicy=allow to allow ingress and egress communication from this namespace to the ibm-spectrum-scale namespace within your Red Hat OpenShift cluster.
