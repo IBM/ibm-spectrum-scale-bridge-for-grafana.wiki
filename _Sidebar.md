@@ -42,6 +42,7 @@
 * [What to do if your system is on Python < 3.8](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/What-to-do-if-your-system-is-on-a-Python-version-lower-than-3.8)
 * [Grafana-bridge fails to start with Python3.8](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-bridge-fails-to-start-with-Python3.8)
 * [Grafana-bridge container time is different from a host time](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-bridge-container-time-different-from-host-time)
+* [Grafana-bridge container does not return metrics for sensors restricted to a subset of nodes](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-bridge-container-does-not-return-metrics-for-sensors-restricted-to-a-subset-of-nodes)
 * [Verify that the grafana-bridge returns data as expected](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Verify-that-the-grafana-bridge-returns-data-as-expected)
 * #### Helpful HTTP REST Api endpoints:
   * [/metadata/sensorsconfig](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-Sensorsconfig)
