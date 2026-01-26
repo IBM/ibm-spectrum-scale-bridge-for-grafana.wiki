@@ -1,6 +1,6 @@
 The ZIMON pmcollector measures various metric counters with a frequency defined as a sensor period. It stores only the delta value of the readings between 2 points in time.
 In the Grafana panel editor there are five operations available for metric transformation: sum, avg, max, min and rate. 
-The sum, avg, max and min operations allow the aggregation of several values, while the rate operation allows you to change the level of granularity of the values.
+The sum, avg, max and min operations allow the aggregation of several values, while the rate operation allows you to change the level of granularity of the values. The rate() function calculates the average rate at which a **counter metric** increases per second over a specified time range. 
 
 
 
