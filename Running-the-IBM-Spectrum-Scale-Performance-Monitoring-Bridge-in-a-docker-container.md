@@ -86,3 +86,22 @@ Now you can add the host running the bridge container to the Grafana monitoring 
  Prometheus Exporter Api listening on Prometheus requests
 2024-03-12 20:47 - MainThread                               - INFO     - server started
 ```
+
+
+
+### Using a custom config.ini file at container runtime
+
+You could skip passing configuration parameters as environment variables when the container starts. Instead, make a copy of the config.ini file, adjust it with your own settings, and mount that customized file into the container when you run it.
+
+```shell
+# git clone https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana.git bridge_9.0.2
+
+# cd bridge_9.0.2
+
+# cp source/config.ini /home/config/config_v9.0.2.ini
+
+# vi /home/config/config_v9.0.2.ini
+
+# podman run -dt -p 4242:4242,9250:9250 -v /tmp:/var/log/ibm_bridge_for_grafana --mount type=bind,src=/home/zimon/ZIMonSensors.cfg,target=/opt/IBM/zimon/ZIMonSensors.cfg,ro=true --mount type=bind,src=/home/config/config_v9.0.2.ini,target=/opt/IBM/bridge/config.ini,ro=true --tz CET --pod new:my-bridge-basic-auth-test-pod --name bridge-basic-auth-test scale_bridge:test_9.0.2
+
+```

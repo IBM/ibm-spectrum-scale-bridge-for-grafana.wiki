@@ -74,5 +74,5 @@ If any troubleshooting is required, you can verify the metric types using the HT
 If you are running grafana-bridge in a container, you can disable raw counters by using the environment variable "RAWCOUNTERS=False" when deploying the pod.
 
 ```console
-# podman run -dt -p 4242:4242,9250:9250 -e "SERVER=9.1XX.XXX.XX4" -e "APIKEYVALUE=25561963-29bb-4d7c-85fb-cdea55dd2ae5" -e "PORT=4242" -e "PROMETHEUS=9250" -e "PROTOCOL=http" -e "BASICAUTH=True" -e "BASICAUTHUSER=scale_admin" -e "BASICAUTHPASSW=TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==" -e "LOGLEVEL=5" -e "RAWCOUNTERS=False" -v /tmp:/var/log/ibm_bridge_for_grafana --mount type=bind,src=/home/zimon/ZIMonSensors.cfg,target=/opt/IBM/zimon/ZIMonSensors.cfg,ro=true --tz CET --pod new:my-bridge-basic-test-pod --name bridge-basic-test scale_bridge:test_8.0.6
+# podman run -dt -p 4242:4242,9250:9250 -e "SERVER=9.1XX.XXX.XX4" -e "APIKEYVALUE=25561963-29bb-4d7c-85fb-cdea55dd2ae5" -e "PORT=4242" -e "PROMETHEUS=9250" -e "PROTOCOL=http" -e "BASICAUTH=True" -e "BASICU=scale_admin" -e "BASICP=TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==" -e "LOGLEVEL=5" -e "RAWCOUNTERS=False" -v /tmp:/var/log/ibm_bridge_for_grafana --mount type=bind,src=/home/zimon/ZIMonSensors.cfg,target=/opt/IBM/zimon/ZIMonSensors.cfg,ro=true --tz CET --pod new:my-bridge-basic-test-pod --name bridge-basic-test scale_bridge:test_8.0.6
 ```

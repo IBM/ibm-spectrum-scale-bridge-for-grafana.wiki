@@ -15,7 +15,7 @@ To avoid any missing data, mount mmsdrfs instead of ZIMonSensors.cfg in the graf
  
 ```console
 
-# podman run -dt -p 4242:4242,9250:9250 -e "SERVER=9.1XX.XXX.X54" -e "APIKEYVALUE=c234c7af-c2d7-43c2-97b5-3bcbddbd7a1d" -e "PORT=4242" -e "PROMETHEUS=9250" -e "PROTOCOL=http" -e "BASICAUTH=True" -e "BASICAUTHUSER=scale_admin" -e "BASICAUTHPASSW=TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==" -e "LOGLEVEL=5" -e "RAWCOUNTERS=False" -v /tmp:/var/log/ibm_bridge_for_grafana --mount type=bind,src=mmsdrfs,target=/var/mmfs/gen/mmsdrfs,ro=true --tz CET --pod new:my-bridge-basic-auth-test-pod --name bridge-basic-auth-test scale_bridge:test_9.0.1_dev
+# podman run -dt -p 4242:4242,9250:9250 -e "SERVER=9.1XX.XXX.X54" -e "APIKEYVALUE=c234c7af-c2d7-43c2-97b5-3bcbddbd7a1d" -e "PORT=4242" -e "PROMETHEUS=9250" -e "PROTOCOL=http" -e "BASICAUTH=True" -e "BASICU=scale_admin" -e "BASICP=TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==" -e "LOGLEVEL=5" -e "RAWCOUNTERS=False" -v /tmp:/var/log/ibm_bridge_for_grafana --mount type=bind,src=mmsdrfs,target=/var/mmfs/gen/mmsdrfs,ro=true --tz CET --pod new:my-bridge-basic-auth-test-pod --name bridge-basic-auth-test scale_bridge:test_9.0.1_dev
 7d735c2df8e5026209d1c817063e79949d1f07ed88af94e02983be8c7e704ec2
 
 ```

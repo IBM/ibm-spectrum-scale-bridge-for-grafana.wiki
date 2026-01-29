@@ -58,7 +58,7 @@
 
 	Example output:
 	```console
-    [root@myhost ~]#  podman run -dt -p 4242:4242,9250:9250 -e "SERVER=9.1XX.XXX.XXX" -e "APIKEYVALUE=54dc249a-6de2-4399-bec0-6155f35ff3c7" -e "PORT=4242" -e 	   "PROMETHEUS=9250" -e "PROTOCOL=http" -e "BASICAUTH=True" -e "BASICAUTHUSER=scale_admin" -e "BASICAUTHPASSW=TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg=="  -v /tmp:/var/log/ibm_bridge_for_grafana --mount type=bind,src=/home/zimon/ZIMonSensors.cfg,target=/opt/IBM/zimon/ZIMonSensors.cfg,ro=true --pod new:my-bridge-basic-auth-test-pod --name bridge-basic-auth-test scale_bridge:test_8.0.1_dev
+    [root@myhost ~]#  podman run -dt -p 4242:4242,9250:9250 -e "SERVER=9.1XX.XXX.XXX" -e "APIKEYVALUE=54dc249a-6de2-4399-bec0-6155f35ff3c7" -e "PORT=4242" -e 	   "PROMETHEUS=9250" -e "PROTOCOL=http" -e "BASICAUTH=True" -e "BASICU=scale_admin" -e "BASICP=TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg=="  -v /tmp:/var/log/ibm_bridge_for_grafana --mount type=bind,src=/home/zimon/ZIMonSensors.cfg,target=/opt/IBM/zimon/ZIMonSensors.cfg,ro=true --pod new:my-bridge-basic-auth-test-pod --name bridge-basic-auth-test scale_bridge:test_8.0.1_dev
 	88b828af73324e7a3508485914fbc6539d45a340b858a58b7f610a0bea157994
 	
 	[root@myhost ~]# podman container inspect -f '{{.NetworkSettings.IPAddress}}' bridge-basic-auth-test
