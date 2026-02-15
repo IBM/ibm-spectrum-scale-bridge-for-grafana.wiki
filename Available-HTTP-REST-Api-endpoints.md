@@ -1,6 +1,5 @@
 
-grafana-bridge provides a REST API that exposes supplementary endpoints designed to support in-depth analysis and operational management of its available features. To view all availble endpoints for registered and running Api's in the real time, access:
- http(s)://<graana-bridge ip>:<api port>/endpoints. 
+grafana-bridge provides a REST API that exposes supplementary endpoints designed to support in-depth analysis and operational management of its available features. To view all availble endpoints for registered and running Api's in the real time, access: ´http(s)://<graana-bridge ip>:<api port>/endpoints´. 
  
 All endpoints:
  
@@ -11,15 +10,15 @@ All endpoints:
  * [/metadata/sensormetrics](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-Sensormetrics)  
 
 
-OpenTsdbApi
-        /api/query
-        /api/query/last
-        /api/suggest
-        /api/search/lookup
-        /api/aggregators
-        /api/config/filters
+**OpenTsdbApi** -
+ * /api/query
+ * [/api/query/last](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-query-last)
+ * /api/suggest
+ * [/api/search/lookup](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-search-lookup)
+ * /api/aggregators
+ * /api/config/filters
 
-PrometheusExporter
+**PrometheusExporter**
         /exporter_metrics_endpoints
         /labels
         /filters
