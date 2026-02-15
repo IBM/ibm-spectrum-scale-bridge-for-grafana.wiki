@@ -4,7 +4,7 @@ grafana-bridge provides a REST API that exposes supplementary endpoints designed
  
 All endpoints:
  
- MetadataHandler- __these endpoints are available for both the OpenTSDB Api and the PrometheusExporter api. They provide system‑configuration data used to build performance metadata, and they also enable actions on that metadata, such as triggering a metadata refresh__.  
+ **MetadataHandler** - _these endpoints are available for both the OpenTSDB Api and the PrometheusExporter Api. They provide system‑configuration data used to build performance metadata, and they also enable actions on that metadata, such as triggering a metadata refresh_.  
  * [/metadata/update](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-initiate-metadata-update)  
  * [/metadata/time](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-metadata-last-update-time)  
  * [/metadata/sensorsconfig](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-Sensorsconfig)  
