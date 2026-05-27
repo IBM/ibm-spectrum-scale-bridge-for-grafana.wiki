@@ -22,7 +22,7 @@ The IBM Storage Scale bridge for Grafana (version 9.0.3 and later) includes a bu
    vi source/analytics.py
    ```
 
-2. Change the setting  `http_metrics_enabled` to `True`:
+2. Change the setting  _http_metrics_enabled_ to __True__:
    ```bash
    http_metrics_enabled = True
    ```
@@ -36,33 +36,31 @@ That's it! The bridge is now collecting performance metrics.
 
 ### Step 2: View Your Metrics
 
-You can access metrics through simple web URLs. The `/http_metrics` endpoint is available on both ports:
-- **OpenTSDB plugin:** port 4242
-- **Prometheus plugin:** port 9250
-
+You can access metrics through simple web URLs. The `/http_metrics` endpoint is available on both ports: OpenTSDB and Prometheus.
+View metrics in your browser:
 ```bash
-# View metrics in your browser (Prometheus format)
-# For OpenTSDB plugin:
+# For OpenTSDB api:
 http://bridge-host-ip:4242/http_metrics
-# For Prometheus plugin:
+# For PrometheusExporter api:
 http://bridge-host-ip:9250/http_metrics
+```
 
 # Or use curl with authentication
+```bash
 curl -u scale_admin:password http://bridge-host-ip:4242/http_metrics
-# Or for Prometheus plugin:
 curl -u scale_admin:password http://bridge-host-ip:9250/http_metrics
 ```
 
 ## Understanding the Settings
 
-### Main Setting: `http_metrics_enabled`
+### Main Setting: __http_metrics_enabled__
 
 Located in [`source/analytics.py`](../source/analytics.py:27)
 
 - **`True`** (Recommended): Metrics are collected and available via REST API
 - **`False`**: Metrics are only written to log files
 
-### Optional Setting: `inspect_special`
+### Optional Setting: __inspect_special__
 
 You can enable these for more detailed troubleshooting:
 
