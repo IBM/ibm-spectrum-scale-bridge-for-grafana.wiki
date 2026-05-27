@@ -36,7 +36,7 @@ That's it! The bridge is now collecting performance metrics.
 
 ### Step 2: View Your Metrics
 
-You can access metrics through simple web URLs. The `/http_metrics` endpoint is available on both ports: openTSDB and prometheus.
+You can access metrics through simple web URLs. The _`/http_metrics`_ endpoint is available on both ports: openTSDB and prometheus.
 View metrics in your browser:
 ```bash
 # For OpenTSDB api:
@@ -64,7 +64,6 @@ Located in [`source/analytics.py`](../source/analytics.py:27)
 
 You can enable these for more detailed troubleshooting:
 
-#### `inspect_special`
 ```python
 inspect_special = 3  # Values: 0-5
 ```
@@ -82,7 +81,7 @@ inspect_special = 3  # Values: 0-5
 
 ## Available Endpoints
 
-### 1. `/http_metrics` - Main Metrics Endpoint
+### 1. _/http_metrics_ - Main Metrics Endpoint
 
 This is your primary endpoint for accessing performance data. Available on both OpenTSDB (port 4242) and Prometheus (port 9250) plugins.
 
@@ -118,7 +117,7 @@ curl -u scale_admin:password "http://bridge-host-ip:4242/http_metrics?format=ope
 - `format`: Choose output format (prometheus, json, csv, opentsdb)
 - `limit`: Number of recent metrics to return (for JSON and CSV only)
 
-### 2. `/internal_stats` - Statistics Summary
+### 2. _/internal_stats_ - Statistics Summary
 
 Returns summary statistics about the metrics collection system itself, including:
 - Total number of requests processed
@@ -153,7 +152,7 @@ curl -u scale_admin:password http://bridge-host-ip:4242/internal_stats
 - Verify the metrics collection is working
 - Get a quick overview without retrieving all metrics data
 
-### 3. `/bundle_ids` - Query Tracking
+### 3. _/bundle_ids_ - Query Tracking
 
 Lists all tracked query groups (useful for debugging specific dashboard issues).
 
