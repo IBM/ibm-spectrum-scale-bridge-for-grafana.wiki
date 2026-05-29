@@ -34,3 +34,8 @@ All endpoints:
 **RestHelpGenerator** -
  * /endpoints
  
+**HTTPMetricsAPI** -
+ * /http_metrics
+ * /internal_stats
+ * /bundle_ids
+ 
