@@ -37,7 +37,7 @@
  
 	Example output:
 	```console
-    # curl http://10.88.3.241:4242/http_metrics -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
+    # curl http://10.88.3.241:9250/http_metrics -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
 	# HELP perfmon_response_duration time in seconds how long perfmon took to complete response_duration
 	# TYPE perfmon_response_duration gauge
 	perfmon_response_duration{bundle_id="688bda182a9a2fb7",collector_name="GPFSNSDDisk"} 0.076094 1780066376000

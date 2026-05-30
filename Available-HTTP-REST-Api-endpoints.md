@@ -35,7 +35,7 @@ All endpoints:
  * /endpoints
  
 **HTTPMetricsAPI** -
- * /http_metrics
+ * [/http_metrics](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-http_metrics)
  * /internal_stats
  * /bundle_ids
  
