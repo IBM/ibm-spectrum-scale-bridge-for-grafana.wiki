@@ -122,7 +122,7 @@ You could skip passing configuration parameters as environment variables when th
  
  
   
-// create custom config.ini from template 
+// create custom config.ini from template and specify at least mandatory parameters
 
 # cp source/config.ini /home/config/config_custom.ini
 
