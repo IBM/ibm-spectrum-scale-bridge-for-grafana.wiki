@@ -94,14 +94,86 @@ Now you can add the host running the bridge container to the Grafana monitoring 
 You could skip passing configuration parameters as environment variables when the container starts. Instead, make a copy of the config.ini file, adjust it with your own settings, and mount that customized file into the container when you run it.
 
 ```shell
-# git clone https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana.git bridge_9.0.2
 
-# cd bridge_9.0.2
+// create scale_grafana api key on scale cluster
 
-# cp source/config.ini /home/config/config_v9.0.2.ini
+# mmperfmon config add --apikey scale_grafana
 
-# vi /home/config/config_v9.0.2.ini
 
-# podman run -dt -p 4242:4242,9250:9250 -v /tmp:/var/log/ibm_bridge_for_grafana --mount type=bind,src=/home/zimon/ZIMonSensors.cfg,target=/opt/IBM/zimon/ZIMonSensors.cfg,ro=true --mount type=bind,src=/home/config/config_v9.0.2.ini,target=/opt/IBM/bridge/config.ini,ro=true --tz CET --pod new:my-bridge-basic-auth-test-pod --name bridge-basic-auth-test scale_bridge:test_9.0.2
+
+// perform image building steps
+
+# git clone https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana.git bridge_latest
+
+# cd bridge_latest
+
+# podman build --format=docker -t bridge_image:latest .
+
+
+
+// make sure ZIMonSensors.cfg from pmcollector could be read from share folder /home/zimon/
+
+// generate ssl key and certificate
+
+# openssl genrsa -out privkey.pem 2048
+
+# openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+  -keyout /etc/bridge_ssl/certs/privkey.pem -out /etc/bridge_ssl/certs/cert.pem
+ 
+ 
+  
+// create custom config.ini from template 
+
+# cp source/config.ini /home/config/config_custom.ini
+
+# vi /home/config/config_custom.ini
+
+
+[opentsdb_plugin]
+# Port number the bridge listening on for Grafana data requests over
+# OpentTSDB plugin
+#
+# 4242 - for HTTP connections
+# 8443 - for HTTPS connections
+# (Default: 4242)
+port = 8443
+
+[prometheues_exporter_plugin]
+# Port number the bridge listening on for Prometheus server requests;
+prometheus = 9250
+
+[connection]
+# Protocol (http, https)
+protocol = https
+
+[tls]
+# Directory path of tls key and cert file location
+tlsKeyPath = /etc/bridge_ssl/certs
+
+# Name of tls private key file
+tlsKeyFile = privkey.pem
+
+# Name of tls certificate file
+tlsCertFile = cert.pem
+
+
+[server]
+# The host name or ip address of the pmcollector node
+server = <pmcollector node ip>
+
+# The https port to use
+serverPort = 9980
+
+# The name of REST HTTPS API key name
+apiKeyName = scale_grafana
+
+# The REST HTTPS API key value, f.e:
+apiKeyValue = <scale_grafana api key value>
+
+
+
+// start container
+
+# podman run -dt -p 4242:4242,9250:9250 -v /etc/bridge_ssl/certs:/etc/bridge_ssl/certs --mount type=bind,src=/home/zimon/ZIMonSensors.cfg,target=/opt/IBM/zimon/ZIMonSensors.cfg,ro=true --mount  type=bind,src=/home/config/config_custom.ini,target=/opt/IBM/bridge/config.ini,ro=true --tz CET --pod new:my-bridge-pod --name bridge-test bridge_image:latest
 
 ```
