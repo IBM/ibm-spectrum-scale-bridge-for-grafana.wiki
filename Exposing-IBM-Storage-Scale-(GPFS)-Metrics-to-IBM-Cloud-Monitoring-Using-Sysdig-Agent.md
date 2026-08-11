@@ -103,8 +103,8 @@ first two values are endpoints of cloud monitoring instance
 
 ### Scale metrics in Cloud Monitoring
 
-![IBM Cloud Monitoring view showing IBM Storage Scale metrics](cloud-monitoring-scale-metrics.png)
+![IBM Cloud Monitoring view showing IBM Storage Scale metrics](images/COS/cloud-monitoring-scale-metrics.png)
 
 ### Cloud Monitoring instance dashboard
 
-![IBM Cloud Monitoring instance dashboard view](cloud-monitoring-instance-dashboard.png)
+![IBM Cloud Monitoring instance dashboard view](images/COS/cloud-monitoring-instance-dashboard.png)
