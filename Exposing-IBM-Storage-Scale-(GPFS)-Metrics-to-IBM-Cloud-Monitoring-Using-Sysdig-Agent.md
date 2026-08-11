@@ -4,8 +4,6 @@ The **IBM Storage Scale Bridge for Grafana** bridges this gap. It reads raw ZiMo
 
 This gives you a single-pane-of-glass view for GPFS disk I/O, CPU, NSD, filesystem throughput and cluster health - with alerting and capacity planning - without needing a standalone Grafana or Prometheus server.
 
----
-
 ## Architecture & Data Flow
 
 ```
