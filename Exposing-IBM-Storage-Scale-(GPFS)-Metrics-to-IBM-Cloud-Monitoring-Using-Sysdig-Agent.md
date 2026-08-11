@@ -1,8 +1,3 @@
-# Exposing IBM Storage Scale (GPFS) Metrics to IBM Cloud Monitoring Using Sysdig Agent
-
----
-
-
 IBM Storage Scale exposes cluster performance data through the internal **ZiMon performance monitoring subsystem**.
 
 The **IBM Storage Scale Bridge for Grafana** bridges this gap. It reads raw ZiMon metric data and re-exposes it in **Prometheus exposition format** on port `9250`. The **Sysdig dragent** - already deployed - scrapes that endpoint and forwards every GPFS metric to your IBM Cloud Monitoring instance.
