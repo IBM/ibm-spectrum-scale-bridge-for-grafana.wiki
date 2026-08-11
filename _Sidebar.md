@@ -22,6 +22,8 @@
   * [Setup Openshift Monitoring Stack for monitoring IBM Storage Scale container native project](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Openshift-Monitoring-Stack-for-monitoring-IBM-Storage-Scale-container-native-project)
   * [Accessing IBM Storage Scale container native (gpfs) metrics from outside the Openshift cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Accessing-the-IBM-Storage-Scale-container-native-metrics-from-outside-the-Openshift-cluster)
   * [Setup Grafana on Openshift Cluster and integrate it with openshift-monitoring-stack ](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Grafana-on-Openshift-cluster-and-integrate-it-with-the-Openshift-monitoring-stack-configured-for-IBM-Storage-Scale-container-native-project-workload-monitoring)
+* #### Exposing gpfs metrics to other application
+  * [Exposing IBM Storage Scale (GPFS) Metrics to IBM Cloud Monitoring Using Sysdig Agent]
 
 ### Configuration
 * [API key authentication](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Configuring-a-performance-monitoring-API-key-for-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge)
