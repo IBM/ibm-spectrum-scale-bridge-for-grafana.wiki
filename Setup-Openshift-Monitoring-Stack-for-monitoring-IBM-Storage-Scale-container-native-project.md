@@ -1,4 +1,4 @@
-The OpenShift Container Platform provides the option to enable monitoring for user-defined projects in addition to the default platform monitoring. Follow [this link](https://docs.redhat.com/en/documentation/openshift_container_platform/4.18/html/monitoring/about-openshift-container-platform-monitoring) to learn more about OpenShift Container Platform monitoring.
+The OpenShift Container Platform provides the option to enable monitoring for user-defined projects in addition to the default platform monitoring. Follow [this link](https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/monitoring/about-ocp-monitoring) to learn more about OpenShift Container Platform monitoring.
 
 Run the following command to enable monitoring for user defined projects in an Openshift cluster:
 
@@ -7,7 +7,7 @@ oc apply -f https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-
 
 ```
 
-As of CNSA 5.2.3, the IBM Storage Scale performance monitoring bridge for Grafana can be configured to run as a Prometheus exporter. This option allows the performance metrics collected within the IBM Storage Scale container native clusters to be exposed to the [Openshift Monitoring Stack](https://docs.redhat.com/en/documentation/openshift_container_platform/4.18/html/monitoring/about-openshift-container-platform-monitoring).
+As of CNSA 5.2.3, the IBM Storage Scale performance monitoring bridge for Grafana can be configured to run as a Prometheus exporter. This option allows the performance metrics collected within the IBM Storage Scale container native clusters to be exposed to the [Openshift Monitoring Stack](https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/monitoring/about-ocp-monitoring).
 
 In addition to configuring the Grafana bridge resource as a Prometheus exporter in the IBM Storage Scale container native cluster, an Openshift ServiceMonitor resource must be created in the ibm-spectrum-scale project. This service will establish communication between the Prometheus instance  and the Grafana Bridge service. It also describes how the data should be scraped.
 
