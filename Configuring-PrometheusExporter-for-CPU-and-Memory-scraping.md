@@ -1,12 +1,10 @@
-## Configuring PrometheusExporter for CPU and Memory Scraping
-
 The IBM Storage Scale Performance Monitoring Tool (ZiMon) collects Linux operating-system metrics — such as CPU utilisation and memory usage — on every node in the cluster alongside the usual GPFS storage metrics. The IBM Storage Scale bridge for Grafana exposes these via its PrometheusExporter plugin through dedicated endpoints.
 
 ---
 
 ### Background
 
-By default, [`prometheus_endpoints.json`](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/source/prometheus_endpoints.json) lists only GPFS sensors (e.g. `GPFSFilesystem`, `GPFSDisk`, …).
+By default, [`prometheus_endpoints.json`](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/source/prometheus_endpoints.json) lists only GPFS sensors (e.g. `GPFSFilesystem`, `GPFSDisk`, ...)
 
 Two additional endpoints are available for Linux OS metrics:
 
@@ -90,7 +88,7 @@ Append the following jobs to the `scrape_configs` section of your `prometheus.ym
 Restart the Prometheus service after modifying the `prometheus.yml` file:
 
 ```shell
-# systemctl restart prometheus
+systemctl restart prometheus
 ```
 
 ---
@@ -109,7 +107,7 @@ curl -k -u scale_admin:<password> https://<grafana_bridge_ip>:9250/metrics_cpu
 curl -k -u scale_admin:<password> https://<grafana_bridge_ip>:9250/metrics_memory
 ```
 
-A successful response will return Prometheus-format text lines beginning with `# HELP` and `# TYPE`.
+A successful response will return Prometheus-format text lines beginning with `# HELP` and `# TYPE`
 
 You can also list all registered PrometheusExporter endpoints via the REST API:
 
