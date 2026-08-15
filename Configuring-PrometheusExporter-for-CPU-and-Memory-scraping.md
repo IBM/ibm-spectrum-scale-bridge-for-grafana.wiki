@@ -1,4 +1,4 @@
-The IBM Storage Scale Performance Monitoring Tool (ZiMon) collects Linux operating-system metrics — such as CPU utilisation and memory usage — on every node in the cluster alongside the usual GPFS storage metrics. The IBM Storage Scale bridge for Grafana exposes these via its PrometheusExporter plugin through dedicated endpoints.
+The IBM Storage Scale Performance Monitoring Tool (ZiMon) collects Linux operating-system metrics - such as CPU utilisation and memory usage - on every node in the cluster alongside the usual GPFS storage metrics. The IBM Storage Scale bridge for Grafana exposes these via its PrometheusExporter plugin through dedicated endpoints.
 
 ---
 
