@@ -6,7 +6,7 @@ By default, the IBM Storage Scale bridge for Grafana PrometheusExporter plugin i
 
 ### Example configuration for adding CPU and memory endpoints to prometheus_endpoints.json
 
-By default, [`prometheus_endpoints.json`](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/source/prometheus_endpoints.json) lists only GPFS sensors (e.g. `GPFSFilesystem`, `GPFSDisk`, …).
+By default, [`prometheus_endpoints.json`](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/source/prometheus_endpoints.json) lists only GPFS sensors (e.g. `GPFSFilesystem`, `GPFSDisk`, ...)
 
 Two additional endpoints are available for Linux OS metrics:
 
@@ -102,7 +102,7 @@ curl -k -u scale_admin:<password> https://<grafana_bridge_ip>:9250/metrics_cpu
 curl -k -u scale_admin:<password> https://<grafana_bridge_ip>:9250/metrics_memory
 ```
 
-A successful response will return Prometheus-format text lines beginning with `# HELP` and `# TYPE`.
+A successful response will return Prometheus-format text lines beginning with `# HELP` and `# TYPE`
 
 You can also list all registered PrometheusExporter endpoints via the REST API:
 
