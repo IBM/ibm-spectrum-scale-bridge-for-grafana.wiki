@@ -1,10 +1,12 @@
-The IBM Storage Scale Performance Monitoring Tool (ZiMon) collects Linux operating-system metrics - such as CPU utilisation and memory usage - on every node in the cluster alongside the usual GPFS storage metrics. The IBM Storage Scale bridge for Grafana exposes these via its PrometheusExporter plugin through dedicated endpoints.
+## Configuring PrometheusExporter for scraping Linux sensors metrics
+
+By default, the IBM Storage Scale bridge for Grafana PrometheusExporter plugin is configured to scrape GPFS sensor metrics. Nevertheless, the IBM Storage Scale Performance Monitoring Tool (ZiMon) also collects Linux operating system metrics—such as CPU utilization and memory usage—on every node in the cluster. You can add the endpoints for Linux sensors to the bridge configuration manually and let Prometheus pull them as well. However, please note that it is generally recommended to use the standard Prometheus NodeExporter to collect Linux-specific OS metrics instead.
 
 ---
 
-### Background
+### Example configuration for adding CPU and memory endpoints to prometheus_endpoints.json
 
-By default, [`prometheus_endpoints.json`](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/source/prometheus_endpoints.json) lists only GPFS sensors (e.g. `GPFSFilesystem`, `GPFSDisk`, ...)
+By default, [`prometheus_endpoints.json`](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/source/prometheus_endpoints.json) lists only GPFS sensors (e.g. `GPFSFilesystem`, `GPFSDisk`, …).
 
 Two additional endpoints are available for Linux OS metrics:
 
@@ -12,11 +14,6 @@ Two additional endpoints are available for Linux OS metrics:
 |---|---|---|
 | `/metrics_cpu` | `CPU` | Per-node CPU utilisation metrics collected by ZiMon |
 | `/metrics_memory` | `Memory` | Per-node memory usage metrics collected by ZiMon |
-
-> **NOTE:** Scraping Linux metrics through the grafana-bridge may decelerate the entire IBM Storage Scale Monitoring System because each scrape triggers a ZiMon query on top of the already-running GPFS metric collection.  
-> For pure Linux host observation, **NodeExporter is the recommended approach**. Use the `/metrics_cpu` and `/metrics_memory` endpoints only when you specifically need OS-level metrics correlated with your Scale data inside the same Prometheus / Grafana instance.
-
----
 
 ### Prometheus scrape job configuration
 
@@ -91,8 +88,6 @@ Restart the Prometheus service after modifying the `prometheus.yml` file:
 systemctl restart prometheus
 ```
 
----
-
 ### Verify the endpoints are reachable
 
 After configuring Prometheus you can verify that the grafana-bridge exposes the new endpoints by querying them directly:
@@ -107,7 +102,7 @@ curl -k -u scale_admin:<password> https://<grafana_bridge_ip>:9250/metrics_cpu
 curl -k -u scale_admin:<password> https://<grafana_bridge_ip>:9250/metrics_memory
 ```
 
-A successful response will return Prometheus-format text lines beginning with `# HELP` and `# TYPE`
+A successful response will return Prometheus-format text lines beginning with `# HELP` and `# TYPE`.
 
 You can also list all registered PrometheusExporter endpoints via the REST API:
 
