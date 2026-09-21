@@ -18,13 +18,16 @@
 * #### Setup Prometheus
   * [Setup Prometheus server](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Prometheus)
   * [Pre-generate Prometheus prometheus.yml file content](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Generate-Prometheus-config.yml-flile-content-using-grafana-bridge)
-  * [Setup Grafana + Prometheus for multi-tenant environments (storage + client clusters)](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Grafana-Prometheus-Multi-Tenant-Storage-and-Client-Clusters)
 * #### Setup Openshift Monitoring stack
   * [Setup Openshift Monitoring Stack for monitoring IBM Storage Scale container native project](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Openshift-Monitoring-Stack-for-monitoring-IBM-Storage-Scale-container-native-project)
   * [Accessing IBM Storage Scale container native (gpfs) metrics from outside the Openshift cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Accessing-the-IBM-Storage-Scale-container-native-metrics-from-outside-the-Openshift-cluster)
   * [Setup Grafana on Openshift Cluster and integrate it with openshift-monitoring-stack ](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Grafana-on-Openshift-cluster-and-integrate-it-with-the-Openshift-monitoring-stack-configured-for-IBM-Storage-Scale-container-native-project-workload-monitoring)
 * #### Exposing gpfs metrics to other application
   * [Exposing IBM Storage Scale (GPFS) Metrics to IBM Cloud Monitoring Using Sysdig Agent](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Exposing-IBM-Storage-Scale-(GPFS)-Metrics-to-IBM-Cloud-Monitoring-Using-Sysdig-Agent)
+
+### Multi-Tenant Environment
+* #### Grafana + Prometheus for Storage and Client Clusters
+  * [Setup Grafana & Prometheus for Multi-Tenant Environments (Storage + Client Clusters)](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setting-Up-Grafana-&-Prometheus-for-Multi%E2%80%90Tenant-Environments-(Storage,-Client-Clusters))
 
 ### Configuration
 * [API key authentication](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Configuring-a-performance-monitoring-API-key-for-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge)
