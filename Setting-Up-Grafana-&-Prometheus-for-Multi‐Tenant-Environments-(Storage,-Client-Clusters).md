@@ -173,15 +173,3 @@ curl -s -k https://<client_cluster_ip>:9251/metadata/sensormetrics | python3 -m 
 > gpfs_health_status{clusterName="storage-cluster"}
 > gpfs_health_status{clusterName="client-cluster"}
 > ```
-
----
-
-## See Also
-
-- [Setup the IBM Spectrum Scale Performance Monitoring Bridge for classic devices](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-classic-IBM-Spectrum-Scale-devices)
-- [Setup Prometheus](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Prometheus)
-- [Setup Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Grafana)
-- [Configuring a performance monitoring API key](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Configuring-a-performance-monitoring-API-key-for-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge)
-- [How to setup HTTPS(SSL) connection](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-setup-HTTPS%28SSL%29-connection-for-the-IBM-Spectrum-Scale-bridge-for-Grafana)
-- [Generate Prometheus config.yml using grafana-bridge](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Generate-Prometheus-config.yml-flile-content-using-grafana-bridge)
-- [Monitor multiple clusters](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-setup-Grafana-instance-to-monitor-multiple-IBM-Storage-Scale-clusters-running-in-a-cloud-or-mixed-environment)
