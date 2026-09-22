@@ -24,11 +24,9 @@ A single Prometheus instance on the storage cluster scrapes both the storage bri
 
 Grafana Bridge must be installed, configured, and running on **both** the storage cluster and the client cluster.
 
-For RPM installation - `yum install gpfs.grafana-bridge`
-For Ansible toolkit installation - [Install Grafana Bridge with installation toolkit](https://www.ibm.com/docs/en/storage-scale/6.0.1?topic=examples-installing-storage-scale-bridge-grafana-installation-toolkit)
-For manual installation - [Setup the grafana bridge on a classic IBM Storage Scale cluster](Setup-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-classic-IBM-Spectrum-Scale-devices)
-
-- We can use a **different Prometheus port** on each cluster to avoid conflicts (e.g. `9250` on storage, `9251` on client)
+- For RPM installation - `yum install gpfs.grafana-bridge`
+- For Ansible toolkit installation - [Install Grafana Bridge with installation toolkit](https://www.ibm.com/docs/en/storage-scale/6.0.1?topic=examples-installing-storage-scale-bridge-grafana-installation-toolkit)
+- For manual installation - [Setup the grafana bridge on a classic IBM Storage Scale cluster](Setup-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-classic-IBM-Spectrum-Scale-devices)
 
 ---
 
