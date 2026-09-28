@@ -5,28 +5,48 @@ This guide walks through end-to-end setup of the IBM Storage Scale Bridge for Gr
 ## Overview
 
 ```
- Client Cluster                      Storage Cluster
- ┌─────────────────────────┐        ┌────────────────────────────────┐
- │  gpfs.grafana-bridge    │        │  gpfs.grafana-bridge           │
- │  port: 9251             │◄──────►│  port: 9250                    │
- └────────────┬────────────┘        │                                │
-              │ /prometheus.yml     │  Prometheus (port 9090)        │
-              │                     │  Grafana    (port 3000)        │
-              └────────────────────►│                                │
-                                    └────────────────────────────────┘
+         ┌───────────────────────────────────────────────────────────┐
+         │                    pmcollector node                       │
+         │   ┌──────────────────────────────────────────────────┐    │
+         │   │  grafana-bridge                                  │    │
+         │   │  /etc/grafanabridge/config.ini                   │    │
+         │   │  /etc/systemd/system/grafana-bridge.service      │    │
+         │   │  port: 9250                                      │    │
+         │   └──────────────────────────────────────────────────┘    │
+         └────────────────────────┬──────────────────────────────────┘
+                                  │ 
+                  ┌───────────────┴─────────────────────┐
+                  ▼                                     ▼
+          ┌─────────────────┐                  ┌─────────────────┐
+          │  Client Cluster │                  │ Storage Cluster │
+          └─────────────────┘                  └────────┬────────┘
+                                                        │
+                                                        │
+                                                        ▼
+                                         ┌──────────────┌───────────────┐
+                                         │  Prometheus  │   Grafana     │
+                                         │  port: 9090  │   port: 3000  │
+                                         └──────────────└───────────────┘
 ```
 
-A single Prometheus instance on the storage cluster scrapes both the storage bridge and the client bridge. Grafana reads from that single Prometheus datasource and uses the `clusterName` label to distinguish metric origins.
+> **Note:** The grafana-bridge must be installed on the **pmcollector node** of each cluster. Prometheus scrapes metrics from both clusters; Grafana reads from Prometheus as its datasource.
 
 ---
 
 ## Step 1 - Set Up Grafana Bridge on Both Clusters
 
-Grafana Bridge must be installed, configured, and running on **both** the storage cluster and the client cluster.
+Grafana Bridge must be installed, configured, and running on **both** the storage cluster and the client cluster. **Install the bridge only on a pmcollector node** of each cluster - the bridge reads performance data collected by the pmcollector daemon.
 
 - For RPM installation - `yum install gpfs.grafana-bridge`
 - For Ansible toolkit installation - [Install Grafana Bridge with installation toolkit](https://www.ibm.com/docs/en/storage-scale/6.0.1?topic=examples-installing-storage-scale-bridge-grafana-installation-toolkit)
 - For manual installation - [Setup the grafana bridge on a classic IBM Storage Scale cluster](Setup-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-classic-IBM-Spectrum-Scale-devices)
+
+Key configuration files on every node where the bridge is installed:
+
+| File | Purpose |
+|------|---------|
+| `/etc/grafanabridge/config.ini` | Bridge configuration (ports, authentication, logs, ...) |
+| `/etc/systemd/system/grafana-bridge.service` | systemd unit that manages the bridge process |
 
 ---
 
@@ -92,21 +112,10 @@ promtool check config /etc/prometheus/prometheus.yml
 
 ---
 
-## Step 4 - Open Firewall on the Storage Cluster
+## Step 4 - Open Firewall Ports
 
-Open firewall port 3000 (Grafana) & 9090 (Prometheus) on storage cluster
-
-```bash
-systemctl unmask firewalld
-systemctl start  firewalld
-systemctl enable firewalld
-
-firewall-cmd --add-port=3000/tcp --permanent   # Grafana
-firewall-cmd --add-port=9090/tcp --permanent   # Prometheus
-firewall-cmd --reload
-
-firewall-cmd --list-all
-```
+Open firewall port **3000** (Grafana) & **9090** (Prometheus) on storage cluster unidirectional.
+Firewall port **9250** on both storage & all client clusters.
 
 ---
 
@@ -116,12 +125,16 @@ Each bridge instance exposes a ready-made Prometheus scrape configuration at `/p
 
 ### 5.1 Fetch each cluster's scrape config
 
+The bridge exposes a ready-made Prometheus scrape config at `/prometheus.yml`. You can append a `jobname_suffix` query parameter to tag jobs with a cluster name or hostname, which helps distinguish targets in Prometheus:
+
 ```bash
 # Storage cluster bridge
-curl -k https://<storage_cluster_ip>:9250/prometheus.yml -o /tmp/prom_storage.yml
+curl -k "https://<storage_cluster_ip>:9250/prometheus.yml?jobname_suffix=<clustername_or_hostname>" \
+  -o /tmp/prom_storage.yml
 
-# Client cluster bridge
-curl -k https://<client_cluster_ip>:9251/prometheus.yml -o /tmp/prom_client.yml
+# Client cluster bridge (also runs on port 9250)
+curl -k "https://<client_cluster_ip>:9250/prometheus.yml?jobname_suffix=<clustername_or_hostname>" \
+  -o /tmp/prom_client.yml
 ```
 
 ### 5.2 Run the merge script
@@ -162,8 +175,8 @@ curl -k https://<storage_cluster_ip>:9250/endpoints
 curl -k https://<storage_cluster_ip>:9250/metadata/time
 
 # Client bridge
-curl -k https://<client_cluster_ip>:9251/endpoints
-curl -s -k https://<client_cluster_ip>:9251/metadata/sensormetrics | python3 -m json.tool
+curl -k https://<client_cluster_ip>:9250/endpoints
+curl -s -k https://<client_cluster_ip>:9250/metadata/sensormetrics | python3 -m json.tool
 ```
 
 > **Note:** Open the Grafana UI at `http://<storage_cluster_ip>:3000`, add your Prometheus datasource pointing to `http://<storage_cluster_ip>:9090` and start building dashboards to see all the storage and client metrics in a same dashboard. Use the `clusterName` label in PromQL to filter by cluster:
