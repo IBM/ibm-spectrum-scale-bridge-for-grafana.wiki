@@ -5,28 +5,26 @@ This guide walks through end-to-end setup of the IBM Storage Scale Bridge for Gr
 ## Overview
 
 ```
-         ┌───────────────────────────────────────────────────────────┐
-         │                    pmcollector node                       │
-         │   ┌──────────────────────────────────────────────────┐    │
-         │   │  grafana-bridge                                  │    │
-         │   │  /etc/grafanabridge/config.ini                   │    │
-         │   │  /etc/systemd/system/grafana-bridge.service      │    │
-         │   │  port: 9250                                      │    │
-         │   └──────────────────────────────────────────────────┘    │
-         └────────────────────────┬──────────────────────────────────┘
-                                  │ 
-                  ┌───────────────┴─────────────────────┐
-                  ▼                                     ▼
-          ┌─────────────────┐                  ┌─────────────────┐
-          │  Client Cluster │                  │ Storage Cluster │
-          └─────────────────┘                  └────────┬────────┘
-                                                        │
-                                                        │
-                                                        ▼
-                                         ┌──────────────┌───────────────┐
-                                         │  Prometheus  │   Grafana     │
-                                         │  port: 9090  │   port: 3000  │
-                                         └──────────────└───────────────┘
+           ┌─────────────────────────────┐
+           │       pmcollector node      │
+           │  ┌───────────────────────┐  │
+           │  │   grafana-bridge      │  │
+           │  │   port: 9250          │  │
+           │  └───────────────────────┘  │
+           └─────────────┬───────────────┘
+                         │ 
+            ┌────────────┴────────────┐
+            ▼                         ▼
+   ┌─────────────────┐       ┌─────────────────┐
+   │  Client Cluster │       │ Storage Cluster │
+   └─────────────────┘       └────────┬────────┘
+                                      │
+                                      │
+                                      ▼
+                       ┌──────────────┌───────────────┐
+                       │  Prometheus  │   Grafana     │
+                       │  port: 9090  │   port: 3000  │
+                       └──────────────└───────────────┘
 ```
 
 > **Note:** The grafana-bridge must be installed on the **pmcollector node** of each cluster. Prometheus scrapes metrics from both clusters; Grafana reads from Prometheus as its datasource.
