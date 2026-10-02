@@ -80,6 +80,7 @@
 # Developer Guide
 * [Run tests](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Test-IBM-Spectrum-Scale-bridge-for-Grafana)
 * [Recompile requirements.txt file](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Recompile-requirements-file-used-by-Python-in-a-container-environment)
+* [Releasing a New Version](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Releasing-a-New-Version)
 * [Understanding build arguments of the grafana-bridge Dockerfile](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Understanding-Build-Arguments-of-the-IBM-Storage-Scale-bridge-for-Grafana-Dockerfile)
 * [Generate CherryPy internal performance report](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Generate-CherryPy-thread-statistics-report)
 * [Run source code deterministic profiling tests](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Run-source-code-deterministic-profiling-tests)

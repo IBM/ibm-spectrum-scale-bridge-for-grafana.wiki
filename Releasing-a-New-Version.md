@@ -1,8 +1,4 @@
-﻿# Automated Release Notes
-
-> **Developer Guide** › Automated Release Notes
-
-This article describes how GitHub releases are created automatically for the
+﻿This article describes how GitHub releases are created automatically for the
 [IBM Storage Scale Bridge for Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana)
 project and what a developer must do before pushing a release tag.
 
@@ -167,14 +163,3 @@ The matched text is written to a temporary file (`release_notes.txt`) which is
 then passed as the `body_path` to `softprops/action-gh-release@v2`. The action
 also sets `generate_release_notes: true`, which appends the categorised PR list
 after your hand-written body.
-
----
-
-## Related files
-
-| File | Purpose |
-|---|---|
-| `.github/workflows/release.yml` | GitHub Actions workflow — triggered by `v*.*.*` tag push |
-| `.github/release.yml` | PR label → release notes category mapping |
-| `docs/RELEASE_NOTES.md` | Hand-written release notes (one section per version) |
-| `source/__version__.py` | Version string (`X.Y.Z` or `X.Y.Z-dev`) |
