@@ -33,6 +33,9 @@ All endpoints:
 
 **RestHelpGenerator** -
  * /endpoints
+
+**HealthCheck** -
+ * [/health](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-health)
  
 **HTTPMetricsAPI** -
  * [/http_metrics](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-http_metrics)
