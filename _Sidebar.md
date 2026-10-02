@@ -34,6 +34,7 @@
 * [Configurable bridge settings](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Configurable-bridge-settings)
 * [CherryPy builtin HTTP server settings](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/CherryPy-builtin-HTTP-settings)
 * [How to setup HTTPS(SSL) connection](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-setup-HTTPS%28SSL%29-connection-for-the-IBM-Spectrum-Scale-bridge-for-Grafana#generate-ssl-certificates)
+* [How to change config at runtime](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-change-config-at-runtime)
 * [Start and stop grafana-bridge with systemd](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Start-stop-and-restart-the-IBM-Storage-Scale-Bridge-for-Grafana-using-systemd)
 * [Configure PrometheusExporter for scraping linux sensor metrics](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Configuring-PrometheusExporter-for-scraping-Linux-sensors-metrics)
 
