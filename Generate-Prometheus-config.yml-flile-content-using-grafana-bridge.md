@@ -1,67 +1,163 @@
-You must add an individual scrape job to the Prometheus configuration file (prometheus.yaml) for each IBM Storage Scale performance data acquisition sensor that you want to expose to Prometheus. 
-Grafana-Bridge can pre-generate the contents of the configuration file in yaml format based on the available cluster configuration data.
-As a prerequisite, you must have installed the PyYAML Python packages on the host running the IBM Storage Scale bridge for Grafana before starting it.
+# Generate Prometheus Configuration (prometheus.yml) for a Single System
 
-Check if the PyYAML package is already installed.
+The IBM Storage Scale Bridge for Grafana (`grafana-bridge`) can automatically pre-generate a complete, ready-to-use Prometheus configuration file (`prometheus.yml`) in YAML format based on the discovered IBM Storage Scale cluster configuration and active sensors.
 
+This is the recommended approach when you are setting up Prometheus to monitor a **single IBM Storage Scale system** and want a turnkey configuration file.
+
+---
+
+## Prerequisites
+
+### 1. PyYAML Python Package
+
+The bridge uses the PyYAML package to generate the YAML output. Verify if `PyYAML` is installed on the host running `grafana-bridge`:
+
+```bash
+pip list | grep -i PyYAML
 ```
-# pip list | grep PyYAML
+
+If not installed, install it and restart the `grafana-bridge` service:
+
+```bash
+pip install PyYAML
+systemctl restart grafana-bridge
 ```
 
-If not, install it and restart the grafana-bridge service.
+### 2. Prometheus Exporter Port & Authentication
 
+By default, the bridge's Prometheus exporter listens on port `9250`. Ensure you have the credentials (`username` and `password` or API key) configured in `config.ini` / `zk.cfg` if basic authentication is enabled.
+
+---
+
+## Query Parameters
+
+The `GET /prometheus.yml` endpoint accepts the following optional query parameters:
+
+| Parameter | Type / Format | Default | Description |
+|---|---|---|---|
+| `job_suffix` | String (`^[A-Za-z0-9_.:-]{1,64}$`) | *(empty)* | Appends a literal suffix to every bridge-generated `job_name` (e.g. `GPFSFilesystem_scale01`). The static `prometheus` self-scrape job is never suffixed. |
+| `internal_metrics` | Boolean (`true` \| `false`) | `false` | When set to `true`, appends two additional scrape jobs for the bridge's internal telemetry: `GrafanaBridgeHttpMetrics` (`/http_metrics`) and `GrafanaBridgeInternalStats` (`/internal_stats`), scraped every 60 s. Requires `http_metrics_enabled` in `analytics.py`. |
+| `target` | Host or Host:Port | *(auto-detected)* | Overrides the scrape target host or `host:port` in `static_configs`. When omitted, the bridge detects its outbound IP address. |
+
+### Query Parameter Examples:
+
+```text
+# Add a cluster suffix
+GET /prometheus.yml?job_suffix=_clusterA
+
+# Include bridge internal observability metrics
+GET /prometheus.yml?internal_metrics=true
+
+# Combine suffix, internal metrics, and custom target host
+GET /prometheus.yml?job_suffix=_clusterA&internal_metrics=true&target=10.0.100.11:9250
 ```
-# pip install PyYAML
 
-# systemctl restart grafana-bridge
-```
+---
 
-Enter the prometheus.yml endpoint in the address bar of a browser using the Prometheus Exporter plugin port
+## How to Retrieve the Configuration
 
-```
-http(s)://<gafana-bridge-ip>:<prometheus-exporter-port>/prometheus.yml
+### Method 1: Using a Web Browser
 
+Enter the `prometheus.yml` endpoint in the address bar of a browser using the Prometheus Exporter plugin port:
+
+```text
+http(s)://<grafana-bridge-ip>:<prometheus-exporter-port>/prometheus.yml
 ```
 
 [[/images/prometheus_endpoint.png]]
 
-You can also retrieve the content of the prometheus.yml via Curl REST API call
+---
 
+### Method 2: Using `curl` REST API Call
+
+#### HTTP with Basic Authentication:
+
+```bash
+curl -v http://<grafana-bridge-ip>:9250/prometheus.yml \
+     -u scale_admin:MyStrongPassword!
 ```
-[root@scale-11 ~]# curl -v http://9.1XX.XXX.254:9250/prometheus.yml -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
-*   Trying 9.1XX.XXX.254:9250...
-* Connected to 9.1XX.XXX.254 (9.1XX.XXX.254) port 9250 (#0)
-* Server auth using Basic with user 'scale_admin'
-> GET /prometheus.yml HTTP/1.1
-> Host: 9.1XX.XXX.254:9250
-> Authorization: Basic c2NhbGVfYWRtaW46VFhsV1pYSjVVM1J5YjI1blVHRnpjM2N3Y21RaENnPT0=
-> User-Agent: curl/7.76.1
-> Accept: */*
->
-* Mark bundle as not supporting multiuse
-< HTTP/1.1 200 OK
-< Content-Type: text/plain;charset=utf-8
-< Server: CherryPy/18.9.0
-< Date: Fri, 31 May 2024 10:55:13 GMT
-< Allow: GET, HEAD, OPTIONS, TOPO
-< Content-Length: 5317
-<
-alerting:
-  alertmanagers:
-  - static_configs:
-    - targets: null
+
+#### HTTPS with TLS Certificates:
+
+```bash
+curl -v --cacert /etc/prometheus/certs/ca.pem \
+     -u scale_admin:MyStrongPassword! \
+     https://<grafana-bridge-ip>:9250/prometheus.yml
+```
+
+---
+
+## Step-by-Step: Deploying `prometheus.yml` to the Prometheus Server
+
+Follow these steps on your Prometheus server host:
+
+### Step 1: Download and Save the Configuration
+
+Fetch the configuration directly into `/etc/prometheus/prometheus.yml`:
+
+```bash
+curl -sf http://<grafana-bridge-ip>:9250/prometheus.yml \
+     -u scale_admin:MyStrongPassword! \
+     -o /etc/prometheus/prometheus.yml
+```
+
+### Step 2: Validate the Configuration
+
+Use `promtool` to verify that the generated YAML file is syntactically valid:
+
+```bash
+promtool check config /etc/prometheus/prometheus.yml
+```
+
+Expected output:
+```text
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+```
+
+### Step 3: Restart or Reload Prometheus
+
+Apply the new configuration by restarting the service or triggering a hot reload:
+
+```bash
+# Restart via systemd
+systemctl restart prometheus
+
+# Or trigger hot reload (if --web.enable-lifecycle is enabled)
+curl -XPOST http://localhost:9090/-/reload
+```
+
+---
+
+## Example Generated Output
+
+Below is an example of the YAML configuration generated by the bridge:
+
+```yaml
 global:
   evaluation_interval: 15s
   query_log_file: /var/log/prometheus/query.log
   scrape_interval: 15s
+
+storage:
+  tsdb:
+    out_of_order_time_window: 2d
+
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets: null
+
 rule_files: null
+
 scrape_configs:
 - job_name: prometheus
   static_configs:
   - targets:
     - localhost:9090
+
 - basic_auth:
-    password: TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
+    password: MyStrongPassword!
     username: scale_admin
   honor_timestamps: true
   job_name: GPFSFilesystem
@@ -71,8 +167,9 @@ scrape_configs:
   static_configs:
   - targets:
     - 10.0.100.11:9250
+
 - basic_auth:
-    password: TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
+    password: MyStrongPassword!
     username: scale_admin
   honor_timestamps: true
   job_name: GPFSNSDDisk
@@ -82,8 +179,9 @@ scrape_configs:
   static_configs:
   - targets:
     - 10.0.100.11:9250
+
 - basic_auth:
-    password: TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
+    password: MyStrongPassword!
     username: scale_admin
   honor_timestamps: true
   job_name: GPFSVFSX
@@ -93,6 +191,25 @@ scrape_configs:
   static_configs:
   - targets:
     - 10.0.100.11:9250
-...
 
+- basic_auth:
+    password: MyStrongPassword!
+    username: scale_admin
+  honor_timestamps: true
+  job_name: GPFSNode
+  metrics_path: /metrics_gpfs_node
+  scheme: http
+  scrape_interval: 10s
+  static_configs:
+  - targets:
+    - 10.0.100.11:9250
 ```
+
+---
+
+## Related Documentation
+
+- [Prometheus configuration structure](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Prometheus-configuration-structure)
+- [Generate scrape configurations for multiple systems](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Generate-Prometheus-scrape-configs-for-multiple-systems)
+- [HTTP REST API endpoint: /prometheus.yml](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-prometheus.yml)
+- [Setup Prometheus Server](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Prometheus)
