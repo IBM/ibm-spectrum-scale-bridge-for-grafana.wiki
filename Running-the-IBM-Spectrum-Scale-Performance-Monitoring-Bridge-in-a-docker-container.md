@@ -184,7 +184,7 @@ apiKeyValue = <scale_grafana api key value>
 When running the bridge inside a container with port publishing (e.g. `-p 9250:9250`), querying the `/prometheus.yml` or `/scrape_configs.yml` endpoint without parameters causes the bridge to detect its internal container IP address (such as `10.88.1.14` in Podman bridge networking):
 
 ```shell
-# podman container inspect -f '{{.NetworkSettings.IPAddress}}' bridge-ssl-auth-test
+# podman container inspect -f '{{.NetworkSettings.IPAddress}}' bridge-test
 10.88.1.14
 ```
 
@@ -195,18 +195,18 @@ Because an external Prometheus server cannot route directly to the container's p
 ```shell
 # podman run -dt -p 4242:4242,9250:9250 \
   --mount type=bind,src=/home/zimon/ZIMonSensors.cfg,target=/opt/IBM/zimon/ZIMonSensors.cfg,ro=true \
-  --mount type=bind,src=/home/config/config_v9.0.2.ini,target=/opt/IBM/bridge/config.ini,ro=true \
+  --mount type=bind,src=/home/config/config_v9.1.3.ini,target=/opt/IBM/bridge/config.ini,ro=true \
   -v /tmp:/var/log/ibm_bridge_for_grafana \
   --tz CET \
-  --pod new:my-bridge-ssl-auth-test-pod \
-  --name bridge-ssl-auth-test \
+  --pod new:my-bridge-test-pod \
+  --name bridge-test \
   scale_bridge:test_9.1.3
 ```
 
 #### 2. Fetch the Prometheus configuration with target override:
 
 * **Default (Container-internal IP):**
-  Querying without `target` defaults to the container's internal IP (`10.88.1.14:9250`):
+  Querying without `target` defaults to the pod  IP (`10.88.1.14:9250`):
   ```shell
   # curl http://localhost:9250/prometheus.yml -u scale_admin:MyStrongPassword!
   ```

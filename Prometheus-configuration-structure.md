@@ -1,5 +1,3 @@
-# Prometheus Configuration Structure for IBM Storage Scale
-
 This article explains the structure and key sections of the Prometheus configuration file (`prometheus.yml`) when scraping performance metrics from the **IBM Storage Scale Bridge for Grafana** (`grafana-bridge`).
 
 ---

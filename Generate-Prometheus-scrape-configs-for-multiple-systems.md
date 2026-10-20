@@ -1,5 +1,3 @@
-# Generate Prometheus Scrape Configurations for Multiple Systems
-
 When monitoring **multiple IBM Storage Scale clusters** (e.g., storage cluster + client/compute clusters, or multi-site deployments), or when integrating IBM Storage Scale metrics into an **existing enterprise Prometheus server**, you should not overwrite the central `prometheus.yml` configuration file.
 
 Instead, use the Grafana Bridge **`GET /scrape_configs.yml`** endpoint combined with the Prometheus **`scrape_config_files`** feature (available in Prometheus 2.43 and later).

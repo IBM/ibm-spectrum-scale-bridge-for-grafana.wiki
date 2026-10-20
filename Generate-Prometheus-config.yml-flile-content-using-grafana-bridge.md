@@ -1,5 +1,3 @@
-# Generate Prometheus Configuration (prometheus.yml) for a Single System
-
 The IBM Storage Scale Bridge for Grafana (`grafana-bridge`) can automatically pre-generate a complete, ready-to-use Prometheus configuration file (`prometheus.yml`) in YAML format based on the discovered IBM Storage Scale cluster configuration and active sensors.
 
 This is the recommended approach when you are setting up Prometheus to monitor a **single IBM Storage Scale system** and want a turnkey configuration file.
