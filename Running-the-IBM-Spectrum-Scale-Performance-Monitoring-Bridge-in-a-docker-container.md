@@ -177,3 +177,65 @@ apiKeyValue = <scale_grafana api key value>
 # podman run -dt -p 8443:8443,9250:9250 -v /etc/bridge_ssl/certs:/etc/bridge_ssl/certs --mount type=bind,src=/home/zimon/ZIMonSensors.cfg,target=/opt/IBM/zimon/ZIMonSensors.cfg,ro=true --mount  type=bind,src=/home/config/config_custom.ini,target=/opt/IBM/bridge/config.ini,ro=true --tz CET --pod new:my-bridge-pod --name bridge-test bridge_image:latest
 
 ```
+
+
+### Generating Prometheus Configuration for the Bridge Running in a Container
+
+When running the bridge inside a container with port publishing (e.g. `-p 9250:9250`), querying the `/prometheus.yml` or `/scrape_configs.yml` endpoint without parameters causes the bridge to detect its internal container IP address (such as `10.88.1.14` in Podman bridge networking):
+
+```shell
+# podman container inspect -f '{{.NetworkSettings.IPAddress}}' bridge-ssl-auth-test
+10.88.1.14
+```
+
+Because an external Prometheus server cannot route directly to the container's private virtual IP and must instead scrape the container **host's IP or FQDN** (where port 9250 is published), pass the `target` query parameter to override the scrape target address in the generated YAML.
+
+#### 1. Start the container with published ports and configuration:
+
+```shell
+# podman run -dt -p 4242:4242,9250:9250 \
+  --mount type=bind,src=/home/zimon/ZIMonSensors.cfg,target=/opt/IBM/zimon/ZIMonSensors.cfg,ro=true \
+  --mount type=bind,src=/home/config/config_v9.0.2.ini,target=/opt/IBM/bridge/config.ini,ro=true \
+  -v /tmp:/var/log/ibm_bridge_for_grafana \
+  --tz CET \
+  --pod new:my-bridge-ssl-auth-test-pod \
+  --name bridge-ssl-auth-test \
+  scale_bridge:test_9.1.3
+```
+
+#### 2. Fetch the Prometheus configuration with target override:
+
+* **Default (Container-internal IP):**
+  Querying without `target` defaults to the container's internal IP (`10.88.1.14:9250`):
+  ```shell
+  # curl http://localhost:9250/prometheus.yml -u scale_admin:MyStrongPassword!
+  ```
+
+* **Correct (Host IP override):**
+  Pass `?target=<host-ip>` to generate targets reachable by Prometheus:
+  ```shell
+  # curl "http://<host-ip>:9250/prometheus.yml?target=<host-ip>" -u scale_admin:MyStrongPassword!
+  ```
+
+  Example output snippet:
+  ```yaml
+  scrape_configs:
+    - basic_auth:
+        password: MyStrongPassword!
+        username: scale_admin
+      honor_timestamps: true
+      job_name: GPFSFilesystem
+      metrics_path: /metrics_gpfs_filesystem
+      scheme: http
+      scrape_interval: 10s
+      static_configs:
+        - targets:
+            - <host-ip>:9250
+  ```
+
+* **Modular scrape configuration files (`/scrape_configs.yml`):**
+  ```shell
+  # curl -sf "http://<host-ip>:9250/scrape_configs.yml?target=<host-ip>&job_suffix=_clusterA" \
+         -u scale_admin:MyStrongPassword! \
+         -o /etc/prometheus/scrape_configs/scale_clusterA.yml
+  ```

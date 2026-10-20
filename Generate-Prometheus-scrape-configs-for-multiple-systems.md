@@ -27,7 +27,7 @@ The `/scrape_configs.yml` endpoint generates a YAML snippet containing only the 
 |---|---|---|---|
 | `job_suffix` | String (`^[A-Za-z0-9_.:-]{1,64}$`) | *(empty)* | Appends a unique suffix to every generated job name (e.g., `GPFSFilesystem_clusterA`, `GPFSNSDDisk_clusterA`). **Essential when monitoring multiple clusters to avoid job name collisions.** |
 | `internal_metrics` | Boolean (`true` \| `false`) | `false` | When `true`, adds scrape jobs for the bridge's internal telemetry: `GrafanaBridgeHttpMetrics<suffix>` (`/http_metrics`) and `GrafanaBridgeInternalStats<suffix>` (`/internal_stats`), scraped every 60 s. |
-| `target` | Host or Host:Port | *(auto-detected)* | Overrides the scrape target address in `static_configs`. |
+| `target` | Host or Host:Port | *(auto-detected)* | Overrides the scrape target address in `static_configs`. **Required when running the bridge inside a container (Podman/Docker)** to replace the internal container IP with the reachable host IP/FQDN. |
 | `path` | Absolute filesystem path | *(empty)* | Instructs the bridge to write the generated YAML directly to a file or directory on the bridge host. |
 
 ---
@@ -88,6 +88,16 @@ curl -sf "http://10.0.200.22:9250/scrape_configs.yml?job_suffix=_clusterB&intern
   && mv /etc/prometheus/scrape_configs/scale_clusterB.yml.tmp \
         /etc/prometheus/scrape_configs/scale_clusterB.yml
 ```
+
+> **Containerized Bridges (Podman / Docker):**
+> If a bridge runs inside a container with published ports, add `&target=<container-host-ip>` to the curl request so Prometheus scrapes the reachable container host IP rather than the internal container virtual IP:
+> ```bash
+> curl -sf "http://10.0.100.11:9250/scrape_configs.yml?target=10.0.100.11&job_suffix=_clusterA&internal_metrics=true" \
+>      -u scale_admin:PasswordA! \
+>      -o /etc/prometheus/scrape_configs/scale_clusterA.yml.tmp \
+>   && mv /etc/prometheus/scrape_configs/scale_clusterA.yml.tmp \
+>         /etc/prometheus/scrape_configs/scale_clusterA.yml
+> ```
 
 > **Tip – Atomic File Replacement:**
 > Notice the use of `.tmp` and `mv`. The atomic `mv` operation prevents Prometheus from reading a partially downloaded or incomplete configuration file during a scrape reload.

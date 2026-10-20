@@ -37,7 +37,7 @@ The `GET /prometheus.yml` endpoint accepts the following optional query paramete
 |---|---|---|---|
 | `job_suffix` | String (`^[A-Za-z0-9_.:-]{1,64}$`) | *(empty)* | Appends a literal suffix to every bridge-generated `job_name` (e.g. `GPFSFilesystem_scale01`). The static `prometheus` self-scrape job is never suffixed. |
 | `internal_metrics` | Boolean (`true` \| `false`) | `false` | When set to `true`, appends two additional scrape jobs for the bridge's internal telemetry: `GrafanaBridgeHttpMetrics` (`/http_metrics`) and `GrafanaBridgeInternalStats` (`/internal_stats`), scraped every 60 s. Requires `http_metrics_enabled` in `analytics.py`. |
-| `target` | Host or Host:Port | *(auto-detected)* | Overrides the scrape target host or `host:port` in `static_configs`. When omitted, the bridge detects its outbound IP address. |
+| `target` | Host or Host:Port | *(auto-detected)* | Overrides the scrape target host or `host:port` in `static_configs`. When omitted, the bridge detects its outbound IP address. **Required when running in a container (Podman/Docker)** to replace the internal container IP with the reachable host IP/FQDN. |
 
 ### Query Parameter Examples:
 
@@ -74,6 +74,15 @@ http(s)://<grafana-bridge-ip>:<prometheus-exporter-port>/prometheus.yml
 
 ```bash
 curl -v http://<grafana-bridge-ip>:9250/prometheus.yml \
+     -u scale_admin:MyStrongPassword!
+```
+
+#### Bridge Running in a Container (Podman / Docker):
+
+When the bridge runs inside a container with port publishing (e.g. `-p 9250:9250`), pass `?target=<container-host-ip>` so that the generated target points to the container host rather than the private internal container IP:
+
+```bash
+curl -sf "http://<container-host-ip>:9250/prometheus.yml?target=<container-host-ip>" \
      -u scale_admin:MyStrongPassword!
 ```
 
