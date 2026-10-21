@@ -117,45 +117,15 @@ Firewall port **9250** on both storage & all client clusters.
 
 ---
 
-## Step 5 - Fetch and Merge Prometheus Configurations
+## Step 5 - Configure Prometheus to Scrape Both Clusters
 
-Each bridge instance exposes a ready-made Prometheus scrape configuration at `/prometheus.yml`. Fetch both, then merge them into a single `prometheus.yml` using the script below.
+Prometheus natively supports loading scrape configs from separate files via [`scrape_config_files`](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config_files)
 
 ### 5.1 Fetch each cluster's scrape config
 
-The bridge exposes a ready-made Prometheus scrape config at `/prometheus.yml`. You can append a `jobname_suffix` query parameter to tag jobs with a cluster name or hostname, which helps distinguish targets in Prometheus:
+The bridge returns a modular Prometheus scrape configuration. To fetch, configure, and automatically merge scrape configs for multiple clusters, follow the step-by-step instructions in [Generate Prometheus scrape configs for multiple systems](Generate-Prometheus-scrape-configs-for-multiple-systems).
 
-```bash
-# Storage cluster bridge
-curl -k "https://<storage_cluster_ip>:9250/prometheus.yml?jobname_suffix=<clustername_or_hostname>" \
-  -o /tmp/prom_storage.yml
-
-# Client cluster bridge (also runs on port 9250)
-curl -k "https://<client_cluster_ip>:9250/prometheus.yml?jobname_suffix=<clustername_or_hostname>" \
-  -o /tmp/prom_client.yml
-```
-
-### 5.2 Run the merge script
-
-Download [`merge_prometheus_configs.py`](scripts/merge_prometheus_configs.py) from this wiki repository:
-
-```bash
-curl -O https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/wiki/scripts/merge_prometheus_configs.py
-chmod +x merge_prometheus_configs.py
-```
-
-Run it (all flags are optional - defaults match the standard layout):
-
-```bash
-python3 merge_prometheus_configs.py \
-  --storage-yml          /tmp/prom_storage.yml \
-  --client-yml           /tmp/prom_client.yml \
-  --output               /etc/prometheus/prometheus.yml \
-  --storage-cluster-name storage-cluster \
-  --client-cluster-name  client-cluster
-```
-
-Validate and reload:
+### 5.2 Validate and reload
 
 ```bash
 promtool check config /etc/prometheus/prometheus.yml && systemctl restart prometheus
