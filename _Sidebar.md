@@ -1,5 +1,10 @@
 # User Guide
 ### [SUPPORT_MATRIX](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/docs/SUPPORT_MATRIX.md)
+### [Planning Monitoring setup](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Planning-Monitoring-setup)
+* [Exposing IBM Storage Scale metrics to Prometheus and Grafana: multiple clusters and multitenancy](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Exposing-IBM-Storage-Scale-metrics-to-Prometheus-and-Grafana-multiple-clusters-and-multitenancy)
+  * [Generate scrape configurations for multiple systems](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Generate-Prometheus-scrape-configs-for-multiple-systems)
+  * [Monitor Multi-Tenant environments with one Prometheus & Grafana stack](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitor-Multi-Tenant-environments-with-one-Prometheus-and-Grafana-stack)
+  * [Monitor the tenant view of an ESS from a client cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitor-the-tenant-view-of-an-ESS-from-a-client-cluster)
 ### Installation
 * #### Setup the IBM Storage Scale Performance Monitoring Bridge for Grafana (grafana bridge)
   * [Setup the grafana bridge on a classic IBM Storage Scale cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-classic-IBM-Spectrum-Scale-devices)
@@ -26,10 +31,6 @@
   * [Setup Grafana on Openshift Cluster and integrate it with openshift-monitoring-stack ](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setup-Grafana-on-Openshift-cluster-and-integrate-it-with-the-Openshift-monitoring-stack-configured-for-IBM-Storage-Scale-container-native-project-workload-monitoring)
 * #### Exposing gpfs metrics to other application
   * [Exposing IBM Storage Scale (GPFS) Metrics to IBM Cloud Monitoring Using Sysdig Agent](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Exposing-IBM-Storage-Scale-(GPFS)-Metrics-to-IBM-Cloud-Monitoring-Using-Sysdig-Agent)
-
-### Multi-Tenant Environment
-* #### Grafana + Prometheus for Storage and Client Clusters
-  * [Setup Grafana & Prometheus for Multi-Tenant Environments (Storage + Client Clusters)](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Setting-Up-Grafana-&-Prometheus-for-Multi%E2%80%90Tenant-Environments-(Storage,-Client-Clusters))
 
 ### Configuration
 * [API key authentication](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Configuring-a-performance-monitoring-API-key-for-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge)
