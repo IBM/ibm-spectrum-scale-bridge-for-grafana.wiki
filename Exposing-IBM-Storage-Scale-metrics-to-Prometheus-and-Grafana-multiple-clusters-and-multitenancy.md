@@ -59,7 +59,7 @@ One party operates the whole stack and monitors the ESS and all tenant clusters 
 
 ### Tenant view
 
-[[/images/scale_multitenancy_prometheus_grafana.png]]
+[[/images/scale_multitenancy_client_view.png]]
 
 The admin of a tenant's client cluster monitors the client cluster and only the tenant's part of the ESS, in their own stack:
 
