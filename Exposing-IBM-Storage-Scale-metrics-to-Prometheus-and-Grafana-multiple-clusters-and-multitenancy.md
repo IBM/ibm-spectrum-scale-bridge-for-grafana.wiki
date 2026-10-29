@@ -34,22 +34,42 @@ Step-by-step: [Generate scrape configurations for multiple systems](Generate-Pro
 
 ## Concept 2: Multitenancy with a storage cluster (ESS) and client clusters
 
-[[/images/scale_multitenancy_prometheus_grafana.drawio.png]]
+In a multitenant setup, tenant client clusters mount file systems from an IBM Storage Scale System (ESS), the storage cluster run by the provider. For the multitenancy concept, see the [IBM multitenancy document](https://www.ibm.com/downloads/documents/us-en/153d3d6654502328).
 
-In a multitenant setup, a tenant's client cluster consumes storage from an IBM Storage Scale System (ESS), the server cluster run by the provider. For the multitenancy concept, see the [IBM multitenancy document](https://www.ibm.com/downloads/documents/us-en/153d3d6654502328).
+The metrics of the ESS can contain data of several tenants. Access to them is controlled with **API keys** on the ESS `pmcollector`. Depending on who operates the monitoring stack, there are two ways to organize it:
 
-The metrics of the ESS can contain data of several tenants. Access to them is controlled with **API keys** on the ESS `pmcollector`: a tenant's key restricts a bridge to the metrics related to that tenant. Other tenants use their own keys and see only their own metrics.
-
-There are two ways to organize the monitoring stack:
-
-| | Provider-side monitoring | Tenant-side monitoring |
+| | Provider view | Tenant view |
 |---|---|---|
-| Prometheus and Grafana run on | the storage cluster side | the tenant's client cluster side |
-| Bridges | one per cluster, installed on each cluster's `pmcollector` node | one on the client cluster, plus a second one that queries the ESS `pmcollector` with the tenant API key |
-| Result | one stack shows storage and client clusters | the tenant sees the client cluster and their own part of the ESS in their own Grafana |
+| Who operates the stack | one party owns the ESS, the tenant clusters and the monitoring stack | the client cluster admin of one tenant, with the ESS run by a provider |
+| Prometheus and Grafana run on | the provider side | the tenant's client cluster side |
+| Bridges | one per cluster, each against its own `pmcollector`. The ESS bridge uses an API key with provider access. | one on the client cluster, plus a second one that queries the ESS `pmcollector` with the tenant API key |
+| Tenant API keys | not needed | required. They limit the tenant to the metrics related to that tenant. |
+| Result | one stack shows the ESS and all tenant clusters | the tenant sees the client cluster and their own part of the ESS in their own Grafana |
 | Step-by-step | [Monitor multi-tenant environments from the provider side](Monitor-multi-tenant-environments-from-the-provider-side) | [Monitor the tenant view of an ESS from a client cluster](Monitor-the-tenant-view-of-an-ESS-from-a-client-cluster) |
 
-Choose provider-side monitoring when one party operates the whole stack. Choose tenant-side monitoring when the tenant needs to operate their own stack and should only see the tenant-related ESS metrics.
+### Provider view
+
+[[/images/scale_multitenancy_provider_view.drawio.png]]
+
+One party operates the whole stack and monitors the ESS and all tenant clusters that mount from it:
+
+- Each tenant cluster and the ESS has its own bridge, connected to that cluster's `pmcollector`. The ESS bridge uses an API key with provider access, which is not restricted to one tenant. Because one party owns everything, no per-tenant API key is needed.
+- One Prometheus server (2.43 or later) scrapes all bridges. Each bridge has its own scrape file with a unique `job_suffix`, for example `_ess`, `_tenantA`, `_tenantB` and `_tenantC`, referenced through `scrape_config_files`.
+- Grafana uses Prometheus as its data source. The provider dashboards show the ESS and all tenants. Optionally, use a folder or an organization per tenant.
+
+### Tenant view
+
+[[/images/scale_multitenancy_prometheus_grafana.drawio.png]]
+
+The admin of a tenant's client cluster monitors the client cluster and only the tenant's part of the ESS, in their own stack:
+
+- The ESS provider admin creates a dedicated API key for each tenant and hands it over securely. Other tenants use their own keys and see only their own metrics.
+- The client cluster admin runs bridge 1 against the client cluster's own `pmcollector`, and a second bridge against the ESS `pmcollector` with the tenant API key. The second bridge runs on another host or port.
+- Prometheus scrapes both bridges, with `job_suffix` values such as `_client` and `_ess_tenant`. Grafana shows both views side by side.
+
+### Which one to choose
+
+Choose the provider view when one party operates the whole stack and is allowed to see all tenant data. Choose the tenant view when the tenant operates their own stack and should see only the tenant-related ESS metrics.
 
 ---
 
