@@ -1,5 +1,3 @@
-# Exposing IBM Storage Scale metrics to Prometheus and Grafana: multiple clusters and multitenancy
-
 This article explains the concepts behind monitoring several IBM Storage Scale clusters with one Prometheus server and one Grafana instance, and how to give a tenant of an IBM Storage Scale System (ESS) a view of their own metrics. Step-by-step instructions are in separate articles, linked in each section.
 
 ## Common building blocks
@@ -49,7 +47,7 @@ There are two ways to organize the monitoring stack:
 | Prometheus and Grafana run on | the storage cluster side | the tenant's client cluster side |
 | Bridges | one per cluster, installed on each cluster's `pmcollector` node | one on the client cluster, plus a second one that queries the ESS `pmcollector` with the tenant API key |
 | Result | one stack shows storage and client clusters | the tenant sees the client cluster and their own part of the ESS in their own Grafana |
-| Step-by-step | [Monitor Multi-Tenant environments with one Prometheus & Grafana stack](Monitor-Multi-Tenant-environments-with-one-Prometheus-and-Grafana-stack) | [Monitor the tenant view of an ESS from a client cluster](Monitor-the-tenant-view-of-an-ESS-from-a-client-cluster) |
+| Step-by-step | [Monitor multi-tenant environments from the provider side](Monitor-multi-tenant-environments-from-the-provider-side) | [Monitor the tenant view of an ESS from a client cluster](Monitor-the-tenant-view-of-an-ESS-from-a-client-cluster) |
 
 Choose provider-side monitoring when one party operates the whole stack. Choose tenant-side monitoring when the tenant needs to operate their own stack and should only see the tenant-related ESS metrics.
 
@@ -57,7 +55,7 @@ Choose provider-side monitoring when one party operates the whole stack. Choose 
 
 ## Related articles
 
-- [Planning Monitoring setup](Planning-Monitoring-setup)
+- [Various environments and setup options](Various-environments-and-setup-options)
 - [Prometheus configuration structure](Prometheus-configuration-structure)
 - [Setup the grafana bridge on a classic IBM Storage Scale cluster](Setup-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge-for-classic-IBM-Spectrum-Scale-devices)
 - [Configuring a performance monitoring API key](Configuring-a-performance-monitoring-API-key-for-the-IBM-Spectrum-Scale-Performance-Monitoring-Bridge)

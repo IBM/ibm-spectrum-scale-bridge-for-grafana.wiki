@@ -1,6 +1,6 @@
-bIBM Storage Scale can run in many different environments, and the way you collect and visualize its performance data depends on where the cluster runs and which monitoring tools you already have. This page gives an overview of the common deployment variants and helps you choose the right setup path before you start with the installation.
+IBM Storage Scale can run in many different environments, and the way you collect and visualize its performance data depends on where the cluster runs and which monitoring tools you already have. This page gives an overview of the common deployment variants and helps you choose the right setup path before you start with the installation.
 
-[[/images/pm_data_collection_with_grafana_bridge.png]]
+[[/gifs/pm_data_collection_with_grafana_bridge.gif]]
 
 ## Building blocks
 
@@ -41,7 +41,7 @@ See [Setup Grafana for monitoring a CNSA cluster in a k8s OCP environment](Setup
 
 ### 5. Mixed and multi-cluster environments
 
-A single Grafana instance can combine data from several sources, for example classic clusters, VMs, and a CNSA cluster running in the cloud. This is typically done by letting one Prometheus scrape the bridge of each cluster and adding it, or the OpenShift Prometheus, as data sources in Grafana. For an architecture overview of several clusters feeding one Prometheus, and of a tenant's view of an ESS, see [Exposing IBM Storage Scale metrics to Prometheus and Grafana: multiple clusters and multitenancy](Exposing-IBM-Storage-Scale-metrics-to-Prometheus-and-Grafana-multiple-clusters-and-multitenancy). For storage and client (remote-mount) clusters, see [Monitor Multi-Tenant environments with one Prometheus & Grafana stack](Monitor-Multi-Tenant-environments-with-one-Prometheus-and-Grafana-stack). For cloud and mixed setups, see [How to setup Grafana instance to monitor multiple IBM Storage Scale clusters running in a cloud or mixed environment](How-to-setup-Grafana-instance-to-monitor-multiple-IBM-Storage-Scale-clusters-running-in-a-cloud-or-mixed-environment).
+A single Grafana instance can combine data from several sources, for example classic clusters, VMs, and a CNSA cluster running in the cloud. This is typically done by letting one Prometheus scrape the bridge of each cluster and adding it, or the OpenShift Prometheus, as data sources in Grafana. For an architecture overview of several clusters feeding one Prometheus, and of a tenant's view of an ESS, see [Exposing IBM Storage Scale metrics to Prometheus and Grafana: multiple clusters and multitenancy](Exposing-IBM-Storage-Scale-metrics-to-Prometheus-and-Grafana-multiple-clusters-and-multitenancy). For storage and client (remote-mount) clusters, see [Monitor multi-tenant environments from the provider side](Monitor-multi-tenant-environments-from-the-provider-side). For cloud and mixed setups, see [How to setup Grafana instance to monitor multiple IBM Storage Scale clusters running in a cloud or mixed environment](How-to-setup-Grafana-instance-to-monitor-multiple-IBM-Storage-Scale-clusters-running-in-a-cloud-or-mixed-environment).
 
 ## What can be monitored
 

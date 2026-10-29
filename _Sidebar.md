@@ -1,9 +1,11 @@
 # User Guide
 ### [SUPPORT_MATRIX](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/docs/SUPPORT_MATRIX.md)
-### [Planning Monitoring setup](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Planning-Monitoring-setup)
-* [Exposing IBM Storage Scale metrics to Prometheus and Grafana: multiple clusters and multitenancy](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Exposing-IBM-Storage-Scale-metrics-to-Prometheus-and-Grafana-multiple-clusters-and-multitenancy)
+### Planning your Monitoring Setup
+* [Various environments and setup options](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Various-environments-and-setup-options)
+* #### Monitoring multiple clusters and multitenancy
+  * [Exposing IBM Storage Scale metrics to Prometheus and Grafana: multiple clusters and multitenancy](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Exposing-IBM-Storage-Scale-metrics-to-Prometheus-and-Grafana-multiple-clusters-and-multitenancy)
   * [Generate scrape configurations for multiple systems](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Generate-Prometheus-scrape-configs-for-multiple-systems)
-  * [Monitor Multi-Tenant environments with one Prometheus & Grafana stack](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitor-Multi-Tenant-environments-with-one-Prometheus-and-Grafana-stack)
+  * [Monitor multi-tenant environments from the provider side](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitor-multi-tenant-environments-from-the-provider-side)
   * [Monitor the tenant view of an ESS from a client cluster](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitor-the-tenant-view-of-an-ESS-from-a-client-cluster)
 ### Installation
 * #### Setup the IBM Storage Scale Performance Monitoring Bridge for Grafana (grafana bridge)
