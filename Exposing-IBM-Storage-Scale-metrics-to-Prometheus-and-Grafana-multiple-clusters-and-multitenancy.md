@@ -49,7 +49,7 @@ The metrics of the ESS can contain data of several tenants. Access to them is co
 
 ### Provider view
 
-[[/images/scale_multitenancy_provider_view.drawio.png]]
+[[/images/scale_multitenancy_provider_view.png]]
 
 One party operates the whole stack and monitors the ESS and all tenant clusters that mount from it:
 
@@ -59,7 +59,7 @@ One party operates the whole stack and monitors the ESS and all tenant clusters 
 
 ### Tenant view
 
-[[/images/scale_multitenancy_prometheus_grafana.drawio.png]]
+[[/images/scale_multitenancy_prometheus_grafana.png]]
 
 The admin of a tenant's client cluster monitors the client cluster and only the tenant's part of the ESS, in their own stack:
 
