@@ -23,10 +23,10 @@ The `/scrape_configs.yml` endpoint generates a YAML snippet containing only the 
 
 | Parameter | Type / Pattern | Default | Description |
 |---|---|---|---|
-| `job_suffix` | String (`^[A-Za-z0-9_.:-]{1,64}$`) | *(empty)* | Appends a unique suffix to every generated job name (e.g., `GPFSFilesystem_clusterA`, `GPFSNSDDisk_clusterA`). **Essential when monitoring multiple clusters to avoid job name collisions.** |
+| `job_suffix` | String (`^[A-Za-z0-9_.:-]{1,64}$`) | *(empty)* | Appends a unique suffix to every generated job name (e.g., `GPFSFilesystem_clusterA`, `GPFSNSDDisk_clusterA`). **Essential when monitoring multiple clusters to avoid job name collisions.** When the bridge runs HTTPS, this also scopes the `cert_file`/`key_file` paths into a per-suffix subdirectory — see [TLS certificates](#tls-certificates-in-a-multi-cluster-setup) below. |
 | `internal_metrics` | Boolean (`true` \| `false`) | `false` | When `true`, adds scrape jobs for the bridge's internal telemetry: `GrafanaBridgeHttpMetrics<suffix>` (`/http_metrics`) and `GrafanaBridgeInternalStats<suffix>` (`/internal_stats`), scraped every 60 s. |
 | `target` | Host or Host:Port | *(auto-detected)* | Overrides the scrape target address in `static_configs`. **Required when running the bridge inside a container (Podman/Docker)** to replace the internal container IP with the reachable host IP/FQDN. |
-| `path` | Absolute filesystem path | *(empty)* | Instructs the bridge to write the generated YAML directly to a file or directory on the bridge host. |
+| `path` | Absolute filesystem path | *(empty)* | Writes the generated scrape config YAML directly to a file or directory on the **bridge host** filesystem. When the bridge runs HTTPS, the TLS cert and key are also copied to the same directory (or a per-suffix subdirectory when `job_suffix` is set). Use for [co-located deployments](#co-located-prometheus-bridge-and-prometheus-on-the-same-host); for a remote Prometheus host use [`/tls_certs`](#distributing-tls-certs-to-a-remote-prometheus-host). |
 
 ---
 
@@ -69,23 +69,27 @@ mkdir -p /etc/prometheus/scrape_configs
 
 For each IBM Storage Scale cluster, fetch its scrape configuration using `curl` with a unique `job_suffix`.
 
-#### Example: Monitoring Two Clusters (Cluster A and Cluster B)
+#### HTTP bridges
 
 ```bash
-# 1. Fetch scrape jobs for Cluster A (Storage Cluster)
+# Cluster A (Storage Cluster)
 curl -sf "http://10.0.100.11:9250/scrape_configs.yml?job_suffix=_clusterA&internal_metrics=true" \
      -u scale_admin:PasswordA! \
      -o /etc/prometheus/scrape_configs/scale_clusterA.yml.tmp \
   && mv /etc/prometheus/scrape_configs/scale_clusterA.yml.tmp \
         /etc/prometheus/scrape_configs/scale_clusterA.yml
 
-# 2. Fetch scrape jobs for Cluster B (Client Cluster)
+# Cluster B (Client Cluster)
 curl -sf "http://10.0.200.22:9250/scrape_configs.yml?job_suffix=_clusterB&internal_metrics=true" \
      -u scale_admin:PasswordB! \
      -o /etc/prometheus/scrape_configs/scale_clusterB.yml.tmp \
   && mv /etc/prometheus/scrape_configs/scale_clusterB.yml.tmp \
         /etc/prometheus/scrape_configs/scale_clusterB.yml
 ```
+
+#### HTTPS bridges
+
+When the bridge uses HTTPS, you must also distribute its TLS cert and key to the Prometheus host **before** fetching the scrape config. See [Distributing TLS certs to a remote Prometheus host](#distributing-tls-certs-to-a-remote-prometheus-host).
 
 > **Containerized Bridges (Podman / Docker):**
 > If a bridge runs inside a container with published ports, add `&target=<container-host-ip>` to the curl request so Prometheus scrapes the reachable container host IP rather than the internal container virtual IP:
@@ -113,9 +117,93 @@ promtool check config /etc/prometheus/prometheus.yml \
 
 ---
 
-## Example Generated Scrape File (`scale_clusterA.yml`)
+## TLS Certificates in a Multi-Cluster Setup
 
-Below is an example of what `/etc/prometheus/scrape_configs/scale_clusterA.yml` contains:
+When a bridge runs over HTTPS, the generated scrape config contains a `tls_config` block that tells Prometheus which cert and key to use when connecting to that bridge:
+
+```yaml
+tls_config:
+  cert_file: /etc/bridge_ssl/certs/clusterB/cert.pem
+  key_file:  /etc/bridge_ssl/certs/clusterB/privkey.pem
+  insecure_skip_verify: true
+```
+
+Because each bridge has its own certificate, the file paths **must differ per cluster** — otherwise copying one cluster's cert would overwrite another's. The bridge handles this automatically: when `job_suffix` is set, the generated paths are placed in a per-suffix subdirectory (the leading `_` or `.` of the suffix is stripped to form the directory name):
+
+| `job_suffix` | Generated `cert_file` path |
+|---|---|
+| *(none)* | `/etc/bridge_ssl/certs/cert.pem` |
+| `_clusterA` | `/etc/bridge_ssl/certs/clusterA/cert.pem` |
+| `_clusterB` | `/etc/bridge_ssl/certs/clusterB/cert.pem` |
+
+Those files must exist on the **Prometheus host** before Prometheus can load the scrape config.
+
+---
+
+## Distributing TLS Certs to a Remote Prometheus Host
+
+The **`GET /tls_certs`** endpoint serves the bridge's cert and key as a `.tar.gz` archive whose layout matches exactly the paths generated in the scrape config.
+
+| `job_suffix` | Archive contents |
+|---|---|
+| *(none)* | `cert.pem`, `privkey.pem` |
+| `_clusterB` | `clusterB/cert.pem`, `clusterB/privkey.pem` |
+
+Extract into `/etc/bridge_ssl/certs/` on the Prometheus host and the files land at the paths the scrape config already references.
+
+> **Note:** The target directory must exist before extraction. `tar` creates subdirectories inside it but will not create the root itself.
+
+### Complete HTTPS workflow on the Prometheus host
+
+**Once (or when a bridge certificate rotates):**
+
+```bash
+# Create the cert store root if it does not yet exist
+mkdir -p /etc/bridge_ssl/certs/
+
+# Download and extract the cert archive for Cluster B
+curl -sf "https://10.0.200.11:9250/tls_certs?job_suffix=_clusterB" \
+  -k -u scale_admin:PasswordB! \
+  | tar -xz -C /etc/bridge_ssl/certs/
+
+# Verify
+ls -l /etc/bridge_ssl/certs/clusterB/
+# → cert.pem  privkey.pem
+```
+
+**On every config refresh (cron / systemd timer):**
+
+```bash
+curl -sf "https://10.0.200.11:9250/scrape_configs.yml?job_suffix=_clusterB&internal_metrics=true" \
+  -k -u scale_admin:PasswordB! \
+  -o /etc/prometheus/scrape_configs/scale_clusterB.yml.tmp \
+  && mv /etc/prometheus/scrape_configs/scale_clusterB.yml.tmp \
+        /etc/prometheus/scrape_configs/scale_clusterB.yml \
+  && promtool check config /etc/prometheus/prometheus.yml \
+  && curl -sf -XPOST http://localhost:9090/-/reload
+```
+
+---
+
+## Co-located Prometheus (Bridge and Prometheus on the Same Host)
+
+When Prometheus runs on the **same machine as the bridge**, the `path` parameter is a simpler alternative: a single request writes the scrape config **and** copies the certs to the local filesystem — no separate `/tls_certs` step needed.
+
+```bash
+curl -sf "https://localhost:9250/scrape_configs.yml?job_suffix=_clusterB&path=/etc/prometheus/scrape_configs" \
+  -k -u scale_admin:PasswordB! \
+  && promtool check config /etc/prometheus/prometheus.yml \
+  && curl -sf -XPOST http://localhost:9090/-/reload
+```
+
+This writes three files on the bridge/Prometheus host:
+- `/etc/prometheus/scrape_configs/scrape_configs.yml`
+- `/etc/prometheus/scrape_configs/clusterB/cert.pem`
+- `/etc/prometheus/scrape_configs/clusterB/privkey.pem`
+
+---
+
+## Example Generated Scrape File (HTTPS, `scale_clusterB.yml`)
 
 ```yaml
 # Generated by IBM Storage Scale bridge for Grafana.
@@ -123,64 +211,36 @@ Below is an example of what `/etc/prometheus/scrape_configs/scale_clusterA.yml` 
 # Reference this file in prometheus.yml under scrape_config_files.
 scrape_configs:
 - basic_auth:
-    password: PasswordA!
+    password: PasswordB!
     username: scale_admin
   honor_timestamps: true
-  job_name: GPFSFilesystem_clusterA
+  job_name: GPFSFilesystem_clusterB
   metrics_path: /metrics_gpfs_filesystem
-  scheme: http
+  scheme: https
   scrape_interval: 10s
   static_configs:
   - targets:
-    - 10.0.100.11:9250
+    - 10.0.200.11:9250
+  tls_config:
+    cert_file: /etc/bridge_ssl/certs/clusterB/cert.pem
+    insecure_skip_verify: true
+    key_file: /etc/bridge_ssl/certs/clusterB/privkey.pem
 
 - basic_auth:
-    password: PasswordA!
+    password: PasswordB!
     username: scale_admin
   honor_timestamps: true
-  job_name: GPFSNSDDisk_clusterA
-  metrics_path: /metrics_gpfs_nsddisk
-  scheme: http
-  scrape_interval: 10s
-  static_configs:
-  - targets:
-    - 10.0.100.11:9250
-
-- basic_auth:
-    password: PasswordA!
-    username: scale_admin
-  honor_timestamps: true
-  job_name: GPFSNode_clusterA
+  job_name: GPFSNode_clusterB
   metrics_path: /metrics_gpfs_node
-  scheme: http
+  scheme: https
   scrape_interval: 10s
   static_configs:
   - targets:
-    - 10.0.100.11:9250
-
-- basic_auth:
-    password: PasswordA!
-    username: scale_admin
-  honor_timestamps: true
-  job_name: GrafanaBridgeHttpMetrics_clusterA
-  metrics_path: /http_metrics
-  scheme: http
-  scrape_interval: 60s
-  static_configs:
-  - targets:
-    - 10.0.100.11:9250
-
-- basic_auth:
-    password: PasswordA!
-    username: scale_admin
-  honor_timestamps: true
-  job_name: GrafanaBridgeInternalStats_clusterA
-  metrics_path: /internal_stats
-  scheme: http
-  scrape_interval: 60s
-  static_configs:
-  - targets:
-    - 10.0.100.11:9250
+    - 10.0.200.11:9250
+  tls_config:
+    cert_file: /etc/bridge_ssl/certs/clusterB/cert.pem
+    insecure_skip_verify: true
+    key_file: /etc/bridge_ssl/certs/clusterB/privkey.pem
 ```
 
 ---
@@ -200,20 +260,20 @@ When cluster sensors change (e.g. new sensors activated or sensor periods altere
 
 ```bash
 #!/bin/bash
-set -e
+set -euo pipefail
 
 CONFIG_DIR="/etc/prometheus/scrape_configs"
 mkdir -p "$CONFIG_DIR"
 
-# Cluster A
+# Cluster A (HTTP bridge)
 curl -sf "http://10.0.100.11:9250/scrape_configs.yml?job_suffix=_clusterA&internal_metrics=true" \
      -u scale_admin:PasswordA! \
      -o "$CONFIG_DIR/scale_clusterA.yml.tmp"
 mv "$CONFIG_DIR/scale_clusterA.yml.tmp" "$CONFIG_DIR/scale_clusterA.yml"
 
-# Cluster B
-curl -sf "http://10.0.200.22:9250/scrape_configs.yml?job_suffix=_clusterB&internal_metrics=true" \
-     -u scale_admin:PasswordB! \
+# Cluster B (HTTPS bridge — certs already installed via /tls_certs)
+curl -sf "https://10.0.200.11:9250/scrape_configs.yml?job_suffix=_clusterB&internal_metrics=true" \
+     -k -u scale_admin:PasswordB! \
      -o "$CONFIG_DIR/scale_clusterB.yml.tmp"
 mv "$CONFIG_DIR/scale_clusterB.yml.tmp" "$CONFIG_DIR/scale_clusterB.yml"
 
@@ -230,4 +290,5 @@ echo "Scrape configurations updated successfully at $(date)"
 - [Prometheus configuration structure](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Prometheus-configuration-structure)
 - [Generate prometheus.yml for a single system](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Generate-Prometheus-config.yml-flile-content-using-grafana-bridge)
 - [HTTP REST API endpoint: /scrape_configs.yml](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-scrape_configs.yml)
+- [HTTP REST API endpoint: /tls_certs](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-tls_certs)
 - [HTTP REST API endpoint: /prometheus.yml](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-prometheus.yml)
