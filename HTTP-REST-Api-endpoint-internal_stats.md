@@ -4,6 +4,7 @@
 	- Supported for both: OpenTSDB API and Prometheus API
 	- Returns summary statistics about the metrics collection system itself, including:
 		- Total number of requests processed
+		- Total number of bytes returned by the bridge to Prometheus and Grafana (`total_response_bytes`)
 		- Number of metrics currently in memory cache
 		- Memory size used by metrics cache
 		- Number of bundle IDs registered (for OpenTSDB and Prometheus)
@@ -23,6 +24,12 @@
 	- **Registered vs. active bundle IDs**:
 		- `*_bundle_ids_count` is the number of distinct query bundles the bridge has seen since it was started. Entries are only removed when the registry exceeds 100 entries (oldest first) or when the bridge is restarted, so this value does not drop when dashboards are closed.
 		- `*_bundle_ids_active_count` is the number of those bundles that were requested within the last `active_window` seconds. It shows whether queries are currently being sent to the bridge, for example by open dashboards.
+	- **Counters**: `total_requests` and `total_response_bytes` only increase while the bridge is running and are exposed with `# TYPE ... counter` in the Prometheus output. All other `/internal_stats` metrics are gauges. Both counters are reset to 0 when the bridge is restarted or when the statistics are reset with `DELETE`. Use `rate()` in Grafana, for example `rate(grafana_bridge_internal_total_response_bytes[5m])` for the response data rate in bytes per second.
+	- **`total_response_bytes`**:
+		- Cumulative size in bytes of the responses the bridge has returned to Prometheus (metrics endpoints) and Grafana (OpenTSDB `/api/query`) since it was started.
+		- Only responses of the Prometheus metrics endpoints and of `/api/query` are counted. Responses of other endpoints (for example `/api/suggest` or `/labels`) are not included.
+		- The OpenTSDB size is calculated from the JSON-serialized response and can differ slightly from the number of bytes sent over the wire.
+
 
 
 
@@ -33,6 +40,7 @@
 	# curl "http://10.88.3.241:4242/internal_stats?format=json" -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg== | jq .
 	{
 	  "total_requests": 11280,
+	  "total_response_bytes": 48213560,
 	  "metrics_in_memory_count": 1000,
 	  "metrics_in_memory_size": 56680,
 	  "opentsdb_bundle_ids_count": 1,
@@ -94,6 +102,7 @@
 	# curl "http://10.88.3.241:4242/internal_stats?format=csv" -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
 	timestamp,pid,metric,value
 	2026-04-17 10:00:00,1,total_requests,11280
+	2026-04-17 10:00:00,1,total_response_bytes,48213560
 	2026-04-17 10:00:00,1,metrics_in_memory_count,1000
 	...
 	2026-04-17 10:00:00,1,process_memory_rss_mb,74.3
@@ -105,8 +114,10 @@
 	Example output (Prometheus format, default):
 	```console
 	# curl http://10.88.3.241:9250/internal_stats -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
-	# TYPE grafana_bridge_internal_total_requests gauge
+	# TYPE grafana_bridge_internal_total_requests counter
 	grafana_bridge_internal_total_requests{pid="1"} 11432 1776412800000
+	# TYPE grafana_bridge_internal_total_response_bytes counter
+	grafana_bridge_internal_total_response_bytes{pid="1"} 49871204 1776412800000
 	# TYPE grafana_bridge_internal_metrics_in_memory_count gauge
 	grafana_bridge_internal_metrics_in_memory_count{pid="1"} 1000 1776412800000
 	# TYPE grafana_bridge_internal_metrics_in_memory_size gauge
@@ -123,6 +134,7 @@
 	# curl "http://10.88.3.241:9250/internal_stats?format=json" -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg== | jq .
 	{
 	  "total_requests": 11432,
+	  "total_response_bytes": 49871204,
 	  "metrics_in_memory_count": 1000,
 	  "metrics_in_memory_size": 57208,
 	  "opentsdb_bundle_ids_count": 1,

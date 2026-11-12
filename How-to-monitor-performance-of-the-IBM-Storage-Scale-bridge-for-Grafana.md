@@ -130,6 +130,7 @@ curl -u scale_admin:password "http://bridge-host-ip:4242/http_metrics?format=ope
 
 Returns summary statistics about the metrics collection system itself, including:
 - Total number of requests processed
+- Total number of bytes returned by the bridge to Prometheus and Grafana (`total_response_bytes`)
 - Number of metrics currently in memory cache
 - Memory size used by metrics cache
 - Number of bundle IDs registered (for OpenTSDB and Prometheus)
@@ -142,6 +143,8 @@ Returns summary statistics about the metrics collection system itself, including
 
 The `*_bundle_ids_count` values show how many distinct query bundles the bridge has seen since it was started, and they do not decrease when dashboards are closed. Use the `*_bundle_ids_active_count` values to see how many bundles are currently being queried.
 
+`total_response_bytes` is a cumulative counter of the response bytes the bridge returned to Prometheus (metrics endpoints) and Grafana (OpenTSDB `/api/query`) since it was started. Use `rate(grafana_bridge_internal_total_response_bytes[5m])` to get the response data rate in bytes per second. Responses of other endpoints are not counted.
+
 **Example Request:**
 ```bash
 curl -u scale_admin:password http://bridge-host-ip:4242/internal_stats
@@ -151,6 +154,7 @@ curl -u scale_admin:password http://bridge-host-ip:4242/internal_stats
 ```json
 {
   "total_requests": 1523,
+  "total_response_bytes": 6482310,
   "metrics_in_memory_count": 847,
   "metrics_in_memory_size": 245632,
   "opentsdb_bundle_ids_count": 45,
