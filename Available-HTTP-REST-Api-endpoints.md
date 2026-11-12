@@ -43,4 +43,12 @@ All endpoints:
  * [/http_metrics](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-http_metrics)
  * [/internal_stats](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-internal_stats)
  * /bundle_ids
+
+**ConfigApi** - _these endpoints are available for both the OpenTSDB Api and the PrometheusExporter Api. They allow to read and update the bridge configuration at runtime. For a detailed guide see [How to change config at runtime](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-change-config-at-runtime)_.  
+ * [/config](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-config)
+ * [/config/sections](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-config#configsections)
+ * [/config/section/&lt;section&gt;](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-config#configsectionsection)
+ * [/config/init](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-config#configinit)
+ * [/config/validate](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-config#configvalidate)
+
  
