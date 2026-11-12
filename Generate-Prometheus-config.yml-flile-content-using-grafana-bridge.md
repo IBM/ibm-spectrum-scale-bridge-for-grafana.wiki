@@ -34,7 +34,7 @@ The `GET /prometheus.yml` endpoint accepts the following optional query paramete
 | Parameter | Type / Format | Default | Description |
 |---|---|---|---|
 | `job_suffix` | String (`^[A-Za-z0-9_.:-]{1,64}$`) | *(empty)* | Appends a literal suffix to every bridge-generated `job_name` (e.g. `GPFSFilesystem_scale01`). The static `prometheus` self-scrape job is never suffixed. |
-| `internal_metrics` | Boolean (`true` \| `false`) | `false` | When set to `true`, appends two additional scrape jobs for the bridge's internal telemetry: `GrafanaBridgeHttpMetrics` (`/http_metrics`) and `GrafanaBridgeInternalStats` (`/internal_stats`), scraped every 60 s. Requires `http_metrics_enabled` in `analytics.py`. |
+| `internal_metrics` | Boolean (`true` \| `false`) | `false` | When set to `true`, appends two additional scrape jobs for the bridge's internal telemetry: `GrafanaBridgeHttpMetrics` (`/http_metrics`) and `GrafanaBridgeInternalStats` (`/internal_stats`), scraped every 60 s. The `/http_metrics` job passes `params: window: ['60']`, so each scrape returns only the samples of the last 60 s. Requires `http_metrics_enabled` in `analytics.py`. |
 | `target` | Host or Host:Port | *(auto-detected)* | Overrides the scrape target host or `host:port` in `static_configs`. When omitted, the bridge detects its outbound IP address. **Required when running in a container (Podman/Docker)** to replace the internal container IP with the reachable host IP/FQDN. |
 
 ### Query Parameter Examples:

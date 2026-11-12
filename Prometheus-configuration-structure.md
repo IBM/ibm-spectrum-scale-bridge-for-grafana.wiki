@@ -45,7 +45,7 @@ storage:
 >
 > **Why is this needed?**
 > - The bridge preserves original timestamps from IBM Storage Scale sensors (`honor_timestamps: true`).
-> - The bridge's own internal metrics endpoint (`/http_metrics`) re-emits historical timestamped samples upon each scrape.
+> - The bridge's own internal metrics endpoint (`/http_metrics`) re-emits historical timestamped samples upon each scrape. Use the `window` parameter (in seconds, default 300) to limit this to the scrape interval.
 > - Setting `out_of_order_time_window: 2d` allows Prometheus TSDB to ingest metrics with slightly delayed or re-emitted timestamps without dropping them as out-of-order errors.
 
 ---
@@ -234,6 +234,8 @@ scrape_configs:
   # Bridge Internal Metrics Jobs (Optional)
   - job_name: GrafanaBridgeHttpMetrics
     metrics_path: /http_metrics
+    params:
+      window: ['60']   # return only the samples of the last 60 s, matching scrape_interval
     scrape_interval: 60s
     honor_timestamps: true
     scheme: http

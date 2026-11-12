@@ -7,12 +7,22 @@
 		- Number of metrics currently in memory cache
 		- Memory size used by metrics cache
 		- Number of bundle IDs registered (for OpenTSDB and Prometheus)
+		- Number of active bundle IDs, i.e. bundle IDs requested within the last `active_window` seconds (for OpenTSDB and Prometheus)
 		- Memory size used by bundle registries
 		- Process and container resource usage of the bridge (`process` section, same content as [/health?details=true](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-health))
 
 	- **Prerequisites**: To enable this endpoint, set `http_metrics_enabled = True` in the configuration file.
 
-	- Optional query parameter `format`: `prometheus` (default), `json`, `opentsdb`, `csv`
+	- Optional query parameters:
+
+		| Parameter | Values | Default | Description |
+		|---|---|---|---|
+		| `format` | `prometheus`, `json`, `opentsdb`, `csv` | `prometheus` | Output format. |
+		| `active_window` | Integer number of seconds (> 0) | `300` | A bundle ID counts as active if it was requested within the last `active_window` seconds. An invalid value returns HTTP 400. |
+
+	- **Registered vs. active bundle IDs**:
+		- `*_bundle_ids_count` is the number of distinct query bundles the bridge has seen since it was started. Entries are only removed when the registry exceeds 100 entries (oldest first) or when the bridge is restarted, so this value does not drop when dashboards are closed.
+		- `*_bundle_ids_active_count` is the number of those bundles that were requested within the last `active_window` seconds. It shows whether queries are currently being sent to the bridge, for example by open dashboards.
 
 
 
@@ -28,6 +38,9 @@
 	  "opentsdb_bundle_ids_count": 1,
 	  "prometheus_bundle_ids_count": 5,
 	  "bundle_ids_count_total": 6,
+	  "opentsdb_bundle_ids_active_count": 1,
+	  "prometheus_bundle_ids_active_count": 3,
+	  "bundle_ids_active_count_total": 4,
 	  "opentsdb_bundle_registry_memory_size": 585,
 	  "prometheus_bundle_registry_memory_size": 1677,
 	  "bundle_registry_memory_size_total": 2262,
@@ -115,6 +128,9 @@
 	  "opentsdb_bundle_ids_count": 1,
 	  "prometheus_bundle_ids_count": 5,
 	  "bundle_ids_count_total": 6,
+	  "opentsdb_bundle_ids_active_count": 1,
+	  "prometheus_bundle_ids_active_count": 3,
+	  "bundle_ids_active_count_total": 4,
 	  "opentsdb_bundle_registry_memory_size": 585,
 	  "prometheus_bundle_registry_memory_size": 1677,
 	  "bundle_registry_memory_size_total": 2262,

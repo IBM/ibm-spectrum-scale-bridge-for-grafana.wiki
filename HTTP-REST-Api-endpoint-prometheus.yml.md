@@ -10,7 +10,7 @@
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `job_suffix` | String (`^[A-Za-z0-9_.:-]{1,64}$`) | *(empty)* | Appends a literal suffix to every bridge-generated `job_name`. |
-| `internal_metrics` | Boolean (`true` \| `false`) | `false` | When `true`, adds scrape jobs for `/http_metrics` and `/internal_stats` (scraped every 60 s). |
+| `internal_metrics` | Boolean (`true` \| `false`) | `false` | When `true`, adds scrape jobs for `/http_metrics` and `/internal_stats` (scraped every 60 s). The `/http_metrics` job uses `window=60`. |
 | `target` | Host or Host:Port | *(auto-detected)* | Overrides the scrape target host or `host:port` in `static_configs`. |
 
 ## Prometheus API

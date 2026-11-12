@@ -11,7 +11,7 @@
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `job_suffix` | String (`^[A-Za-z0-9_.:-]{1,64}$`) | *(empty)* | Appends a literal suffix to every bridge-generated `job_name` (e.g. `?job_suffix=_clusterA`). Essential for avoiding job name collisions across multiple clusters. When running HTTPS, also places the generated `cert_file`/`key_file` paths in a per-suffix subdirectory of `tlsKeyPath` so that each cluster's certs are stored separately. |
-| `internal_metrics` | Boolean (`true` \| `false`) | `false` | When `true`, adds scrape jobs for `/http_metrics` and `/internal_stats` (scraped every 60 s). |
+| `internal_metrics` | Boolean (`true` \| `false`) | `false` | When `true`, adds scrape jobs for `/http_metrics` and `/internal_stats` (scraped every 60 s). The `/http_metrics` job uses `window=60`. |
 | `target` | Host or Host:Port | *(auto-detected)* | Overrides the scrape target host or `host:port` in `static_configs`. |
 | `path` | Absolute filesystem path | *(empty)* | Writes the generated scrape config YAML directly to a file or directory on the **bridge host** filesystem. When the bridge runs HTTPS, the TLS cert and key are also copied to the same directory (in a per-suffix subdirectory when `job_suffix` is set), matching the generated `tls_config` paths. Use this for co-located deployments where Prometheus runs on the same host as the bridge. For a remote Prometheus host, use [`GET /tls_certs`](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-tls_certs) instead. |
 
