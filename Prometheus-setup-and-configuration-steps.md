@@ -1,5 +1,3 @@
-# Prometheus Setup and Configuration Steps
-
 This repository provides a script to automate the installation and configuration of Prometheus. The script must be executed on the node where you intend to deploy Prometheus. This script is independent of the operating system and works across RHEL, Ubuntu, and SLES distributions. To check for the supported versions, refer to the [SUPPORT_MATRIX](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/docs/SUPPORT_MATRIX.md) documentation.
 
 ## Configuration

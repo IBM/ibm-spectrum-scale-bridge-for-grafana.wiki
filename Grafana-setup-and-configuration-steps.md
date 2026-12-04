@@ -1,5 +1,3 @@
-# Grafana Setup and Configuration Steps
-
 This repository provides a script to automate the installation and configuration of Grafana OSS. The script must be executed on the node where you intend to deploy Grafana. It is independent of the operating system and works across RHEL, Ubuntu, and SLES distributions. Recommended Grafana version is Grafana 12.0.0 and above.
 
 To check for the supported versions, take a look at the [SUPPORT_MATRIX](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/docs/SUPPORT_MATRIX.md) documentation.
