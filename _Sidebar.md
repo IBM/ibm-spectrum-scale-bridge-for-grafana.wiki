@@ -93,3 +93,5 @@
 * [Understanding build arguments of the grafana-bridge Dockerfile](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Understanding-Build-Arguments-of-the-IBM-Storage-Scale-bridge-for-Grafana-Dockerfile)
 * [Generate CherryPy internal performance report](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Generate-CherryPy-thread-statistics-report)
 * [Run source code deterministic profiling tests](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Run-source-code-deterministic-profiling-tests)
+* [Grafana setup and configuration steps](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Grafana-setup-and-configuration-steps)
+* [Prometheus setup and configuration steps](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Prometheus-setup-and-configuration-steps)
