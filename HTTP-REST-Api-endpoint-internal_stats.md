@@ -2,7 +2,7 @@
 * /internal_stats
 
 	- Supported for both: OpenTSDB API and Prometheus API
-	- Returns summary statistics about the metrics collection system itself and the process and container resource usage of the bridge, including:
+	- Returns statistics about the bridge itself, including request handling, caches and bundle registries, and process and container resource usage:
 		- Total number of requests processed (`total_requests`)
 		- Total number of bytes returned by the bridge to Prometheus and Grafana (`total_response_bytes`)
 		- Number of metrics currently in memory cache (`metrics_in_memory_count`)
