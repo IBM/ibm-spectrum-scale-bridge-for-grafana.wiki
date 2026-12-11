@@ -42,42 +42,42 @@
 
 ## Memory diagnostics (`memory_diag`)
 
-	Available since: Version 9.1.3
+Available since: Version 9.1.3
 
-	With the query parameter `memory_diag` the endpoint returns a JSON report that helps to find out which objects keep the memory of the bridge process. The report is returned in JSON for all values of `format`, which is ignored in this case. An unknown action or an invalid `limit` / `nframes` returns HTTP 400.
+With the query parameter `memory_diag` the endpoint returns a JSON report that helps to find out which objects keep the memory of the bridge process. The report is returned in JSON for all values of `format`, which is ignored in this case. An unknown action or an invalid `limit` / `nframes` returns HTTP 400.
 
-	- The diagnostics run **only on request**. They are **not** part of the Prometheus, OpenTSDB, JSON or CSV statistics output and are not collected when Prometheus scrapes `/internal_stats`. There is no overhead as long as the parameter is not used.
-	- Python keeps the memory it has requested from the operating system for reuse, so the RSS of a process often does not go down after a peak. Compare `rss_mb` with `rss_peak_mb` and use the diagnostics to see whether Python objects still use the memory.
+- The diagnostics run **only on request**. They are **not** part of the Prometheus, OpenTSDB, JSON or CSV statistics output and are not collected when Prometheus scrapes `/internal_stats`. There is no overhead as long as the parameter is not used.
+- Python keeps the memory it has requested from the operating system for reuse, so the RSS of a process often does not go down after a peak. Compare `rss_mb` with `rss_peak_mb` and use the diagnostics to see whether Python objects still use the memory.
 
-	| Action | Description |
-	|---|---|
-	| `gc` | Snapshot of the objects tracked by the Python garbage collector: number of tracked objects, top object types by count and by size, and the largest containers (list, dict, set, deque, tuple) with the first items. Only container objects are tracked, so large `str` / `bytes` objects (for example response bodies) are not listed. The call can take a while on a big heap. |
-	| `tracemalloc_start` | Starts tracing memory allocations. Only allocations made afterwards are traced. **Adds CPU and memory overhead** until `tracemalloc_stop` is called. Use `nframes` to store more stack frames per allocation. |
-	| `tracemalloc_top` | Returns the top allocation sites (file and line) since `tracemalloc_start`, with `size_bytes` and the number of allocations, plus the currently traced and the peak traced memory. Returns a hint if tracing is not started. |
-	| `tracemalloc_stop` | Stops tracing and frees the trace data. |
+| Action | Description |
+|---|---|
+| `gc` | Snapshot of the objects tracked by the Python garbage collector: number of tracked objects, top object types by count and by size, and the largest containers (list, dict, set, deque, tuple) with the first items. Only container objects are tracked, so large `str` / `bytes` objects (for example response bodies) are not listed. The call can take a while on a big heap. |
+| `tracemalloc_start` | Starts tracing memory allocations. Only allocations made afterwards are traced. **Adds CPU and memory overhead** until `tracemalloc_stop` is called. Use `nframes` to store more stack frames per allocation. |
+| `tracemalloc_top` | Returns the top allocation sites (file and line) since `tracemalloc_start`, with `size_bytes` and the number of allocations, plus the currently traced and the peak traced memory. Returns a hint if tracing is not started. |
+| `tracemalloc_stop` | Stops tracing and frees the trace data. |
 
-	Example:
-	```console
-	# curl "http://10.88.3.241:9250/internal_stats?memory_diag=tracemalloc_start" -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
-	{"tracing": true, "already_running": false, "nframes": 1, "note": "Only allocations made after this point are traced. ..."}
+Example:
+```console
+# curl "http://10.88.3.241:9250/internal_stats?memory_diag=tracemalloc_start" -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
+{"tracing": true, "already_running": false, "nframes": 1, "note": "Only allocations made after this point are traced. ..."}
 
-	# (let the bridge run for some time)
+# (let the bridge run for some time)
 
-	# curl "http://10.88.3.241:9250/internal_stats?memory_diag=tracemalloc_top&limit=3" -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg== | jq .
-	{
-	  "tracing": true,
-	  "traced_current_bytes": 3512004,
-	  "traced_peak_bytes": 9120331,
-	  "top_allocations": [
-	    { "file": "/opt/IBM/bridge/source/queryHandler/PerfmonRESTclient.py", "line": 211, "size_bytes": 1048576, "count": 12 },
-	    ...
-	  ]
-	}
+# curl "http://10.88.3.241:9250/internal_stats?memory_diag=tracemalloc_top&limit=3" -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg== | jq .
+{
+  "tracing": true,
+  "traced_current_bytes": 3512004,
+  "traced_peak_bytes": 9120331,
+  "top_allocations": [
+    { "file": "/opt/IBM/bridge/source/queryHandler/PerfmonRESTclient.py", "line": 211, "size_bytes": 1048576, "count": 12 },
+    ...
+  ]
+}
 
-	# curl "http://10.88.3.241:9250/internal_stats?memory_diag=tracemalloc_stop" -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
-	{"tracing": false, "was_tracing": true}
-	```
-	The file paths and numbers above are examples only.
+# curl "http://10.88.3.241:9250/internal_stats?memory_diag=tracemalloc_stop" -u scale_admin:TXlWZXJ5U3Ryb25nUGFzc3cwcmQhCg==
+{"tracing": false, "was_tracing": true}
+```
+The file paths and numbers above are examples only.
 
 
 ## OpenTSDB API
