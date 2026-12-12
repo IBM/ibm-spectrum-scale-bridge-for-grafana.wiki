@@ -74,6 +74,7 @@
   * [/internal_stats](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-internal_stats)
   * [/health](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/HTTP-REST-Api-endpoint-health)
 * [How to monitor performance of the IBM Storage Scale bridge for Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-monitor-performance-of-the-IBM-Storage-Scale-bridge-for-Grafana)
+  * [How to observe bridge traffic, resource usage, and response times in Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-observe-bridge-traffic-resource-usage-and-response-times-in-Grafana)
 
 ### Use cases
 * [Monitoring AFM](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-AFM)

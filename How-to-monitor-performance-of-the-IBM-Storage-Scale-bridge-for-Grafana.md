@@ -380,9 +380,25 @@ curl -u scale_admin:password http://bridge-host-ip:9250/bundle_ids
 
 ## Example Grafana Dashboards
 
-The bridge includes two pre-built dashboards for visualizing HTTP metrics:
+The bridge includes three pre-built dashboards for observing internal bridge performance:
 
-### 1. Multi-Job Comparison Dashboard
+### 1. Traffic, Resources & Response Times Dashboard
+**File:** [`Grafana Bridge - Traffic Resources & Response Times.json`](../examples/grafana_dashboards/internal_performance_observability/Grafana%20Bridge%20-%20Traffic%20Resources%20%26%20Response%20Times.json)
+
+**What it shows:**
+- Live health of every bridge instance: version, memory (RSS), threads, request rate, response bandwidth
+- Memory and thread trends over time, including peak RSS and restart detection
+- Per-collector and per-bundle-ID response sizes and latencies from the perfmon backend
+- Bundle registry growth and active query counts
+
+**Best for:**
+- Routine operational monitoring of one or more bridge processes
+- Investigating memory growth or traffic spikes over time
+- Identifying which Grafana dashboards or OpenTSDB queries put the most load on the perfmon backend
+
+For a full walkthrough of all tabs and panels, see [How to observe bridge traffic, resource usage, and response times in Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-observe-bridge-traffic-resource-usage-and-response-times-in-Grafana).
+
+### 2. Multi-Job Comparison Dashboard
 **File:** [`Prometheus scrape jobs execution comparison over time-1779302096160.json`](../examples/grafana_dashboards/internal_performance_observability/Prometheus%20scrape%20jobs%20execution%20comparison%20over%20time-1779302096160.json)
 
 **What it shows:**
@@ -400,7 +416,7 @@ The bridge includes two pre-built dashboards for visualizing HTTP metrics:
 - **Multi-job view:** See all your clusters/datasources in one dashboard
 - **Table format:** Easy to spot differences at a glance
 
-### 2. Single Job Deep-Dive Dashboard
+### 3. Single Job Deep-Dive Dashboard
 **File:** [`Single Prometheus scrape job execution comparison over time-1779302278182.json`](../examples/grafana_dashboards/internal_performance_observability/Single%20Prometheusscrape%20job%20execution%20comparison%20over%20time-1779302278182.json)
 
 **What it shows:**
