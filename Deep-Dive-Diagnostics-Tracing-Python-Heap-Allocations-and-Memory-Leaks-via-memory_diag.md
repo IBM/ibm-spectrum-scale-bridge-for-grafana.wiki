@@ -212,17 +212,20 @@ grep -E 'VmRSS|VmHWM|RssAnon' /proc/<PID>/status
 
 ### Compare two snapshots
 
-`docs/compare_two-memory-diag.py` compares two `tracemalloc_top` files. It needs only the Python standard library and runs on Linux and Windows.
+The [`tools/compare_two_memory_diag.py`](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/blob/master/tools/compare_two_memory_diag.py) utility compares two `tracemalloc_top` files. It needs only the Python standard library and runs on Linux and Windows.
 
 ```bash
-python3 compare_two-memory-diag.py OLD.json NEW.json [rows]
+# Download the script directly if needed:
+curl -sSL -O https://raw.githubusercontent.com/IBM/ibm-spectrum-scale-bridge-for-grafana/master/tools/compare_two_memory_diag.py
+
+python3 compare_two_memory_diag.py OLD.json NEW.json [rows]
 ```
 
 `rows` is the number of sites to print (default 10). Sites are sorted by growth in `size_bytes`.
 
 ```bash
 cd /var/log/ibm_bridge_for_grafana
-python3 compare_two-memory-diag.py memdiag_tm_20261208_23.json memdiag_tm_20261209_19.json 10
+python3 compare_two_memory_diag.py memdiag_tm_20261208_23.json memdiag_tm_20261209_19.json 10
 ```
 
 ---
@@ -252,7 +255,7 @@ Tracing was started on both hosts and two `tracemalloc_top` snapshots were taken
 Output of the comparison script on these files (first rows, as printed):
 
 ```text
-$ python3 compare_two-memory-diag.py tm_scale-11_20261208_2317.json tm_scale-11_20261209_1916.json 3
+$ python3 compare_two_memory_diag.py tm_scale-11_20261208_2317.json tm_scale-11_20261209_1916.json 3
 traced_current_bytes        3421265 ->      1038951  (-2382314)
 traced_peak_bytes           5331258 ->      7640016  (+2308758)
 
@@ -261,7 +264,7 @@ traced_peak_bytes           5331258 ->      7640016  (+2308758)
        +9882         9882         24  /usr/lib64/python3.12/logging/__init__.py:1263
        +7320        24072       1003  /opt/IBM/bridge/source/stats.py:117
 
-$ python3 compare_two-memory-diag.py tm_scale-21_20261208_2319.json tm_scale-21_20261209_1917.json 3
+$ python3 compare_two_memory_diag.py tm_scale-21_20261208_2319.json tm_scale-21_20261209_1917.json 3
 traced_current_bytes        1062812 ->      1545152  (+482340)
 traced_peak_bytes           4357386 ->    147047190  (+142689804)
 
