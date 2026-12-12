@@ -76,6 +76,10 @@
 * [How to monitor performance of the IBM Storage Scale bridge for Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-monitor-performance-of-the-IBM-Storage-Scale-bridge-for-Grafana)
   * [How to observe bridge traffic, resource usage, and response times in Grafana](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/How-to-observe-bridge-traffic-resource-usage-and-response-times-in-Grafana)
 
+### Deep-Dive Diagnostics
+* [Deep-Dive Diagnostics: CherryPy Access Log & Process Memory Analysis](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Deep-Dive-Diagnostics-CherryPy-Access-Log-&-Process-Memory-Analysis)
+* [Deep-Dive Diagnostics: Tracing Python Heap Allocations and Memory Leaks via memory_diag](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Deep-Dive-Diagnostics-Tracing-Python-Heap-Allocations-and-Memory-Leaks-via-memory_diag)
+
 ### Use cases
 * [Monitoring AFM](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-AFM)
 * [Monitoring physical disk latency](https://github.com/IBM/ibm-spectrum-scale-bridge-for-grafana/wiki/Monitoring-physical-disks-write-latency)
